@@ -1,0 +1,563 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Arritmias en Urgencias</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<style>
+/* Layout: columna única de consulta — algoritmo de entrada en flujo vertical y después un bloque por ritmo; barra fija con peso y saltos de sección */
+:root{
+  --bg:#F3F6F7; --surface:#FFFFFF; --ink:#13212A; --muted:#566872; --line:#D2DCE1;
+  --accent:#0A5D7D; --accent-bg:#E2EFF4;
+  --crit:#B3261E; --crit-bg:#FBEAE8; --warn:#8A5300; --warn-bg:#FFF2D9; --ok:#1F6B45; --ok-bg:#E3F2E9;
+  --grid:rgba(200,60,60,.09); --grid-strong:rgba(200,60,60,.19);
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1317; --surface:#141C21; --ink:#E4EBEF; --muted:#93A5AF; --line:#28363E;
+    --accent:#62B9D8; --accent-bg:#132A33;
+    --crit:#FF8076; --crit-bg:#3A1714; --warn:#F0B44C; --warn-bg:#33260D; --ok:#66CE96; --ok-bg:#12291D;
+    --grid:rgba(255,110,110,.06); --grid-strong:rgba(255,110,110,.13);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1317; --surface:#141C21; --ink:#E4EBEF; --muted:#93A5AF; --line:#28363E;
+  --accent:#62B9D8; --accent-bg:#132A33;
+  --crit:#FF8076; --crit-bg:#3A1714; --warn:#F0B44C; --warn-bg:#33260D; --ok:#66CE96; --ok-bg:#12291D;
+  --grid:rgba(255,110,110,.06); --grid-strong:rgba(255,110,110,.13);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--f-body);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:780px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-family:var(--f-mono);font-weight:600;font-size:.92em;white-space:nowrap}
+.eyebrow{font:600 11.5px/1.3 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+
+/* Cabecera: papel de ECG */
+.hero{background-color:var(--surface);border-bottom:1px solid var(--line);
+  background-image:linear-gradient(var(--grid-strong) 1px,transparent 1px),linear-gradient(90deg,var(--grid-strong) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:25px 25px,25px 25px,5px 5px,5px 5px}
+.hero-in{padding-block:28px 18px;display:grid;gap:10px}
+.hero h1{font-size:clamp(1.75rem,6vw,2.5rem);font-weight:800;letter-spacing:-.01em}
+.dek{color:var(--muted);max-width:60ch}
+.trace{display:block;width:100%;height:54px;margin-top:4px}
+.trace path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.paper{font:500 11px var(--f-mono);color:var(--muted);text-align:right}
+
+/* Barra fija */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:10px;padding-block:8px}
+.peso{display:flex;align-items:center;gap:6px;flex:none;font:600 13px var(--f-body)}
+.peso label{color:var(--muted)}
+.peso input{width:3.4em;padding:5px 6px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:600 15px var(--f-mono);text-align:center}
+.peso input[aria-invalid="true"]{border-color:var(--crit)}
+.chips{display:flex;gap:6px;overflow-x:auto;min-width:0;flex:1;padding-block:2px;scrollbar-width:thin}
+.chips a{flex:none;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font:600 13px var(--f-body);white-space:nowrap}
+.chips a.on{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+
+/* Secciones */
+main{padding-bottom:40px}
+section{padding-block:30px 6px;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 58px);display:grid;gap:14px}
+section > header{display:grid;gap:6px}
+h2{font-size:1.45rem;font-weight:700}
+h3{font-size:1.05rem;font-weight:700}
+h4{font-size:.98rem;font-weight:700}
+.lead{max-width:62ch}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font:700 11px/1.5 var(--f-body);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.pill.crit{color:var(--crit);background:var(--crit-bg)}
+.pill.ok{color:var(--ok);background:var(--ok-bg)}
+.pill.warn{color:var(--warn);background:var(--warn-bg)}
+.pill.info{color:var(--accent);background:var(--accent-bg)}
+.rev{display:inline-block;font:600 10px/1.4 var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--warn);border:1px solid var(--warn);border-radius:4px;padding:0 4px;text-decoration:none;vertical-align:1px;white-space:nowrap}
+.calc{display:inline-block;font:600 12.5px/1.5 var(--f-mono);color:var(--accent);background:var(--accent-bg);border-radius:6px;padding:0 6px;white-space:nowrap}
+
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:10px;min-width:0}
+.blk > .bh{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sub{display:grid;gap:8px}
+.sub + .sub{border-top:1px dashed var(--line);padding-top:12px}
+.cond{font:600 13px/1.35 var(--f-body);color:var(--accent)}
+.cond::before{content:"› ";font-weight:700}
+.rx{display:grid;grid-template-columns:8.5rem 1fr;gap:2px 12px;align-items:baseline}
+.rx + .rx{margin-top:4px}
+.rx-n{font-weight:700}
+.rx-d{min-width:0}
+@media (max-width:440px){.rx{grid-template-columns:1fr}}
+.note{border-radius:8px;padding:8px 12px;font-size:14px}
+.note.warn{background:var(--warn-bg)}
+.note.crit{background:var(--crit-bg)}
+.note b{font-weight:700}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+
+/* Algoritmo inicial */
+.flow{display:flex;flex-direction:column;align-items:center}
+.fnode{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;text-align:center;width:min(100%,440px)}
+.fnode.start{font-weight:600}
+.fnode.q{border-color:var(--accent)}
+.qt{font:700 1.05rem/1.25 var(--f-display)}
+.qs{color:var(--muted);font-size:13px;margin-top:2px}
+.exit{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:14px;text-align:left}
+.v{width:2px;height:24px;background:var(--muted);position:relative}
+.v[data-l]::after{content:attr(data-l);position:absolute;left:9px;top:50%;transform:translateY(-50%);font:700 11px var(--f-mono);color:var(--ok);letter-spacing:.05em}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;position:relative;padding-top:22px}
+.split::before{content:"";position:absolute;top:0;left:25%;right:25%;height:2px;background:var(--muted)}
+.arm{position:relative;border:1.5px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:7px;align-content:start;min-width:0}
+.arm::before{content:"";position:absolute;top:-24px;left:50%;width:2px;height:22px;background:var(--muted)}
+.arm.crit{border-color:var(--crit);background:var(--crit-bg)}
+.arm.ok{border-color:var(--ok);background:var(--ok-bg)}
+.arm-h{display:flex;align-items:center;gap:6px;font:700 14px var(--f-display)}
+.arm-note{font-size:12.5px;color:var(--muted);line-height:1.35}
+.go{display:grid;padding:6px 9px;border-radius:8px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--ink);min-width:0}
+.go:hover{border-color:var(--accent)}
+.go-k{font:600 11px/1.4 var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.go-v{font-weight:600;font-size:13.5px;line-height:1.3;overflow-wrap:anywhere}
+
+/* CVE */
+.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);display:grid;place-items:center;font:600 13px var(--f-mono)}
+.steps li > div{min-width:0;padding-top:2px}
+.kbd{font:700 12px var(--f-mono);letter-spacing:.06em;border:1.5px solid var(--ink);border-radius:5px;padding:1px 6px}
+.energy{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.energy th,.energy td{padding:8px 6px;text-align:left;border-bottom:1px solid var(--line)}
+.energy thead th{font:600 11.5px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.energy tbody th{font-weight:600}
+.energy td{font:800 1.45rem/1 var(--f-display)}
+.energy td small{font:500 12px var(--f-body);color:var(--muted)}
+
+/* Perfusiones */
+.infs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.inf{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px;background:var(--bg);min-width:0}
+.inf header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.inf .tgt{font:600 13px var(--f-mono);color:var(--accent)}
+.inf dl{margin:0;display:grid;gap:4px}
+.inf dl div{display:grid;grid-template-columns:7.2rem 1fr;gap:8px;font-size:13.5px}
+.inf dt{color:var(--muted)}
+.inf dd{margin:0;min-width:0}
+.inf dd.rate{font:800 1.3rem/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.inf .fn{font-size:12.5px;color:var(--muted)}
+
+/* FA */
+.seq{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;font-weight:600}
+.seq span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.seq span b{font:600 12px var(--f-mono);color:var(--accent)}
+.seq i{font-style:normal;color:var(--muted)}
+.tl{display:grid;grid-template-columns:3fr auto 4fr;align-items:center;gap:6px;margin-top:2px}
+.tl .seg{background:var(--accent-bg);border-radius:6px;padding:6px 8px;font-size:13px;line-height:1.3;text-align:center}
+.tl .seg b{display:block;font:700 15px var(--f-display)}
+.tl .pt{width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--surface);display:grid;place-items:center;font:700 12px var(--f-mono)}
+
+/* BAV */
+.ladder{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.rung{display:grid;grid-template-columns:9rem 1fr;gap:6px 14px;padding:12px 14px;align-items:start}
+.rung + .rung{border-top:1px solid var(--line)}
+.rung h3{font-size:1rem}
+.rung .what{display:grid;gap:6px;min-width:0}
+@media (max-width:440px){.rung{grid-template-columns:1fr}}
+
+/* WPW */
+.contra{background:var(--crit-bg);border:1.5px solid var(--crit);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+.contra h3{color:var(--crit);font-size:1rem}
+.xs{display:flex;flex-wrap:wrap;gap:6px}
+.xs span{background:var(--surface);border:1px solid var(--crit);color:var(--ink);border-radius:999px;padding:3px 10px;font-weight:600;font-size:13.5px}
+.xs span::before{content:"✕ ";color:var(--crit);font-weight:700}
+
+/* Revisiones */
+.revs{margin:0;padding-left:1.3em;display:grid;gap:10px;max-width:66ch}
+.revs li::marker{font-family:var(--f-mono);color:var(--warn);font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:26px;padding-block:16px 8px;color:var(--muted);font-size:13px}
+</style>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <p class="eyebrow">Urgencias · Protocolo de arritmias · Caps. 8–10</p>
+    <h1>Arritmias: esquema de actuación</h1>
+    <p class="dek">De la valoración inicial al tratamiento por ritmo. Las dosis por kg se recalculan con el peso de la barra superior (70&nbsp;kg de ejemplo). Los cambios respecto al texto original llevan la marca <a class="rev" href="#cambios">revisado</a>.</p>
+    <svg class="trace" viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 48 L20 48 Q30 38 40 48 L52 48 L56 54 L62 6 L68 62 L74 48 L92 48 Q108 30 124 48 L200 48 L220 48 Q230 38 240 48 L252 48 L256 54 L262 6 L268 62 L274 48 L292 48 Q308 30 324 48 L400 48 L420 48 Q430 38 440 48 L452 48 L456 54 L462 6 L468 62 L474 48 L492 48 Q508 30 524 48 L600 48"/></svg>
+    <p class="paper">25 mm/s · 10 mm/mV</p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap bar-in">
+    <div class="peso"><label for="peso">Peso</label><input id="peso" inputmode="decimal" autocomplete="off" value="70" aria-label="Peso del paciente en kg"><span>kg</span></div>
+    <nav class="chips" aria-label="Secciones">
+      <a href="#algoritmo">Algoritmo</a>
+      <a href="#cve">CVE</a>
+      <a href="#bradi">Bradi inestable</a>
+      <a href="#fa">FA</a>
+      <a href="#tv">TV</a>
+      <a href="#bav">BAV</a>
+      <a href="#wpw">WPW</a>
+      <a href="#sinusal">Sinusal</a>
+      <a href="#cambios">Revisiones</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ALGORITMO INICIAL -->
+  <section id="algoritmo">
+    <header>
+      <p class="eyebrow">Evaluación inicial</p>
+      <h2>Algoritmo de entrada</h2>
+    </header>
+    <div class="flow">
+      <div class="fnode start">Paciente con arritmia</div>
+      <div class="v"></div>
+      <div class="fnode q">
+        <div class="qt">¿Tiene pulso?</div>
+        <div class="exit"><span class="pill crit">No</span><span>Parada cardíaca: iniciar maniobras de reanimación</span></div>
+      </div>
+      <div class="v" data-l="SÍ"></div>
+      <div class="fnode q">
+        <div class="qt">¿Inestabilidad hemodinámica?</div>
+        <div class="qs">Shock cardiogénico · edema agudo de pulmón · isquemia miocárdica</div>
+      </div>
+      <div class="v"></div>
+      <div class="split">
+        <div class="arm crit">
+          <div class="arm-h"><span class="pill crit">Sí</span>Inestable</div>
+          <p class="arm-note">Actuar sin demorar la tipificación exacta</p>
+          <a class="go" href="#cve"><span class="go-k">FC &gt;100 lpm</span><span class="go-v">Cardioversión sincronizada</span></a>
+          <a class="go" href="#bradi"><span class="go-k">FC &lt;60 lpm</span><span class="go-v">Marcapasos transcutáneo</span></a>
+        </div>
+        <div class="arm ok">
+          <div class="arm-h"><span class="pill ok">No</span>Estable</div>
+          <p class="arm-note">Tipificar el ritmo y tratar</p>
+          <a class="go" href="#fa"><span class="go-k">FA</span><span class="go-v">Respuesta rápida</span></a>
+          <a class="go" href="#tv"><span class="go-k">TV</span><span class="go-v">QRS &gt;0,12 s</span></a>
+          <a class="go" href="#bav"><span class="go-k">BAV</span><span class="go-v">Bloqueos AV</span></a>
+          <a class="go" href="#wpw"><span class="go-k">WPW</span><span class="go-v">Preexcitación</span></a>
+          <a class="go" href="#sinusal"><span class="go-k">Sinusal</span><span class="go-v">Bradicardia y extrasístoles</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CVE -->
+  <section id="cve">
+    <header>
+      <p class="eyebrow">Inestable · taquiarritmia &gt;100 lpm</p>
+      <h2>Cardioversión eléctrica sincronizada</h2>
+    </header>
+    <p class="lead">Indicada en cualquier taquiarritmia inestable, con QRS ancho o estrecho <a class="rev" href="#cambios">revisado</a>. Con QRS ancho (&gt;0,12 s) se asume origen ventricular.</p>
+    <div class="blk">
+      <ol class="steps">
+        <li><div><b>Monitorizar</b> y colocar parches autoadhesivos en posición anteroposterior.</div></li>
+        <li><div><b>Analgesia:</b> fentanilo <span class="num">1–2 µg/kg IV</span> <span class="calc" data-lo="1" data-hi="2" data-u="µg" data-conc="50"></span>, repetible a los 2–3 min. <a class="rev" href="#cambios">revisado</a></div></li>
+        <li><div><b>Sedación:</b> midazolam IV lento, <span class="num">1 mg/min</span> hasta sedación, o propofol.</div></li>
+        <li><div>Pulsar <span class="kbd">SINCRONIZADO</span> para que la descarga caiga sobre la onda R.</div></li>
+        <li><div><b>Descarga</b> con la carga inicial de la tabla.</div></li>
+        <li><div><b>Sin respuesta:</b> subir de 50 en 50 J hasta el máximo.</div></li>
+      </ol>
+      <table class="energy">
+        <thead><tr><th scope="col">Desfibrilador</th><th scope="col">Inicial</th><th scope="col">Máximo</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Bifásico</th><td>150 J</td><td>200 J</td></tr>
+          <tr><th scope="row">Monofásico</th><td>200 J</td><td>360 J</td></tr>
+        </tbody>
+      </table>
+      <p class="note warn"><b>Toma digoxina:</b> empezar con la mitad de la energía.</p>
+    </div>
+  </section>
+
+  <!-- BRADI INESTABLE -->
+  <section id="bradi">
+    <header>
+      <p class="eyebrow">Inestable · bradiarritmia &lt;60 lpm</p>
+      <h2>Bradiarritmia inestable</h2>
+    </header>
+    <div class="blk">
+      <div class="sub">
+        <p class="cond">Primera opción: marcapasos transcutáneo</p>
+        <p>Con analgesia previa en perfusión:</p>
+        <div class="infs">
+          <article class="inf">
+            <header><h4>Tramadol</h4><span class="tgt">analgesia MCP</span></header>
+            <dl>
+              <div><dt>Dilución</dt><dd>200 mg en 500 ml SG5%</dd></div>
+              <div><dt>Concentración</dt><dd>0,4 mg/ml</dd></div>
+              <div><dt>Ritmo</dt><dd class="rate">21 ml/h</dd></div>
+            </dl>
+            <p class="fn">Equivale a unos 8,4 mg/h.</p>
+          </article>
+        </div>
+      </div>
+      <div class="sub">
+        <p class="cond">Sin marcapasos disponible: perfusión continua</p>
+        <div class="infs">
+          <article class="inf">
+            <header><h4>Isoproterenol</h4><span class="tgt">1 µg/min</span></header>
+            <dl>
+              <div><dt>Dilución</dt><dd>5 amp de 0,2 mg (1 mg) en 250 ml SG5%</dd></div>
+              <div><dt>Concentración</dt><dd>4 µg/ml</dd></div>
+              <div><dt>Ritmo inicial</dt><dd class="rate">15 ml/h</dd></div>
+            </dl>
+          </article>
+          <article class="inf">
+            <header><h4>Adrenalina</h4><span class="tgt">2 µg/min</span></header>
+            <dl>
+              <div><dt>Dilución</dt><dd>3 amp de 1 mg (3 mg) en 250 ml SG5%</dd></div>
+              <div><dt>Concentración</dt><dd>12 µg/ml</dd></div>
+              <div><dt>Ritmo inicial</dt><dd class="rate">10 ml/h</dd></div>
+            </dl>
+            <p class="fn">El original indica 9 ml/h (≈1,8 µg/min). <a class="rev" href="#cambios">revisado</a></p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FA -->
+  <section id="fa">
+    <header>
+      <p class="eyebrow">Cap. 9 · Fibrilación y flúter auricular</p>
+      <h2>FA con respuesta rápida (&gt;100 lpm)</h2>
+    </header>
+    <div class="seq" aria-label="Objetivos secuenciales">
+      <span><b>1</b>Estabilizar</span><i>›</i><span><b>2</b>Control de frecuencia</span><i>›</i><span><b>3</b>Control del ritmo</span>
+    </div>
+
+    <div class="blk">
+      <div class="bh"><span class="pill crit">Inestable</span><h3>Cardioversión eléctrica urgente</h3></div>
+      <p>Seguir el <a href="#cve">protocolo de CVE sincronizada</a>.</p>
+    </div>
+
+    <div class="blk">
+      <div class="bh"><span class="pill ok">Estable</span><h3>Control de frecuencia</h3></div>
+      <div class="sub">
+        <p class="cond">Sin insuficiencia cardíaca</p>
+        <p><b>Metoprolol</b>, <b>verapamilo</b> o <b>diltiazem</b>.</p>
+        <p class="note crit"><b>No asociar</b> betabloqueantes con antagonistas del calcio.</p>
+      </div>
+      <div class="sub">
+        <p class="cond">Con insuficiencia cardíaca</p>
+        <div class="rx"><span class="rx-n">Digoxina</span><span class="rx-d"><span class="num">0,25 mg IV cada 2 h</span> hasta control. Máximo <span class="num">1,5 mg</span>.</span></div>
+        <p>Sin control: añadir betabloqueante a dosis bajas, o amiodarona IV en fase aguda.</p>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="bh"><span class="pill ok">Estable</span><h3>Control del ritmo</h3></div>
+      <div class="sub">
+        <p class="cond">FA de menos de 48 h</p>
+        <div class="rx"><span class="rx-n">Enoxaparina</span><span class="rx-d"><span class="num">1 mg/kg/12 h SC</span> <span class="calc" data-lo="1" data-u="mg" data-suf="/12 h"></span></span></div>
+        <p style="margin-top:4px">Cardioversión farmacológica según cardiopatía estructural:</p>
+        <div class="rx"><span class="rx-n">Sin cardiopatía</span><span class="rx-d"><b>Flecainida</b> <span class="num">1,5–3 mg/kg IV en 20 min</span> <span class="calc" data-lo="1.5" data-hi="3" data-u="mg" data-cap="150"></span> <a class="rev" href="#cambios">revisado</a>, o <b>propafenona</b>.</span></div>
+        <div class="rx"><span class="rx-n">Con cardiopatía</span><span class="rx-d"><b>Amiodarona</b>, impregnación <span class="num">5–7 mg/kg IV en 15 min</span> <span class="calc" data-lo="5" data-hi="7" data-u="mg"></span>.</span></div>
+      </div>
+      <div class="sub">
+        <p class="cond">FA de más de 48 h o de inicio desconocido</p>
+        <p>Anticoagulación oral con INR 2–3 alrededor de la cardioversión electiva:</p>
+        <div class="tl" aria-label="3 semanas antes y 4 semanas después de la cardioversión">
+          <div class="seg"><b>3 semanas</b>antes</div>
+          <div class="pt">CV</div>
+          <div class="seg"><b>4 semanas</b>después</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="bh"><span class="pill info">Mantenimiento</span><h3>Anticoagulación</h3></div>
+      <p>Riesgo tromboembólico con <b>CHA₂DS₂-VASc</b>; riesgo hemorrágico con <b>HAS-BLED</b>.</p>
+      <div class="rx"><span class="rx-n">FA valvular</span><span class="rx-d">Antivitamina K, <span class="num">INR 2,5–3,5</span>.</span></div>
+      <div class="rx"><span class="rx-n">FA no valvular</span><span class="rx-d">HBPM como puente hacia ACOD o antivitamina K.</span></div>
+    </div>
+  </section>
+
+  <!-- TV -->
+  <section id="tv">
+    <header>
+      <p class="eyebrow">Cap. 9 · Arritmias ventriculares</p>
+      <h2>Taquicardia ventricular (QRS &gt;0,12 s)</h2>
+    </header>
+    <div class="cols">
+      <div class="blk">
+        <h3>TV monomorfa sostenida</h3>
+        <div class="sub">
+          <p class="cond">Fase aguda del infarto</p>
+          <div class="rx"><span class="rx-n">Lidocaína</span><span class="rx-d"><span class="num">100 mg IV</span> lenta (&gt;2 min), seguida de perfusión:</span></div>
+          <article class="inf">
+            <header><h4>Lidocaína</h4><span class="tgt">2 mg/min</span></header>
+            <dl>
+              <div><dt>Dilución</dt><dd>1000 mg en 500 ml SG5%</dd></div>
+              <div><dt>Concentración</dt><dd>2 mg/ml</dd></div>
+              <div><dt>Ritmo</dt><dd class="rate">60 ml/h</dd></div>
+            </dl>
+          </article>
+        </div>
+        <div class="sub">
+          <p class="cond">Fuera del infarto</p>
+          <div class="rx"><span class="rx-n">Procainamida</span><span class="rx-d"><span class="num">50 mg IV cada 5 min</span> hasta reversión. Máximo <span class="num">1 g</span>.</span></div>
+        </div>
+      </div>
+      <div class="blk">
+        <h3>TV polimorfa · torsades de pointes</h3>
+        <div class="sub">
+          <p class="cond">Inestable</p>
+          <p>Reversión eléctrica prioritaria, con descarga no sincronizada (desfibrilación). <a class="rev" href="#cambios">revisado</a></p>
+        </div>
+        <div class="sub">
+          <p class="cond">Estable</p>
+          <div class="rx"><span class="rx-n">Sulfato de magnesio</span><span class="rx-d"><span class="num">1500 mg IV</span> en 100 ml SF, a pasar en 10 min. Requiere K⁺ &gt;4 mEq/l.</span></div>
+          <p>Ritmo de base lento: isoproterenol o adrenalina (<a href="#bradi">ver perfusiones</a>).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAV -->
+  <section id="bav">
+    <header>
+      <p class="eyebrow">Cap. 10 · Trastornos de la conducción</p>
+      <h2>Bloqueos auriculoventriculares</h2>
+    </header>
+    <div class="ladder">
+      <div class="rung">
+        <h3>1.<sup>er</sup> grado</h3>
+        <div class="what"><span><span class="pill ok">Sin tratamiento urgente</span></span></div>
+      </div>
+      <div class="rung">
+        <h3>2.º grado · Mobitz I</h3>
+        <div class="what"><span><span class="pill warn">Tratar solo si</span></span><p>Pausas &gt;3 s o FC &lt;40 lpm: <a href="#bradi">algoritmo de bradiarritmias</a>.</p></div>
+      </div>
+      <div class="rung">
+        <h3>2.º grado · Mobitz II</h3>
+        <div class="what"><span><span class="pill crit">Atropina no indicada</span></span><p>Control de la frecuencia cardíaca.</p></div>
+      </div>
+      <div class="rung">
+        <h3>3.<sup>er</sup> grado (completo)</h3>
+        <div class="what"><p>Actuación general de <a href="#bradi">bradiarritmias</a>.</p><p>Escape ventricular: <span class="pill crit">Atropina no indicada</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WPW -->
+  <section id="wpw">
+    <header>
+      <p class="eyebrow">Cap. 10 · Preexcitación</p>
+      <h2>Síndrome de Wolff-Parkinson-White</h2>
+    </header>
+    <div class="contra">
+      <h3>Contraindicados en WPW</h3>
+      <div class="xs"><span>Adenosina</span><span>Betabloqueantes</span><span>Verapamilo</span><span>Diltiazem</span><span>Digoxina</span></div>
+    </div>
+    <div class="blk">
+      <h3>Taquicardia antidrómica (QRS ancho &gt;0,12 s)</h3>
+      <div class="sub">
+        <p class="cond">Sin cardiopatía estructural</p>
+        <div class="rx"><span class="rx-n">Procainamida</span><span class="rx-d"><span class="num">50 mg IV cada 5 min</span>. Máximo <span class="num">1 g</span>.</span></div>
+        <div class="rx"><span class="rx-n">o Flecainida</span><span class="rx-d"><span class="num">1,5–3 mg/kg IV en 20 min</span> <span class="calc" data-lo="1.5" data-hi="3" data-u="mg" data-cap="150"></span></span></div>
+      </div>
+      <div class="sub">
+        <p class="cond">Con cardiopatía estructural</p>
+        <p><b>Amiodarona IV</b>.</p>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="bh"><span class="pill crit">CVE</span><h3>Cardioversión eléctrica si</h3></div>
+      <p>FC irregular con fracaso de los fármacos, o FC &gt;250 lpm.</p>
+    </div>
+  </section>
+
+  <!-- SINUSAL -->
+  <section id="sinusal">
+    <header>
+      <p class="eyebrow">Cap. 8 · Sinusales y auriculares</p>
+      <h2>Bradicardia sinusal y extrasístoles</h2>
+    </header>
+    <div class="cols">
+      <div class="blk">
+        <h3>Bradicardia y paro sinusal</h3>
+        <p>Sin tratamiento salvo inestabilidad hemodinámica, pausas &gt;3 s o FC &lt;40 lpm mantenida. En ese caso, <a href="#bradi">algoritmo de bradiarritmias</a>.</p>
+      </div>
+      <div class="blk">
+        <h3>Extrasístoles auriculares</h3>
+        <p>Solo si son sintomáticas.</p>
+        <div class="rx"><span class="rx-n">Ansiolítico</span><span class="rx-d">Lorazepam <span class="num">1 mg/12 h</span> VO o SL.</span></div>
+        <div class="rx"><span class="rx-n">Betabloqueante</span><span class="rx-d">Propranolol <span class="num">10 mg/8 h</span> VO o metoprolol <span class="num">100 mg/12 h</span> VO.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVISIONES -->
+  <section id="cambios">
+    <header>
+      <p class="eyebrow">Control de calidad</p>
+      <h2>Revisiones sobre el texto original</h2>
+    </header>
+    <ol class="revs">
+      <li><b>Fentanilo.</b> El original indica «1-2 mg/kg (0,15-0,25 ml)». La dosis es 1–2 µg/kg; en mg/kg sería mil veces mayor. El volumen tampoco cuadra (70 kg son 1,4–2,8 ml a 50 µg/ml) y se ha retirado.</li>
+      <li><b>Taquiarritmia inestable.</b> El original solo menciona el QRS ancho. Con QRS estrecho e inestabilidad la indicación también es la CVE sincronizada.</li>
+      <li><b>Adrenalina.</b> 3 mg en 250 ml dan 12 µg/ml, así que 2 µg/min son 10 ml/h. Los 9 ml/h del original equivalen a unos 1,8 µg/min.</li>
+      <li><b>Flecainida.</b> Se añade el tope de 150 mg de ficha técnica: con 3 mg/kg se supera a partir de 50 kg.</li>
+      <li><b>TV polimorfa inestable.</b> Se precisa que la descarga es no sincronizada, porque el desfibrilador no suele reconocer la onda R en este ritmo.</li>
+    </ol>
+  </section>
+
+  <footer>Esquema elaborado a partir del protocolo de arritmias aportado (caps. 8–10). Comprobar dosis con ficha técnica y protocolo del centro.</footer>
+</main>
+
+<script>
+(function(){
+  var input = document.getElementById('peso');
+  function fmt(x, d){ return x.toLocaleString('es-ES', {maximumFractionDigits: d}); }
+  function range(a, b, d){ return a === b ? fmt(a, d) : fmt(a, d) + '–' + fmt(b, d); }
+  function render(){
+    var w = parseFloat(String(input.value).replace(',', '.'));
+    var ok = isFinite(w) && w >= 2 && w <= 250;
+    input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    var els = document.querySelectorAll('.calc');
+    for (var i = 0; i < els.length; i++){
+      var el = els[i];
+      if (!ok){ el.textContent = 'peso no válido'; continue; }
+      var lo = parseFloat(el.dataset.lo) * w;
+      var hi = parseFloat(el.dataset.hi || el.dataset.lo) * w;
+      var cap = el.dataset.cap ? parseFloat(el.dataset.cap) : Infinity;
+      var a = Math.min(lo, cap), b = Math.min(hi, cap);
+      var t = '= ' + range(Math.round(a), Math.round(b), 0) + ' ' + el.dataset.u + (el.dataset.suf || '');
+      if (hi > cap) t += ' (tope ' + fmt(cap, 0) + ')';
+      if (el.dataset.conc){
+        var c = parseFloat(el.dataset.conc);
+        t += ' · ' + range(Math.round(a / c * 10) / 10, Math.round(b / c * 10) / 10, 1) + ' ml';
+      }
+      el.textContent = t;
+    }
+  }
+  input.addEventListener('input', render);
+  render();
+
+  // Resaltar la sección visible en la barra
+  var links = document.querySelectorAll('.chips a');
+  var map = {};
+  for (var j = 0; j < links.length; j++){ map[links[j].getAttribute('href').slice(1)] = links[j]; }
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting && map[e.target.id]){
+          for (var k = 0; k < links.length; k++) links[k].classList.remove('on');
+          var l = map[e.target.id];
+          l.classList.add('on');
+          var nav = l.parentNode;
+          var x = l.offsetLeft - nav.offsetLeft;
+          if (x < nav.scrollLeft || x + l.offsetWidth > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = Math.max(0, x - 8);
+        }
+      });
+    }, {rootMargin: '-45% 0px -50% 0px'});
+    document.querySelectorAll('main section').forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+
+</body></html>

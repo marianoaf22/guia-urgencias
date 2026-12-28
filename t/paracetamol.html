@@ -1,0 +1,915 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Protocolo intoxicación por paracetamol</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<style>
+/* Layout: hoja de protocolo de urgencias — algoritmo arriba, pasos de manejo numerados y calculadoras con aspecto de etiqueta de bolsa IV */
+:root{
+  --bg:#F2F5F8; --surface:#FFFFFF; --surface-2:#E8EDF3; --ink:#132030; --muted:#566476; --line:#D2DAE3;
+  --accent:#2347C8; --accent-bg:#E5EBFC; --on-accent:#FFFFFF;
+  --danger:#BF2530; --danger-bg:#FCEAEB;
+  --sev:#86184F; --sev-bg:#F7E5EE;
+  --warn:#9A5A00; --warn-bg:#FFF1D9;
+  --ok:#1B7549; --ok-bg:#E2F3EA;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D131A; --surface:#151D27; --surface-2:#1D2734; --ink:#E5EBF2; --muted:#9BA9B9; --line:#2B3747;
+    --accent:#86A6FF; --accent-bg:#1B2A52; --on-accent:#0A1330;
+    --danger:#FF8A8F; --danger-bg:#3A181C;
+    --sev:#F28DC0; --sev-bg:#3A1A2C;
+    --warn:#F4B758; --warn-bg:#382810;
+    --ok:#62D49C; --ok-bg:#11301F;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D131A; --surface:#151D27; --surface-2:#1D2734; --ink:#E5EBF2; --muted:#9BA9B9; --line:#2B3747;
+  --accent:#86A6FF; --accent-bg:#1B2A52; --on-accent:#0A1330;
+  --danger:#FF8A8F; --danger-bg:#3A181C;
+  --sev:#F28DC0; --sev-bg:#3A1A2C;
+  --warn:#F4B758; --warn-bg:#382810;
+  --ok:#62D49C; --ok-bg:#11301F;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.r{font-size:12px;color:var(--muted);font-family:var(--f-mono);white-space:nowrap}
+
+/* Cabecera */
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{padding-block:26px 22px;display:grid;gap:16px}
+.eyebrow{font-family:var(--f-display);font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-size:15px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(36px,6.4vw,58px);line-height:.98;margin:0;text-wrap:balance;letter-spacing:-.005em;text-transform:uppercase}
+.lead{max-width:70ch;color:var(--muted);font-size:15.5px}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:780px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rule{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);display:grid;gap:4px;align-content:start;min-width:0}
+.rule b{font-family:var(--f-mono);font-size:24px;font-weight:600;color:var(--accent);line-height:1.1}
+.rule strong{font-family:var(--f-display);font-size:18px;font-weight:700;line-height:1.1}
+.rule span{font-size:14px;color:var(--muted)}
+.alert{background:var(--danger-bg);border:1.5px solid var(--danger);border-radius:10px;padding:12px 14px;display:grid;gap:8px}
+.alert .k{font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--danger);font-size:17px}
+.alert ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.alert li{background:var(--surface);border:1px solid var(--danger);border-radius:999px;padding:3px 11px;font-size:14.5px;font-weight:700}
+
+/* Navegación */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:none;font-family:var(--f-display);font-weight:600;font-size:15.5px;letter-spacing:.03em;text-decoration:none;color:var(--ink);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.nav a:hover{border-color:var(--accent);color:var(--accent)}
+.nav a .n{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-right:4px}
+
+/* Secciones */
+main .wrap{display:grid;gap:46px;padding-block:28px 48px}
+section{display:grid;gap:16px;min-width:0}
+.sh{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:7px}
+.sh .n{font-family:var(--f-mono);font-size:14px;font-weight:600;color:var(--surface);background:var(--ink);padding:2px 8px;border-radius:4px}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(26px,4.2vw,34px);line-height:1.02;margin:0;text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+.sh .r{margin-left:auto}
+h3{font-family:var(--f-display);font-weight:700;font-size:21px;margin:0;line-height:1.12;text-wrap:balance}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.grid3{grid-template-columns:1fr}}
+@media (max-width:720px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px;align-content:start;min-width:0}
+.card.tint-sev{background:var(--sev-bg);border-color:var(--sev)}
+.card.tint-nac{background:var(--danger-bg);border-color:var(--danger)}
+.card.tint-acc{background:var(--accent-bg);border-color:var(--accent)}
+.card .foot{font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+
+ul.ck{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+ul.ck li{position:relative;padding-left:26px;font-size:15px}
+ul.ck li::before{content:"•";position:absolute;left:0;top:0;width:20px;font-weight:700;color:var(--accent);text-align:center;line-height:1.5}
+ul.ck li.y::before{content:"✓";color:var(--ok)}
+ul.ck li.x::before{content:"✕";color:var(--danger)}
+ul.ck li.w::before{content:"!";color:var(--warn)}
+
+.chip{display:inline-flex;align-items:center;font-family:var(--f-display);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:14px;padding:2px 9px;border-radius:6px;white-space:nowrap;border:1.5px solid;line-height:1.3}
+.chip.nac{background:var(--danger-bg);color:var(--danger);border-color:var(--danger)}
+.chip.sev{background:var(--sev-bg);color:var(--sev);border-color:var(--sev)}
+.chip.rep{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.chip.no{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.chip.acc{background:var(--accent-bg);color:var(--accent);border-color:var(--accent)}
+
+/* Resultados / desenlaces */
+.out{border-radius:9px;padding:9px 11px;font-size:14.5px;display:block;border:1.5px solid var(--line);background:var(--surface-2)}
+.out > span{display:block}
+.out > span + span{margin-top:3px}
+.out > .k{margin-bottom:2px}
+.out .k{font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:15.5px;line-height:1.15}
+.out.nac{background:var(--danger-bg);border-color:var(--danger)} .out.nac .k{color:var(--danger)}
+.out.sev{background:var(--sev-bg);border-color:var(--sev)} .out.sev .k{color:var(--sev)}
+.out.rep{background:var(--warn-bg);border-color:var(--warn)} .out.rep .k{color:var(--warn)}
+.out.no{background:var(--ok-bg);border-color:var(--ok)} .out.no .k{color:var(--ok)}
+.out .big{font-family:var(--f-mono);font-size:26px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+
+/* Algoritmo */
+.flow{display:flex;flex-direction:column;align-items:center}
+.fnode{width:100%;max-width:640px;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
+.fnode.start{background:var(--ink);color:var(--bg);border-color:var(--ink);font-family:var(--f-display);font-weight:700;font-size:20px;text-align:center;text-transform:uppercase;letter-spacing:.04em}
+.fnode.q{background:var(--accent-bg);border-color:var(--accent);font-weight:700}
+.fnode.q .chip{margin-left:4px}
+.fnode .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.arr{width:2px;height:26px;background:var(--muted);position:relative;flex:none}
+.arr::after{content:"";position:absolute;left:50%;bottom:0;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translate(-50%,0) rotate(45deg)}
+.branches{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+@media (max-width:880px){.branches{grid-template-columns:1fr}}
+.branch{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;min-width:0}
+.btag{display:grid;gap:2px}
+.btag .l{font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--accent)}
+.btag b{font-family:var(--f-display);font-weight:700;font-size:19px;text-transform:uppercase;letter-spacing:.02em;line-height:1.05}
+.step{font-size:14.5px;padding:7px 10px;border-radius:8px;background:var(--surface-2)}
+.step.q{background:var(--accent-bg);font-weight:700}
+.yn{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:start}
+.yn>.l{font-family:var(--f-mono);font-size:12px;font-weight:600;text-align:center;padding:4px 0;border-radius:5px;background:var(--ink);color:var(--bg)}
+.yn>div:last-child{display:grid;gap:6px;min-width:0}
+.fnote{font-size:13px;color:var(--muted)}
+.split{width:100%;max-width:640px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.split{grid-template-columns:1fr}}
+.flow a{font-weight:700}
+
+/* Campos */
+.field{display:grid;gap:5px;min-width:0}
+.field label,.lbl{font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.inrow{display:flex;align-items:center;gap:8px}
+input[type=number]{font-family:var(--f-mono);font-size:21px;font-weight:500;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-width:0;font-variant-numeric:tabular-nums}
+input[type=number]:focus{border-color:var(--accent);outline:none}
+.unit{font-family:var(--f-mono);font-size:14px;color:var(--muted);white-space:nowrap}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-family:var(--f-display);font-weight:600;font-size:16px;letter-spacing:.02em;padding:7px 13px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;line-height:1.2}
+.seg button:hover{border-color:var(--accent)}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ex{display:inline-block;font-family:var(--f-mono);font-size:11.5px;color:var(--warn);background:var(--warn-bg);border-radius:4px;padding:1px 7px;font-weight:600}
+.fields2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+
+/* Curso clínico */
+.course{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+@media (max-width:620px){.course{grid-template-columns:1fr 1fr}}
+.ph{padding:10px;border-radius:8px;background:var(--surface-2);display:grid;gap:3px;align-content:start}
+.ph .t{font-family:var(--f-mono);font-weight:600;font-size:14px}
+.ph span{font-size:13.5px}
+.ph.p2{background:var(--warn-bg)} .ph.p3{background:var(--danger-bg)} .ph.p4{background:var(--ok-bg)}
+
+/* Nomograma */
+.nomo{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:start}
+@media (max-width:880px){.nomo{grid-template-columns:1fr}}
+.plot{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0;display:grid;gap:8px}
+.plot svg{display:block;width:100%;height:auto}
+#plot{min-width:0}
+.chip,.out .k{text-transform:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);padding-inline:4px}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:5px}
+.legend i.l150{border-color:var(--danger)} .legend i.l300{border-color:var(--sev);border-top-style:dashed}
+.nm-early{fill:var(--surface-2)}
+.nm-sev{fill:var(--sev);fill-opacity:.11}
+.nm-nac{fill:var(--danger);fill-opacity:.08}
+.nm-no{fill:var(--ok);fill-opacity:.07}
+.nm-grid{stroke:var(--line);stroke-width:1}
+.nm-tick{fill:var(--muted);font-family:var(--f-mono);font-size:11px}
+.nm-axis{fill:var(--muted);font-family:var(--f-body);font-size:12px}
+.nm-l150{stroke:var(--danger);stroke-width:2.6}
+.nm-l300{stroke:var(--sev);stroke-width:2.6;stroke-dasharray:8 5}
+.nm-lab150{fill:var(--danger);font-family:var(--f-display);font-weight:700;font-size:13.5px}
+.nm-lab300{fill:var(--sev);font-family:var(--f-display);font-weight:700;font-size:13.5px}
+.nm-cross{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3;opacity:.55}
+.nm-pt{stroke:var(--surface);stroke-width:3}
+.nm-pt-nac{fill:var(--danger)} .nm-pt-sev{fill:var(--sev)} .nm-pt-rep{fill:var(--warn)} .nm-pt-no{fill:var(--ok)}
+
+/* Escenarios */
+.scen{display:grid;gap:8px}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.sc p{font-size:14.5px}
+.sc .w{font-weight:700;font-size:15px;grid-column:1}
+.sc .chip{grid-column:2;grid-row:1}
+.sc p:not(.w){grid-column:1 / -1}
+
+/* Calculadora NAC */
+.calc{display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.calc-top{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;align-items:end}
+@media (max-width:620px){.calc-top{grid-template-columns:1fr}}
+.warns{display:grid;gap:6px}
+.warns:empty{display:none}
+.warns div{background:var(--warn-bg);border:1.5px solid var(--warn);border-radius:8px;padding:7px 10px;font-size:14px;font-weight:700}
+.bags{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.bag{background:var(--surface);border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;display:grid;align-content:start;min-width:0}
+.bag .bh{background:var(--ink);color:var(--bg);font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:6px 12px;display:flex;justify-content:space-between;gap:8px;font-size:15.5px}
+.bag .bb{padding:12px;display:grid;gap:6px}
+.bag .big{font-family:var(--f-mono);font-size:28px;font-weight:600;line-height:1.05;font-variant-numeric:tabular-nums}
+.bag .sub{font-size:13.5px;color:var(--muted)}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;border-top:1px dashed var(--line);padding-top:5px}
+.kv span:first-child{color:var(--muted)}
+.kv span:last-child{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right;font-weight:500}
+.tl{display:flex;gap:2px;height:30px}
+.tl div{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:12px;font-weight:600;background:var(--accent);color:var(--on-accent);min-width:30px;overflow:hidden;white-space:nowrap;border-radius:4px}
+.tl div:nth-child(2){opacity:.78} .tl div:nth-child(3){opacity:.6}
+.tlx{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.regnote{font-size:14px;background:var(--surface-2);border-radius:8px;padding:9px 11px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:820px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);display:grid;gap:3px;align-content:start;min-width:0}
+.tile .lbl{font-size:11.5px}
+.tile .v{font-family:var(--f-mono);font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.15}
+.tile .d{font-size:12.5px;color:var(--muted)}
+
+/* King's College */
+.kcc{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.6fr);gap:10px;align-items:stretch}
+@media (max-width:720px){.kcc{grid-template-columns:1fr}}
+.kcc .o{align-self:center;justify-self:center;font-family:var(--f-display);font-weight:700;font-size:20px;color:var(--sev);text-transform:uppercase}
+.kbox{border:2px solid var(--sev);border-radius:10px;padding:12px;background:var(--surface);display:grid;gap:8px;align-content:center}
+.kbox .big{font-family:var(--f-mono);font-size:22px;font-weight:600}
+.kplus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+@media (max-width:460px){.kplus{grid-template-columns:1fr}}
+.kplus div{background:var(--sev-bg);border-radius:8px;padding:8px;font-size:14px;display:grid;gap:2px}
+.kplus b{font-family:var(--f-mono);font-size:16px}
+
+.phone{font-family:var(--f-mono);font-size:20px;font-weight:600;user-select:all;-webkit-user-select:all}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+summary{cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:19px;text-transform:uppercase;letter-spacing:.03em}
+ol.refs{margin:12px 0 0;padding-left:26px;display:grid;gap:6px;font-size:13.5px;color:var(--muted)}
+ol.refs li{overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);background:var(--surface)}
+footer .wrap{padding-block:20px 28px;display:grid;gap:8px;font-size:13.5px;color:var(--muted)}
+footer strong{color:var(--ink)}
+@media print{
+  .nav,body::before{display:none}
+  body{background:#fff}
+  section{break-inside:auto}
+  .card,.bag,.branch,.fnode{break-inside:avoid}
+}
+</style>
+
+<header class="top">
+  <div class="wrap gut">
+    <div class="eyebrow">Protocolo de Urgencias · Toxicología</div>
+    <h1>Intoxicación por paracetamol</h1>
+    <p class="lead">Adulto con ingesta de paracetamol de liberación inmediata, salvo que se indique otra cosa. La decisión depende del tiempo desde la ingesta, la dosis y el nivel sérico interpretado con el nomograma.</p>
+    <div class="rules">
+      <div class="rule"><b>0–8 h</b><strong>NAC lo antes posible</strong><span>Protección máxima si se inicia antes de 8 h. Nunca retrasarla ni negarla por llegar tarde.</span></div>
+      <div class="rule"><b>≥ 4 h</b><strong>Nivel de paracetamol</strong><span>Extraer a partir de las 4 h. Antes no es interpretable en el nomograma.</span></div>
+      <div class="rule"><b>&lt; 4 h</b><strong>Carbón activado</strong><span>Dosis única si la vía aérea está protegida o el paciente colabora.</span></div>
+      <div class="rule"><b>Analítica</b><strong>NAC hasta criterios</strong><span>No se suspende por reloj al terminar el protocolo.</span></div>
+    </div>
+    <div class="alert" role="note">
+      <span class="k">Carga de NAC inmediata, sin esperar el nivel, si:</span>
+      <ul>
+        <li>Hora de ingesta desconocida</li>
+        <li>Llegada &gt; 8 h tras la ingesta</li>
+        <li>Nivel no disponible antes de las 8 h</li>
+        <li>Signos de toxicidad</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Apartados">
+  <div class="wrap gut">
+    <a href="#algoritmo">Algoritmo</a>
+    <a href="#evaluacion"><span class="n">1</span>Evaluar</a>
+    <a href="#carbon"><span class="n">2</span>Carbón</a>
+    <a href="#nomograma"><span class="n">3</span>Nomograma</a>
+    <a href="#nac"><span class="n">4</span>NAC</a>
+    <a href="#suspension"><span class="n">5</span>Suspender</a>
+    <a href="#alto-riesgo"><span class="n">6</span>Alto riesgo</a>
+    <a href="#hepatica"><span class="n">7</span>Fallo hepático</a>
+    <a href="#especiales"><span class="n">8</span>Especiales</a>
+    <a href="#bibliografia">Bibliografía</a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap gut">
+
+<!-- ALGORITMO -->
+<section id="algoritmo" aria-labelledby="h-alg">
+  <div class="sh"><h2 id="h-alg">Algoritmo de manejo</h2><span class="r">[1][2][3][7]</span></div>
+  <div class="flow">
+    <div class="fnode start">Sospecha de intoxicación por paracetamol</div>
+    <div class="arr"></div>
+    <div class="fnode"><strong>Evaluación inicial:</strong> dosis (mg/kg), hora y patrón de ingesta, formulación, coingestas y factores de riesgo. Analítica con hepática, coagulación y renal. <a href="#evaluacion">Ver 1</a></div>
+    <div class="arr"></div>
+    <div class="fnode q">¿Qué tipo de ingesta es?</div>
+    <div class="arr"></div>
+    <div class="branches">
+      <div class="branch">
+        <div class="btag"><span class="l">A</span><b>Aguda, hora conocida</b></div>
+        <div class="step">Carbón activado si &lt; 4 h y vía aérea segura</div>
+        <div class="step">Nivel de paracetamol a las ≥ 4 h</div>
+        <div class="step q">¿Resultado disponible antes de las 8 h?</div>
+        <div class="yn"><span class="l">SÍ</span>
+          <div>
+            <div class="step">Llevar al <a href="#nomograma">nomograma</a></div>
+            <div class="out nac"><span class="k">NAC</span>Nivel en la línea de 150 o por encima</div>
+            <div class="out rep"><span class="k">Repetir nivel en 4–6 h</span>Bajo la línea pero &gt; 10 mg/L con liberación prolongada o coingesta de opioides/anticolinérgicos</div>
+            <div class="out no"><span class="k">No NAC*</span>Bajo la línea de tratamiento</div>
+          </div>
+        </div>
+        <div class="yn"><span class="l">NO</span>
+          <div>
+            <div class="out nac"><span class="k">Carga de NAC ya</span>Continuar según nivel y AST/ALT</div>
+          </div>
+        </div>
+        <p class="fnote">* Valorar NAC con alcoholismo crónico, desnutrición o inductores de CYP2E1 (p. ej., isoniazida).</p>
+      </div>
+      <div class="branch">
+        <div class="btag"><span class="l">B</span><b>Hora desconocida o signos de toxicidad</b></div>
+        <div class="out nac"><span class="k">Carga de NAC inmediata</span>No esperar al resultado del nivel</div>
+        <div class="step">Pedir nivel de paracetamol, AST/ALT, INR</div>
+        <div class="step">Decidir la continuación según nivel y transaminasas</div>
+        <p class="fnote">El consenso de 2023 considera aguda toda presentación entre 4 y 24 h desde el inicio de la sobredosis.</p>
+      </div>
+      <div class="branch">
+        <div class="btag"><span class="l">C</span><b>Ingesta repetida supraterapéutica</b></div>
+        <div class="step">Varias tomas durante &gt; 24 h</div>
+        <div class="step">El nomograma <strong>no sirve</strong> · no descontaminar</div>
+        <div class="step q">¿Paracetamol &gt; 20 mg/L o AST/ALT anormales?</div>
+        <div class="yn"><span class="l">SÍ</span><div><div class="out nac"><span class="k">NAC</span>Hasta cumplir criterios de suspensión</div></div></div>
+        <div class="yn"><span class="l">NO</span><div><div class="out no"><span class="k">No NAC</span>Reevaluar según clínica</div></div></div>
+      </div>
+    </div>
+    <div class="arr"></div>
+    <div class="fnode q">¿Ingesta de alto riesgo? <span class="chip sev">≥ 30 g</span> <span class="chip sev">Sobre la línea de 300</span>
+      <div class="row"><span class="small" style="font-weight:400">Si es así: NAC a dosis aumentada, carbón más allá de 4 h y valorar hemodiálisis, tras consultar con Toxicología. <a href="#alto-riesgo">Ver 6</a></span></div>
+    </div>
+    <div class="arr"></div>
+    <div class="fnode"><strong>Antes de terminar la última bolsa:</strong> paracetamol, AST/ALT e INR.</div>
+    <div class="arr"></div>
+    <div class="split">
+      <div class="out no"><span class="k">Cumple criterios</span>Suspender NAC <a href="#suspension">Ver 5</a></div>
+      <div class="out rep"><span class="k">No cumple</span>Prolongar NAC a 6,25 mg/kg/h y reevaluar</div>
+    </div>
+    <div class="arr"></div>
+    <div class="fnode" style="background:var(--sev-bg);border-color:var(--sev)"><strong>Coagulopatía + encefalopatía:</strong> UCI, mantener NAC IV y contactar pronto con el centro de trasplante hepático. <a href="#hepatica">Ver 7</a></div>
+    <div class="arr"></div>
+    <div class="fnode"><strong>Ingesta intencionada:</strong> valoración por Psiquiatría antes del alta.</div>
+  </div>
+</section>
+
+<!-- 1 EVALUACIÓN -->
+<section id="evaluacion" aria-labelledby="h-ev">
+  <div class="sh"><span class="n">1</span><h2 id="h-ev">Evaluación inicial</h2><span class="r">[1][3][4][5][6][7]</span></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Historia dirigida</h3>
+      <ul class="ck">
+        <li>Dosis total en g y en mg/kg</li>
+        <li>Hora y patrón: toma única o repetida</li>
+        <li>Formulación: ¿liberación prolongada?</li>
+        <li>Coingestas: opioides, anticolinérgicos, difenhidramina</li>
+        <li>Factores de riesgo: alcoholismo crónico, desnutrición, inductores de CYP2E1 (isoniazida)</li>
+      </ul>
+      <div class="out rep"><span class="k">Dosis potencialmente tóxica</span>&gt; 7,5–10 g o &gt; 150–200 mg/kg</div>
+    </div>
+    <div class="card">
+      <h3>Analítica</h3>
+      <ul class="ck">
+        <li class="y">Paracetamol sérico a las <strong>≥ 4 h</strong> (no antes)</li>
+        <li class="y">AST/ALT, bilirrubina, INR</li>
+        <li class="y">Creatinina, BUN, glucosa, electrolitos</li>
+        <li class="w">Ingesta grande o conciencia alterada: gasometría y lactato</li>
+        <li class="w">Ingesta intencionada: salicilatos, etanol y ECG</li>
+      </ul>
+      <p class="small muted"><strong>Unidades:</strong> mcg/mL = mg/L. Para pasar a µmol/L, multiplicar por 6,614.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3>Calculadora de dosis ingerida</h3><span class="ex">Valores de ejemplo</span></div>
+    <div class="fields2">
+      <div class="field"><label for="peso1">Peso</label><div class="inrow"><input type="number" id="peso1" min="1" max="300" step="any" value="70"><span class="unit">kg</span></div></div>
+      <div class="field"><label for="gramos">Paracetamol ingerido</label><div class="inrow"><input type="number" id="gramos" min="0" max="200" step="any" value="10"><span class="unit">g</span></div></div>
+    </div>
+    <div id="doseOut" class="out" aria-live="polite"></div>
+    <p class="small muted">La cantidad referida por el paciente es orientativa. La indicación de NAC la marca el nivel sérico y el contexto clínico.</p>
+  </div>
+
+  <div class="card">
+    <h3>Curso clínico esperado</h3>
+    <div class="course">
+      <div class="ph"><span class="t">0–24 h</span><span>Asintomático o náuseas, vómitos y malestar. La ausencia de síntomas no descarta toxicidad.</span></div>
+      <div class="ph p2"><span class="t">24–72 h</span><span>Hepatotoxicidad clínica y analítica. ALT a menudo &gt; 1.000 UI/L con bilirrubina relativamente baja.</span></div>
+      <div class="ph p3"><span class="t">72–96 h</span><span>Pico de lesión. Posible necrosis tubular renal, hipoglucemia y trombocitopenia.</span></div>
+      <div class="ph p4"><span class="t">&gt; 96 h</span><span>Recuperación completa en ~7 días en la mayoría, o insuficiencia hepática aguda.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 CARBÓN -->
+<section id="carbon" aria-labelledby="h-ca">
+  <div class="sh"><span class="n">2</span><h2 id="h-ca">Descontaminación digestiva</h2><span class="r">[2][3][4][7][8]</span></div>
+  <div class="grid3">
+    <div class="card tint-acc">
+      <h3>Carbón activado · dosis única</h3>
+      <ul class="ck">
+        <li class="y">Dentro de las <strong>4 h</strong> tras la ingesta (máxima eficacia en 1–2 h)</li>
+        <li class="y">Vía aérea protegida o paciente consciente y colaborador</li>
+      </ul>
+      <div class="out"><span class="k">1 g/kg, máx. 50 g (AASLD)</span><span class="big" id="xCarb">50 g</span><span class="small">ACG: 1–2 g/kg</span></div>
+    </div>
+    <div class="card">
+      <h3>Más allá de 4 h</h3>
+      <ul class="ck">
+        <li class="w">Ingesta de alto riesgo (≥ 30 g o sobre la línea de 300)</li>
+        <li class="w">Liberación prolongada con absorción continuada (nivel en ascenso)</li>
+        <li class="w">Las recomendaciones de 2026 contemplan una dosis adicional de carbón</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>No hacer</h3>
+      <ul class="ck">
+        <li class="x">Intubar solo para administrar carbón</li>
+        <li class="x">Lavado gástrico de rutina</li>
+        <li class="x">Descontaminar en la ingesta repetida supraterapéutica</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3 NOMOGRAMA -->
+<section id="nomograma" aria-labelledby="h-no">
+  <div class="sh"><span class="n">3</span><h2 id="h-no">Indicación de NAC · Nomograma</h2><span class="r">[1][5][7]</span></div>
+  <div class="nomo">
+    <div class="plot">
+      <div id="plot" aria-live="off"></div>
+      <div class="legend"><span><i class="l150"></i>Línea de tratamiento: 150 mg/L a las 4 h</span><span><i class="l300"></i>Línea de alto riesgo: 300 mg/L a las 4 h</span></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3>Situar al paciente</h3><span class="ex">Ejemplo</span></div>
+      <div class="field"><label for="horas">Horas desde la ingesta</label><div class="inrow"><input type="number" id="horas" min="0" max="48" step="0.5" value="6"><span class="unit">h</span></div></div>
+      <div class="field"><label for="nivel">Paracetamol sérico</label><div class="inrow"><input type="number" id="nivel" min="0" step="any" value="120"><span class="unit" id="nivelU">mg/L</span></div></div>
+      <div class="seg" role="group" aria-label="Unidades">
+        <button type="button" data-unit="mg" aria-pressed="true">mg/L · mcg/mL</button>
+        <button type="button" data-unit="umol" aria-pressed="false">µmol/L</button>
+      </div>
+      <div id="nomoOut" class="out" aria-live="polite"></div>
+      <p class="small muted">Solo para ingesta aguda única, hora conocida y liberación inmediata, con muestra extraída a las ≥ 4 h.</p>
+    </div>
+  </div>
+
+  <h3>Escenarios</h3>
+  <div class="scen">
+    <div class="sc"><span class="w">Aguda, hora conocida, nivel a las ≥ 4 h disponible antes de 8 h</span><span class="chip acc">Nomograma</span><p>Tratar si el nivel está en la línea de tratamiento o por encima: 150 mg/L a las 4 h, 75 a las 8 h, 37,5 a las 12 h.</p></div>
+    <div class="sc"><span class="w">Hora desconocida, llegada &gt; 8 h, nivel no disponible antes de 8 h o signos de toxicidad</span><span class="chip nac">Carga ya</span><p>Dosis de carga inmediata y decidir la continuación según nivel y transaminasas.</p></div>
+    <div class="sc"><span class="w">Nivel bajo la línea, hora conocida, muestra a las ≥ 4 h</span><span class="chip no">No NAC</span><p>Valorar tratamiento en alcoholismo crónico, desnutrición o con inductores de CYP2E1.</p></div>
+    <div class="sc"><span class="w">Liberación prolongada</span><span class="chip rep">Repetir</span><p>Si el nivel a las 4–12 h está bajo la línea pero es &gt; 10 mg/L, repetirlo a las 4–6 h.</p></div>
+    <div class="sc"><span class="w">Coingesta de opioides o anticolinérgicos</span><span class="chip rep">Repetir</span><p>Nivel bajo la línea pero &gt; 10 mg/L: repetir a las 4–6 h por vaciamiento gástrico retardado.</p></div>
+    <div class="sc"><span class="w">Ingesta repetida supraterapéutica (&gt; 24 h)</span><span class="chip nac">NAC si…</span><p>El nomograma no sirve. Dar NAC si paracetamol &gt; 20 mg/L o AST/ALT anormales.</p></div>
+  </div>
+</section>
+
+<!-- 4 NAC -->
+<section id="nac" aria-labelledby="h-nac">
+  <div class="sh"><span class="n">4</span><h2 id="h-nac">Administración de N-acetilcisteína</h2><span class="r">[1][4][6][9][10][11]</span></div>
+  <div class="calc">
+    <div class="calc-top">
+      <div class="field"><label for="peso2">Peso real</label><div class="inrow"><input type="number" id="peso2" min="1" max="300" step="any" value="70"><span class="unit">kg</span></div></div>
+      <div class="field"><span class="lbl" id="regLbl">Régimen</span>
+        <div class="seg" role="group" aria-labelledby="regLbl" id="regSeg">
+          <button type="button" data-reg="tres" aria-pressed="true">3 bolsas · 21 h</button>
+          <button type="button" data-reg="dos" aria-pressed="false">2 bolsas · 20 h</button>
+          <button type="button" data-reg="snap" aria-pressed="false">SNAP · 12 h</button>
+          <button type="button" data-reg="sarpo" aria-pressed="false">SARPO · 12 h</button>
+          <button type="button" data-reg="oral" aria-pressed="false">Oral · 72 h</button>
+        </div>
+      </div>
+    </div>
+    <div class="warns" id="nacWarn" aria-live="polite"></div>
+    <div>
+      <div class="tl" id="tl"></div>
+      <div class="tlx"><span>0 h</span><span id="tlEnd">21 h</span></div>
+    </div>
+    <div class="bags" id="bags"></div>
+    <div class="regnote" id="regNote"></div>
+    <div class="tiles">
+      <div class="tile"><span class="lbl">Total del curso</span><span class="v" id="xTot">—</span><span class="d" id="xTotD">—</span></div>
+      <div class="tile"><span class="lbl">Prolongación</span><span class="v" id="xProl">—</span><span class="d">6,25 mg/kg/h · máx. 625 mg/h</span></div>
+      <div class="tile"><span class="lbl">Alto riesgo / hemodiálisis</span><span class="v" id="xHigh">—</span><span class="d">≥ 12,5 mg/kg/h · tras consultar Toxicología</span></div>
+      <div class="tile"><span class="lbl">Peso para el cálculo</span><span class="v" id="xCap">—</span><span class="d">Peso real con tope en 100 kg</span></div>
+    </div>
+    <p class="small muted">Conversión a mL calculada para una presentación al 20 % (200 mg/mL). Volúmenes de dilución de ficha técnica solo para el régimen de 3 bolsas en ≥ 40 kg. Comprobar la presentación disponible con Farmacia.</p>
+  </div>
+
+  <div class="grid3">
+    <div class="card">
+      <h3>Elección de vía</h3>
+      <ul class="ck">
+        <li><strong>ACG:</strong> prefiere IV por facilidad de uso y tolerancia</li>
+        <li><strong>AASLD:</strong> IV si intolerancia oral, íleo o embarazo</li>
+        <li>Oral: repetir la dosis si vomita en &lt; 1 h; el carbón previo no obliga a separar las dosis</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Reacciones anafilactoides</h3>
+      <ul class="ck">
+        <li>Sobre todo durante la carga (0,2–21 %): exantema, urticaria, prurito</li>
+        <li class="y">Carga en 60 min en lugar de 15 min: menos efectos adversos</li>
+        <li class="w">Más allá del rubor: parar, antihistamínico y reanudar al ceder</li>
+        <li class="y"><strong>No contraindican continuar</strong>, salvo reacción grave o recurrente</li>
+      </ul>
+    </div>
+    <div class="card tint-nac">
+      <h3>Seguridad</h3>
+      <ul class="ck">
+        <li class="x"><strong>Nunca</strong> usar por vía IV la solución oral/inhalatoria (anafilaxia mortal, edema cerebral, SHU)</li>
+        <li class="w">La NAC eleva el INR un 15–30 % por sí misma: comparar con el INR basal</li>
+        <li class="w">&lt; 40 kg: volúmenes reducidos por riesgo de sobrecarga hídrica e hiponatremia</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5 SUSPENSIÓN -->
+<section id="suspension" aria-labelledby="h-su">
+  <div class="sh"><span class="n">5</span><h2 id="h-su">Reevaluar, prolongar o suspender</h2><span class="r">[2][3][12]</span></div>
+  <div class="flow">
+    <div class="fnode"><strong>Antes de que termine el protocolo:</strong> repetir paracetamol, AST/ALT e INR.</div>
+    <div class="arr"></div>
+    <div class="split">
+      <div class="out rep"><span class="k">Continuar NAC si…</span>Paracetamol aún detectable · transaminasas en ascenso · INR elevado</div>
+      <div class="out no"><span class="k">Suspender si se cumplen los criterios</span>Ver abajo; varían entre fuentes</div>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="card tint-acc">
+      <h3>Prolongación</h3>
+      <div class="out"><span class="k">6,25 mg/kg/h</span><span class="big" id="xProl2">—</span><span class="small">Máx. 625 mg/h con tope de 100 kg</span></div>
+      <p class="small">Mantener hasta que la ALT descienda y el INR sea &lt; 2.</p>
+    </div>
+    <div class="card">
+      <h3>Criterios ACG 2023</h3>
+      <ul class="ck">
+        <li class="y">Más usado: <strong>INR &lt; 1,5</strong></li>
+        <li>Alternativas: ALT &lt; 50 % del pico, o 3 valores consecutivos &lt; 1.000 UI/L</li>
+        <li>INR &lt; 2</li>
+        <li>Paracetamol indetectable</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Revisión 2025 · ingesta aguda</h3>
+      <ul class="ck">
+        <li class="y">Paracetamol <strong>&lt; 10 mg/L</strong></li>
+        <li class="y">AST/ALT estables o en descenso</li>
+        <li class="y">INR aceptable</li>
+      </ul>
+      <p class="small muted">Recuerda: la NAC sube el INR un 15–30 %.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 ALTO RIESGO -->
+<section id="alto-riesgo" aria-labelledby="h-ar">
+  <div class="sh"><span class="n">6</span><h2 id="h-ar">Ingesta de alto riesgo</h2><span class="r">[7][13–16]</span></div>
+  <div class="out sev"><span class="k">Definición</span><span><strong>≥ 30 g</strong> ingeridos o concentración <strong>por encima de la línea de alto riesgo</strong> del nomograma (300 mg/L a las 4 h).</span></div>
+  <div class="grid3">
+    <div class="card">
+      <h3>Manejo</h3>
+      <ul class="ck">
+        <li>Carbón activado también más allá de 4 h</li>
+        <li>Buscar disfunción mitocondrial: conciencia alterada, acidosis metabólica, hiperlactatemia</li>
+        <li>Descartar otras causas de encefalopatía</li>
+        <li class="w"><strong>Aumentar la NAC tras consultar con Toxicología.</strong> Estrategia descrita: duplicar la última bolsa a 200 mg/kg en 16 h (12,5 mg/kg/h)</li>
+      </ul>
+      <div class="out"><span class="k">Última bolsa doblada</span><span class="big" id="xHigh2">—</span><span class="small" id="xHigh2d">—</span></div>
+    </div>
+    <div class="card tint-sev">
+      <h3>Hemodiálisis</h3>
+      <div class="out sev"><span class="k">Indicada, además de NAC, si</span>Paracetamol <strong>≥ 900 mg/L</strong> con acidosis o alteración de la conciencia</div>
+      <ul class="ck">
+        <li>Durante la sesión, NAC IV a <strong>≥ 12,5 mg/kg/h</strong></li>
+        <li>El régimen oral no requiere ajuste</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Fomepizol <span class="chip rep">Fuera de ficha</span></h3>
+      <ul class="ck">
+        <li>Inhibe CYP2E1 y la formación de NAPQI</li>
+        <li>En voluntarios (2026) redujo los metabolitos de NAPQI un 60–70 %</li>
+        <li class="x">Sin ensayos aleatorizados de beneficio clínico añadido a la NAC</li>
+        <li class="w">Solo ingestas masivas, con toxicólogo, no de rutina</li>
+      </ul>
+      <div class="out"><span class="k">15 mg/kg IV → 10 mg/kg/12 h</span><span class="big" id="xFom">—</span><span class="small" id="xFomD">—</span></div>
+    </div>
+  </div>
+  <div class="card tint-acc">
+    <h3>Consulta toxicológica</h3>
+    <p>Servicio de Información Toxicológica (INTCF), 24 h: <span class="phone">91 562 04 20</span></p>
+  </div>
+</section>
+
+<!-- 7 HEPÁTICA -->
+<section id="hepatica" aria-labelledby="h-he">
+  <div class="sh"><span class="n">7</span><h2 id="h-he">Insuficiencia hepática aguda</h2><span class="r">[2][3][6]</span></div>
+  <div class="out sev"><span class="k">Coagulopatía + encefalopatía</span><span>Ingreso en UCI y derivación precoz a un centro de trasplante hepático.</span></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Mantener la NAC IV</h3>
+      <p>AASLD y ACG 2023 recomiendan continuarla mientras persistan la coagulopatía y la encefalopatía. La sugerencia de la ficha oral de suspenderla en la encefalopatía no tiene datos que la respalden.</p>
+    </div>
+    <div class="card">
+      <h3>Pronóstico</h3>
+      <p>Con encefalopatía, cerca de <strong>1 de cada 3</strong> pacientes muere o necesita trasplante. El resto suele recuperarse por completo en unos 7 días.</p>
+      <p class="small muted">Factores pronósticos: grado de encefalopatía, coagulopatía y acidosis.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Criterios del King's College · candidatos a trasplante</h3>
+    <div class="kcc">
+      <div class="kbox"><span class="lbl">Tras la reanimación</span><span class="big">pH &lt; 7,30</span><span class="small">pH arterial</span></div>
+      <div class="o">o</div>
+      <div class="kbox"><span class="lbl">Los tres en 24 h</span>
+        <div class="kplus">
+          <div><span class="small">Encefalopatía</span><b>Grado III–IV</b></div>
+          <div><span class="small">INR</span><b>&gt; 6,5</b></div>
+          <div><span class="small">Creatinina</span><b>&gt; 3,4 mg/dL</b><span class="small">300 µmol/L</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="small"><strong>Marcadores adicionales de mal pronóstico:</strong> lactato elevado tras reposición de volumen (criterios modificados: &gt; 3,5 mmol/L a las 4 h o &gt; 3,0 mmol/L tras reanimación) y fosfato &gt; 1,2 mmol/L a las 48–96 h.</p>
+  </div>
+</section>
+
+<!-- 8 ESPECIALES -->
+<section id="especiales" aria-labelledby="h-es">
+  <div class="sh"><span class="n">8</span><h2 id="h-es">Poblaciones especiales</h2><span class="r">[1][3]</span></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Embarazo</h3>
+      <ul class="ck">
+        <li class="y">Mismos umbrales y mismas dosis</li>
+        <li class="y">Vía <strong>IV preferida</strong></li>
+        <li>Paracetamol y NAC atraviesan la placenta; retrasar el tratamiento aumenta la morbimortalidad materna y fetal</li>
+        <li class="w">&gt; 20 semanas: monitorización fetal</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Niños y pacientes de &lt; 40 kg</h3>
+      <ul class="ck">
+        <li>Carbón activado 1 g/kg (máx. 50 g)</li>
+        <li class="w">≤ 40 kg: el régimen de 3 bolsas es el único IV aprobado</li>
+        <li class="w">&lt; 40 kg: volúmenes de dilución reducidos (sobrecarga hídrica, hiponatremia)</li>
+      </ul>
+      <p class="small muted">El texto de origen se interrumpe en este apartado. Completar con el protocolo pediátrico del centro.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BIBLIOGRAFÍA -->
+<section id="bibliografia" aria-label="Bibliografía">
+  <details>
+    <summary>Bibliografía (16)</summary>
+    <ol class="refs">
+      <li>Acetylcysteine. Food and Drug Administration. Actualizado 2025-07-31.</li>
+      <li>Shingina A, Mukhtar N, Wakim-Fleming J, et al. Acute Liver Failure Guidelines. Am J Gastroenterol. 2023;118(7):1128-53. doi:10.14309/ajg.0000000000002340</li>
+      <li>Fontana RJ, Liou I, Reuben A, et al. AASLD Practice Guidance on Drug, Herbal, and Dietary Supplement-Induced Liver Injury. Hepatology. 2023;77(3):1036-65. doi:10.1002/hep.32689</li>
+      <li>Chiew AL, Gluud C, Brok J, et al. Interventions for paracetamol (acetaminophen) overdose. Cochrane Database Syst Rev. 2018. doi:10.1002/14651858.CD003328.pub3</li>
+      <li>Acetaminophen. Food and Drug Administration. Actualizado 2023-11-01.</li>
+      <li>Acetylcysteine. Food and Drug Administration. Actualizado 2026-04-11.</li>
+      <li>Dart RC, Mullins ME, Matoushek T, et al. Management of Acetaminophen Poisoning in the US and Canada: A Consensus Statement. JAMA Netw Open. 2023;6(8):e2327739. doi:10.1001/jamanetworkopen.2023.27739</li>
+      <li>Hoegberg LCG, Gosselin S, Buckley NA, et al. Recommendations From the Clinical Toxicology Recommendations Collaborative on the Administration of Activated Charcoal in Acute Oral Overdose. Clin Toxicol. 2026;64(6):419-75. doi:10.1080/15563650.2025.2609807</li>
+      <li>Vega IL, Griswold MK, Laskey D. Acute Medication Poisoning. Am Fam Physician. 2024;109(2):143-53.</li>
+      <li>Bateman DN, Dear JW, Thomas SH. New Regimens for Intravenous Acetylcysteine, Where Are We Now? Clin Toxicol. 2016;54(2):75-8. doi:10.3109/15563650.2015.1121545</li>
+      <li>Isbister G, Chiew A, Buckley N, et al. A Non-Inferiority Randomised Controlled Trial of a Shorter Acetylcysteine Regimen for Paracetamol Overdose: The SARPO Trial. J Hepatol. 2025;83(4):881-7. doi:10.1016/j.jhep.2025.05.008</li>
+      <li>Mehrpour O, Soltani M, Karami-Mohajeri S, Khanamani Falahatipour S. Acetaminophen Poisoning: Contemporary Intravenous Acetylcysteine Regimens and Early Discharge Pathways. Expert Opin Pharmacother. 2025. doi:10.1080/14656566.2025.2610370</li>
+      <li>Anand S, Buckley NA, Stathakis P, et al. Effects of Fomepizole on Acetaminophen Oxidative Metabolism: A Randomized, Crossover Study in Human Volunteers. Clin Pharmacol Ther. 2026;120(3):795-805. doi:10.1002/cpt.70379</li>
+      <li>Link SL, Rampon G, Osmon S, Scalzo AJ, Rumack BH. Fomepizole as an Adjunct in Acetylcysteine Treated Acetaminophen Overdose Patients: A Case Series. Clin Toxicol. 2022;60(4):472-7. doi:10.1080/15563650.2021.1996591</li>
+      <li>Pourbagher-Shahri AM, Schimmel J, Shirazi FM, Nakhaee S, Mehrpour O. Use of Fomepizole (4-Methylpyrazole) for Acetaminophen Poisoning: A Scoping Review. Toxicol Lett. 2022;355:47-61. doi:10.1016/j.toxlet.2021.11.005</li>
+      <li>Pepin L, Matsler N, Fontes A, et al. Fomepizole Therapy for Acetaminophen-Induced Liver Failure in an Infant. Pediatrics. 2023;152(4):e2022061033. doi:10.1542/peds.2022-061033</li>
+    </ol>
+  </details>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap gut">
+    <p><strong>Herramienta de apoyo para profesionales.</strong> No sustituye el juicio clínico ni el protocolo aprobado del centro. Verificar dosis y presentaciones con Farmacia.</p>
+    <p>Añadido a los datos de origen para su validación: valor de la línea de alto riesgo (300 mg/L, Dart 2023), volúmenes de dilución del régimen de 3 bolsas, conversión a mL de solución al 20 %, teléfono del SIT, valoración psiquiátrica y umbrales de lactato de los criterios de King's College modificados.</p>
+    <p>Versión: noviembre 2026.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var S = { peso:70, g:10, h:6, lvl:120, unit:'mg', reg:'tres' };
+  var UMOL = 6.614;
+
+  function nf(n, d){ d = d||0; return Number(n).toLocaleString('es-ES',{minimumFractionDigits:d, maximumFractionDigits:d}); }
+  function num(v){ if(typeof v==='string') v = v.replace(',','.'); var n = parseFloat(v); return isFinite(n) ? n : NaN; }
+  function nfx(n){ return Number(n).toLocaleString('es-ES',{maximumFractionDigits:2}); }
+  function mgTxt(n){ return nf(Math.round(n))+' mg'; }
+  function gTxt(n){ return nfx(Math.round(n/100)/10)+' g'; }
+  function hTxt(h){ return h<1 ? nf(h*60)+' min' : (h===1 ? '60 min' : nf(h)+' h'); }
+  function validW(){ return S.peso>0 && S.peso<=300; }
+  function capW(){ return Math.min(S.peso,100); }
+
+  /* Dosis ingerida */
+  function updDose(){
+    var out = $('doseOut');
+    if(!validW() || !(S.g>=0)){ out.className='out'; out.innerHTML='<span class="k">Introduce peso y gramos</span>'; return; }
+    var mgkg = S.g*1000/S.peso, cls, k, t;
+    if(S.g>=30){ cls='sev'; k='Alto riesgo · ≥ 30 g'; t='Seguir el apartado 6 y consultar con Toxicología.'; }
+    else if(mgkg>=150 || S.g>=7.5){ cls='nac'; k='Potencialmente tóxica'; t='Supera el umbral habitual (> 7,5–10 g o > 150–200 mg/kg).'; }
+    else { cls='rep'; k='Bajo el umbral habitual'; t='No descarta toxicidad: decide el nivel sérico.'; }
+    out.className='out '+cls;
+    out.innerHTML='<span class="big">'+nf(mgkg)+' mg/kg</span><span class="k">'+k+'</span><span>'+t+'</span>';
+  }
+
+  /* Nomograma */
+  function L150(t){ return 150*Math.pow(2,-(t-4)/4); }
+  function lvlMg(){ return S.unit==='umol' ? S.lvl/UMOL : S.lvl; }
+  function classify(t,c){
+    if(t<4) return {cls:'rep', k:'Demasiado pronto', t:'Antes de 4 h el nivel no es interpretable. Repetir a las 4 h de la ingesta.'};
+    if(t>24) return {cls:'rep', k:'Fuera del nomograma', t:'Más de 24 h: el nomograma no es aplicable. Decidir según nivel detectable, AST/ALT y clínica; ante la duda, iniciar NAC.'};
+    var l = L150(t);
+    if(c>=2*l) return {cls:'sev', k:'NAC · alto riesgo', t:'Por encima de la línea de 300 ('+nf(2*l,1)+' mg/L a las '+nf(t,1)+' h). Iniciar NAC y aplicar el apartado 6.'};
+    if(c>=l) return {cls:'nac', k:'NAC indicada', t:'En la línea de tratamiento o por encima ('+nf(l,1)+' mg/L a las '+nf(t,1)+' h).'};
+    if(c>10) return {cls:'rep', k:'Bajo la línea · vigilar', t:'Línea a las '+nf(t,1)+' h: '+nf(l,1)+' mg/L. Con liberación prolongada o coingesta de opioides/anticolinérgicos, repetir el nivel en 4–6 h. Valorar NAC si hay factores de riesgo.'};
+    return {cls:'no', k:'No precisa NAC', t:'Línea a las '+nf(t,1)+' h: '+nf(l,1)+' mg/L. Valorar NAC solo con factores de riesgo (alcoholismo, desnutrición, inductores de CYP2E1).'};
+  }
+  var lastW = 0;
+  function drawNomo(force){
+    var box = $('plot');
+    var cw = box.clientWidth;
+    if(!cw) return;
+    if(!force && cw===lastW) return;
+    lastW = cw;
+    var W = Math.max(290, Math.min(760, cw));
+    var H = Math.round(Math.max(250, Math.min(430, W*0.64)));
+    var m = {l:44, r:12, t:20, b:40}, pw = W-m.l-m.r, ph = H-m.t-m.b;
+    var ymin=2, ymax=1000, LG=Math.log10;
+    function X(t){ return m.l + t/24*pw; }
+    function Y(c){ return m.t + (LG(ymax)-LG(c))/(LG(ymax)-LG(ymin))*ph; }
+    function P(pts){ return pts.map(function(p){ return X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1); }).join(' '); }
+    var e24 = L150(24);
+    var s = '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="Nomograma de Rumack-Matthew con líneas de 150 y 300 y el punto del paciente">';
+    s += '<rect x="'+X(0)+'" y="'+m.t+'" width="'+(X(4)-X(0))+'" height="'+ph+'" class="nm-early"/>';
+    s += '<polygon points="'+P([[4,ymax],[24,ymax],[24,2*e24],[4,300]])+'" class="nm-sev"/>';
+    s += '<polygon points="'+P([[4,300],[24,2*e24],[24,e24],[4,150]])+'" class="nm-nac"/>';
+    s += '<polygon points="'+P([[4,150],[24,e24],[24,ymin],[4,ymin]])+'" class="nm-no"/>';
+    [2,5,10,20,50,100,200,500,1000].forEach(function(v){
+      s += '<line x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" class="nm-grid"/>';
+      s += '<text x="'+(m.l-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" class="nm-tick">'+nf(v)+'</text>';
+    });
+    for(var t=0; t<=24; t+=4){
+      s += '<line x1="'+X(t).toFixed(1)+'" x2="'+X(t).toFixed(1)+'" y1="'+m.t+'" y2="'+(m.t+ph)+'" class="nm-grid"/>';
+      s += '<text x="'+X(t).toFixed(1)+'" y="'+(m.t+ph+15)+'" text-anchor="middle" class="nm-tick">'+t+'</text>';
+    }
+    s += '<text x="'+(X(2)).toFixed(1)+'" y="'+(m.t+ph-8)+'" text-anchor="middle" class="nm-axis">&lt; 4 h</text>';
+    s += '<text x="'+(m.l+pw/2).toFixed(1)+'" y="'+(H-4)+'" text-anchor="middle" class="nm-axis">Horas desde la ingesta</text>';
+    s += '<text x="'+(m.l-6)+'" y="'+(m.t-7)+'" text-anchor="end" class="nm-axis">mg/L</text>';
+    s += '<line x1="'+X(4).toFixed(1)+'" y1="'+Y(300).toFixed(1)+'" x2="'+X(24).toFixed(1)+'" y2="'+Y(2*e24).toFixed(1)+'" class="nm-l300"/>';
+    s += '<line x1="'+X(4).toFixed(1)+'" y1="'+Y(150).toFixed(1)+'" x2="'+X(24).toFixed(1)+'" y2="'+Y(e24).toFixed(1)+'" class="nm-l150"/>';
+    var ang = Math.atan2(Y(e24)-Y(150), X(24)-X(4))*180/Math.PI;
+    function lab(tt, c, txt, cls){ return '<text transform="translate('+X(tt).toFixed(1)+','+(Y(c)-6).toFixed(1)+') rotate('+ang.toFixed(2)+')" class="'+cls+'">'+txt+'</text>'; }
+    s += lab(14, 2*L150(14), 'Alto riesgo · 300', 'nm-lab300');
+    s += lab(14, L150(14), 'Tratamiento · 150', 'nm-lab150');
+    var c = lvlMg(), h = S.h;
+    if(h>=0 && c>0){
+      var tx = Math.min(24, Math.max(0, h)), cy = Math.min(ymax, Math.max(ymin, c));
+      var res = classify(h, c);
+      s += '<line x1="'+X(tx).toFixed(1)+'" x2="'+X(tx).toFixed(1)+'" y1="'+Y(cy).toFixed(1)+'" y2="'+(m.t+ph)+'" class="nm-cross"/>';
+      s += '<line x1="'+m.l+'" x2="'+X(tx).toFixed(1)+'" y1="'+Y(cy).toFixed(1)+'" y2="'+Y(cy).toFixed(1)+'" class="nm-cross"/>';
+      s += '<circle cx="'+X(tx).toFixed(1)+'" cy="'+Y(cy).toFixed(1)+'" r="7.5" class="nm-pt nm-pt-'+res.cls+'"/>';
+    }
+    s += '</svg>';
+    box.innerHTML = s;
+  }
+  function updNomo(){
+    var out = $('nomoOut');
+    var c = lvlMg();
+    if(!(S.h>=0) || !(c>=0) || isNaN(S.lvl)){ out.className='out'; out.innerHTML='<span class="k">Introduce horas y nivel</span>'; drawNomo(true); return; }
+    var r = classify(S.h, c);
+    var eq = S.unit==='umol' ? nf(S.lvl)+' µmol/L = '+nf(c,1)+' mg/L' : nf(S.lvl,S.lvl%1?1:0)+' mg/L = '+nf(S.lvl*UMOL)+' µmol/L';
+    out.className = 'out '+r.cls;
+    out.innerHTML = '<span class="k">'+r.k+'</span><span>'+r.t+'</span><span class="small muted mono">'+eq+'</span>';
+    drawNomo(true);
+  }
+
+  /* NAC */
+  var REG = {
+    tres:{ total:21, bags:[{mgkg:150,h:1,vol:200},{mgkg:50,h:4,vol:500},{mgkg:100,h:16,vol:1000}], note:'<strong>Estándar clásico.</strong> Único régimen IV aprobado en ≤ 40 kg. Pasar la carga en 60 min, no en 15. Máximo por curso: 30 g (15 + 5 + 10 g).' },
+    dos:{ total:20, bags:[{mgkg:200,h:4},{mgkg:100,h:16}], note:'<strong>Solo en ≥ 41 kg.</strong> Menos exposición precoz y probablemente menos reacciones. Máximo por curso: 30 g (20 + 10 g).' },
+    snap:{ total:12, bags:[{mgkg:100,h:2},{mgkg:200,h:10}], note:'<strong>Fuera de ficha técnica en EE. UU.</strong> Reacciones anafilactoides graves en 5/108 frente a 31/100 con el estándar; el ensayo no tenía potencia para demostrar equivalencia de eficacia. Máximo 30 g.' },
+    sarpo:{ total:12, bags:[{mgkg:200,h:4},{mgkg:50,h:8}], note:'<strong>No inferior al régimen de 20 h</strong> en ingestas ≤ 30 g con llegada en ≤ 8 h. No extrapolable a ingestas masivas ni escalonadas.' },
+    oral:{ total:72, oral:true, note:'<strong>Oral 72 h:</strong> repetir la dosis si vomita en menos de 1 h. Diluir al 5 % en refresco. El carbón previo no exige separar las dosis. Máximos: carga 14 g, mantenimiento 7 g.' }
+  };
+  function kv(a,b){ return '<div class="kv"><span>'+a+'</span><span>'+b+'</span></div>'; }
+  function updNac(){
+    var bagsEl=$('bags'), warnEl=$('nacWarn'), tl=$('tl');
+    var R = REG[S.reg];
+    if(!validW()){
+      warnEl.innerHTML='<div>Introduce un peso válido (1–300 kg).</div>';
+      bagsEl.innerHTML=''; tl.innerHTML=''; $('regNote').innerHTML=R.note;
+      ['xTot','xTotD','xProl','xHigh','xCap','xProl2','xHigh2','xHigh2d','xFom','xFomD','xCarb'].forEach(function(id){ $(id).textContent='—'; });
+      return;
+    }
+    var w=S.peso, cw=capW(), warns=[];
+    if(w>100) warns.push('Peso > 100 kg: dosis calculadas con el tope de 100 kg.');
+    if(S.reg==='dos' && w<41) warns.push('El régimen de 2 bolsas solo está indicado en ≥ 41 kg. Usa el de 3 bolsas.');
+    else if(w<=40 && !R.oral && S.reg!=='tres') warns.push('En ≤ 40 kg el único régimen IV aprobado es el de 3 bolsas.');
+    if(w<40 && !R.oral) warns.push('< 40 kg: usar volúmenes de dilución reducidos (sobrecarga hídrica, hiponatremia). Confirmar con Farmacia.');
+    warnEl.innerHTML = warns.map(function(x){ return '<div>'+x+'</div>'; }).join('');
+
+    var html='', tlh='', totMgkg=0;
+    if(R.oral){
+      var load=140*cw, mt=70*cw;
+      totMgkg = 140+70*17;
+      html += '<div class="bag"><div class="bh"><span>Carga</span><span>0 h</span></div><div class="bb"><span class="big">'+mgTxt(load)+'</span><span class="sub">140 mg/kg vía oral</span>'+kv('Dosis única','140 mg/kg')+'</div></div>';
+      html += '<div class="bag"><div class="bh"><span>Mantenimiento</span><span>× 17</span></div><div class="bb"><span class="big">'+mgTxt(mt)+'</span><span class="sub">70 mg/kg cada 4 h</span>'+kv('Desde','4 h')+kv('Hasta','72 h')+'</div></div>';
+      tlh = '<div style="flex:4 1 0">Carga</div><div style="flex:68 1 0">70 mg/kg cada 4 h × 17</div>';
+    } else {
+      R.bags.forEach(function(b,i){
+        var dose=b.mgkg*cw, ml=dose/200, rate=dose/b.h;
+        totMgkg += b.mgkg;
+        var rows = kv('Dosis', b.mgkg+' mg/kg') + kv('NAC 20 %', nf(ml,1)+' mL') + kv('Duración', hTxt(b.h)) + kv('Ritmo de fármaco', nf(rate)+' mg/h');
+        if(b.vol && w>=40){
+          var vt = b.vol+ml;
+          rows += kv('Dilución', b.vol+' mL SG 5 %') + kv('Bomba', '≈ '+nf(vt/b.h,1)+' mL/h');
+        }
+        html += '<div class="bag"><div class="bh"><span>Bolsa '+(i+1)+'</span><span>'+hTxt(b.h)+'</span></div><div class="bb"><span class="big">'+mgTxt(dose)+'</span><span class="sub">'+nfx(b.mgkg/b.h)+' mg/kg/h</span>'+rows+'</div></div>';
+        tlh += '<div style="flex:'+b.h+' 1 0" title="Bolsa '+(i+1)+'">'+hTxt(b.h)+'</div>';
+      });
+    }
+    bagsEl.innerHTML = html;
+    tl.innerHTML = tlh;
+    $('tlEnd').textContent = R.total+' h';
+    $('regNote').innerHTML = R.note;
+    $('xTot').textContent = gTxt(totMgkg*cw);
+    $('xTotD').textContent = nf(totMgkg)+' mg/kg en '+R.total+' h';
+    $('xProl').textContent = nf(6.25*cw)+' mg/h';
+    $('xProl2').textContent = nf(6.25*cw)+' mg/h';
+    $('xHigh').textContent = nf(12.5*cw)+' mg/h';
+    $('xCap').textContent = nf(cw, cw%1?1:0)+' kg';
+    $('xHigh2').textContent = mgTxt(200*cw);
+    $('xHigh2d').textContent = 'en 16 h · '+nf(12.5*cw)+' mg/h';
+    $('xFom').textContent = mgTxt(15*w);
+    $('xFomD').textContent = 'Después '+mgTxt(10*w)+' cada 12 h (peso real)';
+    $('xCarb').textContent = nf(Math.min(w,50), w<50&&w%1?1:0)+' g';
+  }
+
+  function updAll(){ updDose(); updNac(); }
+
+  /* Eventos */
+  function onPeso(e){
+    S.peso = num(e.target.value);
+    var other = e.target.id==='peso1' ? $('peso2') : $('peso1');
+    other.value = e.target.value;
+    updAll();
+  }
+  $('peso1').addEventListener('input', onPeso);
+  $('peso2').addEventListener('input', onPeso);
+  $('gramos').addEventListener('input', function(e){ S.g = num(e.target.value); updDose(); });
+  $('horas').addEventListener('input', function(e){ S.h = num(e.target.value); updNomo(); });
+  $('nivel').addEventListener('input', function(e){ S.lvl = num(e.target.value); updNomo(); });
+  document.querySelectorAll('[data-unit]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var u = btn.getAttribute('data-unit');
+      if(u===S.unit) return;
+      if(!isNaN(S.lvl)){
+        S.lvl = u==='umol' ? Math.round(S.lvl*UMOL) : Math.round(S.lvl/UMOL*10)/10;
+        $('nivel').value = S.lvl;
+      }
+      S.unit = u;
+      $('nivelU').textContent = u==='umol' ? 'µmol/L' : 'mg/L';
+      document.querySelectorAll('[data-unit]').forEach(function(b){ b.setAttribute('aria-pressed', b===btn ? 'true':'false'); });
+      updNomo();
+    });
+  });
+  document.querySelectorAll('[data-reg]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      S.reg = btn.getAttribute('data-reg');
+      document.querySelectorAll('[data-reg]').forEach(function(b){ b.setAttribute('aria-pressed', b===btn ? 'true':'false'); });
+      updNac();
+    });
+  });
+
+  /* Inicio */
+  S.peso = num($('peso1').value) || 70; $('peso2').value = $('peso1').value;
+  S.g = num($('gramos').value); S.h = num($('horas').value); S.lvl = num($('nivel').value);
+  updAll(); updNomo();
+  if('ResizeObserver' in window){ new ResizeObserver(function(){ drawNomo(false); }).observe($('plot')); }
+  else { window.addEventListener('resize', function(){ drawNomo(false); }); }
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RME y TC corporal total en trauma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  /* Hoja de reanimación de bolsillo: fases numeradas, veredicto en franja de color, una columna pensada para el móvil */
+  --bg:#F1F3F5; --surface:#FFFFFF; --ink:#13202B; --muted:#56636F; --line:#D5DBE1;
+  --accent:#1E47C2; --accent-bg:#E6EBFA;
+  --red:#A3241C; --red-bg:#FBE8E6; --amber:#7A5200; --amber-bg:#FFF1CF;
+  --green:#1B6330; --green-bg:#E1F2E5; --neutral-bg:#E9EDF0;
+  --f-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E151C; --surface:#16202A; --ink:#E4EBF2; --muted:#9AA7B4; --line:#2A3743;
+    --accent:#86A6FF; --accent-bg:#1B2846;
+    --red:#FF948A; --red-bg:#3A1B18; --amber:#F7C25C; --amber-bg:#352912;
+    --green:#83D69C; --green-bg:#14301D; --neutral-bg:#1E2a35;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E151C; --surface:#16202A; --ink:#E4EBF2; --muted:#9AA7B4; --line:#2A3743;
+  --accent:#86A6FF; --accent-bg:#1B2846;
+  --red:#FF948A; --red-bg:#3A1B18; --amber:#F7C25C; --amber-bg:#352912;
+  --green:#83D69C; --green-bg:#14301D; --neutral-bg:#1E2a35;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:58px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.5}
+.wrap{max-width:780px; margin:0 auto; padding:0 16px}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; line-height:1.15; margin:0}
+h1{font-size:1.75rem; font-weight:700; letter-spacing:-.01em}
+h2{font-size:1.35rem; font-weight:700}
+h3{font-size:1.05rem; font-weight:600}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px; border-radius:6px}
+
+header.top{padding:22px 0 14px}
+.kicker{font-family:var(--f-display); font-weight:600; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:6px}
+.sub{color:var(--muted); margin-top:8px; font-size:.95rem; max-width:62ch}
+.disclaimer{margin-top:12px; font-size:.82rem; color:var(--muted); border-left:3px solid var(--line); padding-left:10px}
+
+nav.jump{position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line)}
+nav.jump .wrap{display:flex; gap:6px; overflow-x:auto; padding-top:8px; padding-bottom:8px; scrollbar-width:none}
+nav.jump a{flex:0 0 auto; text-decoration:none; color:var(--ink); font-family:var(--f-display); font-weight:600; font-size:.92rem; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--surface)}
+
+section{padding:22px 0 6px}
+.sec-head{display:flex; flex-direction:column; gap:4px; margin-bottom:14px}
+.sec-head p{color:var(--muted); font-size:.92rem}
+
+/* Fases del algoritmo */
+.phases{display:grid; gap:14px}
+.phase{background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+.phase-head{display:flex; align-items:center; gap:10px; padding:12px 14px; border-bottom:1px solid var(--line)}
+.num{flex:0 0 auto; width:30px; height:30px; border-radius:8px; background:var(--ink); color:var(--bg); display:grid; place-items:center; font-family:var(--f-display); font-weight:700}
+.phase-head .meta{font-size:.78rem; color:var(--muted)}
+.phase-body{padding:12px 14px 14px; display:grid; gap:12px}
+.qlabel{font-weight:600; font-size:.95rem}
+.hint{font-size:.84rem; color:var(--muted)}
+
+.seg{display:flex; flex-wrap:wrap; gap:6px}
+.seg button{font:inherit; font-size:.92rem; font-weight:500; color:var(--ink); background:var(--bg); border:1.5px solid var(--line); border-radius:10px; padding:9px 12px; cursor:pointer; min-height:44px; text-align:left}
+.seg button[aria-pressed="true"]{background:var(--accent-bg); border-color:var(--accent); color:var(--ink); font-weight:600}
+.seg button:hover{border-color:var(--accent)}
+
+.checks{display:grid; gap:6px}
+.chk{display:grid; grid-template-columns:24px 1fr; gap:10px; align-items:start; padding:9px 10px; border:1px solid var(--line); border-radius:10px; background:var(--bg); cursor:pointer; min-height:44px}
+.chk input{width:20px; height:20px; margin:2px 0 0; accent-color:var(--accent)}
+.chk small{display:block; color:var(--muted); font-size:.8rem; margin-top:1px}
+.chk:has(input:checked){border-color:var(--accent); background:var(--accent-bg)}
+.group-title{font-family:var(--f-display); font-weight:600; font-size:.82rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); margin-top:2px}
+
+.verdict{border-radius:10px; padding:11px 12px 12px; border-left:6px solid; display:grid; gap:4px}
+.verdict .vt{font-family:var(--f-display); font-weight:700; font-size:1.08rem}
+.verdict .vb{font-size:.9rem}
+.v-red{background:var(--red-bg); border-color:var(--red)} .v-red .vt{color:var(--red)}
+.v-amber{background:var(--amber-bg); border-color:var(--amber)} .v-amber .vt{color:var(--amber)}
+.v-green{background:var(--green-bg); border-color:var(--green)} .v-green .vt{color:var(--green)}
+.v-blue{background:var(--accent-bg); border-color:var(--accent)} .v-blue .vt{color:var(--accent)}
+.v-neutral{background:var(--neutral-bg); border-color:var(--line)} .v-neutral .vt{color:var(--muted)}
+[hidden]{display:none !important}
+
+.summary{background:var(--surface); border:2px solid var(--ink); border-radius:14px; padding:14px; display:grid; gap:10px}
+.summary textarea{width:100%; min-height:170px; font:inherit; font-size:.88rem; line-height:1.45; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:10px; resize:vertical}
+.btns{display:flex; flex-wrap:wrap; gap:8px}
+.btn{font:inherit; font-weight:600; font-size:.92rem; border-radius:10px; padding:10px 14px; min-height:44px; cursor:pointer; border:1.5px solid var(--accent); background:var(--accent); color:var(--surface)}
+.btn.ghost{background:transparent; color:var(--accent)}
+.status{font-size:.85rem; color:var(--muted); align-self:center}
+
+/* Diagrama */
+.flow{display:grid; justify-items:stretch}
+.fphase{font-family:var(--f-display); font-weight:600; font-size:.78rem; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin:4px 0 6px}
+.fnode{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:.9rem}
+.fstart{background:var(--ink); color:var(--bg); border-color:var(--ink); text-align:center; font-family:var(--f-display); font-weight:600; border-radius:999px}
+.fdec{border:2px solid var(--accent); background:var(--accent-bg); font-weight:600; display:flex; gap:8px; align-items:flex-start}
+.fdec::before{content:"?"; flex:0 0 auto; width:22px; height:22px; border-radius:6px; background:var(--accent); color:var(--surface); display:grid; place-items:center; font-family:var(--f-display); font-weight:700; font-size:.8rem; clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.fdec span{display:block}
+.farrow{display:flex; justify-content:center; height:24px}
+.farrow svg{width:14px; height:24px; color:var(--muted)}
+.fbranch{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px}
+.fb{background:var(--surface); border:1px solid var(--line); border-top:5px solid; border-radius:10px; padding:9px 11px; font-size:.86rem}
+.fb b.lbl{display:block; font-family:var(--f-display); font-size:.76rem; letter-spacing:.06em; text-transform:uppercase; margin-bottom:3px}
+.fb ul{margin:4px 0 0; padding-left:18px} .fb li{margin:1px 0}
+.fb-red{border-top-color:var(--red)} .fb-red .lbl{color:var(--red)}
+.fb-green{border-top-color:var(--green)} .fb-green .lbl{color:var(--green)}
+.fb-amber{border-top-color:var(--amber)} .fb-amber .lbl{color:var(--amber)}
+.fb-blue{border-top-color:var(--accent)} .fb-blue .lbl{color:var(--accent)}
+
+/* Revisión */
+.findings{display:grid; gap:10px}
+.finding{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px; display:grid; gap:5px}
+.finding p{font-size:.92rem}
+.finding .where{font-size:.8rem; color:var(--muted)}
+.chip{justify-self:start; font-family:var(--f-display); font-weight:600; font-size:.74rem; letter-spacing:.06em; text-transform:uppercase; padding:2px 8px; border-radius:6px}
+.c-err{background:var(--red-bg); color:var(--red)}
+.c-inc{background:var(--amber-bg); color:var(--amber)}
+.c-mat{background:var(--accent-bg); color:var(--accent)}
+.c-fal{background:var(--neutral-bg); color:var(--ink)}
+.legend{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px}
+
+/* Tabla */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--surface)}
+table{border-collapse:collapse; width:100%; min-width:560px; font-size:.88rem}
+th,td{padding:9px 10px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line)}
+th{font-family:var(--f-display); font-weight:600; background:var(--neutral-bg)}
+tr:last-child td{border-bottom:0}
+.y{color:var(--red); font-weight:600} .n{color:var(--green); font-weight:600} .m{color:var(--amber); font-weight:600}
+td.fix{box-shadow:inset 4px 0 0 var(--amber)}
+
+ol.refs{padding-left:20px; font-size:.86rem; display:grid; gap:6px; margin:0}
+footer{padding:24px 0 40px; color:var(--muted); font-size:.8rem}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="kicker">Algoritmo de guardia · Adulto con traumatismo</div>
+    <h1>RME y TC corporal total en trauma</h1>
+    <p class="sub">Restricción del movimiento espinal (RME), decisión de TC corporal total (WBCT) y retirada del collarín, en el orden en que se toman en el box de críticos. Basado en ACS-COT/ACEP/NAEMSP 2018, ACS TQIP 2022 y ACR 2025, con las correcciones a la nota original.</p>
+    <p class="disclaimer">Herramienta de apoyo. No sustituye el juicio clínico ni el protocolo de politrauma del hospital. Excluye pediatría y quemados. No guarda datos del paciente.</p>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Secciones">
+  <div class="wrap">
+    <a href="#algoritmo">Algoritmo</a>
+    <a href="#diagrama">Diagrama</a>
+    <a href="#revision">Revisión de la nota</a>
+    <a href="#tabla">Tabla corregida</a>
+    <a href="#fuentes">Fuentes</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ ALGORITMO INTERACTIVO ============ -->
+<section id="algoritmo">
+  <div class="sec-head">
+    <h2>Algoritmo paso a paso</h2>
+    <p>Marca lo que encuentres. Cada fase da su conducta y abajo se arma un resumen para copiar a la historia.</p>
+  </div>
+
+  <div class="phases">
+
+    <!-- FASE 1 -->
+    <article class="phase" id="f1">
+      <div class="phase-head"><div class="num">1</div><div><h3>Restricción del movimiento espinal</h3><div class="meta">ACS-COT / ACEP / NAEMSP 2018</div></div></div>
+      <div class="phase-body">
+        <div class="qlabel">Tipo de traumatismo</div>
+        <div class="seg" data-key="tipo">
+          <button type="button" id="tipo-cerrado" data-val="cerrado" aria-pressed="false">Cerrado (o mixto)</button>
+          <button type="button" id="tipo-pen" data-val="penetrante" aria-pressed="false">Penetrante aislado</button>
+        </div>
+
+        <div id="rme-block">
+          <div class="group-title">¿Alguno de estos? (basta uno)</div>
+          <div class="checks">
+            <label class="chk"><input type="checkbox" id="rme-conc" data-set="rme" value="conc"><span>Alteración aguda del nivel de conciencia<small>GCS &lt;15 o intoxicación</small></span></label>
+            <label class="chk"><input type="checkbox" id="rme-dolor" data-set="rme" value="dolor"><span>Dolor o sensibilidad en línea media<small>Cervical o dorsolumbar</small></span></label>
+            <label class="chk"><input type="checkbox" id="rme-neuro" data-set="rme" value="neuro"><span>Focalidad neurológica<small>Entumecimiento, debilidad motora</small></span></label>
+            <label class="chk"><input type="checkbox" id="rme-deform" data-set="rme" value="deform"><span>Deformidad anatómica de la columna</span></label>
+            <label class="chk"><input type="checkbox" id="rme-distr" data-set="rme" value="distr"><span>Lesión o circunstancia distractora<small>Fractura de hueso largo, degloving, aplastamiento, quemadura extensa, estrés emocional, barrera de comunicación</small></span></label>
+          </div>
+        </div>
+
+        <div id="pen-block" hidden>
+          <div class="checks">
+            <label class="chk"><input type="checkbox" id="pen-neuro"><span>Déficit neurológico, sospecha de lesión espinal o traumatismo cerrado asociado</span></label>
+          </div>
+        </div>
+
+        <div class="verdict" id="v1"></div>
+      </div>
+    </article>
+
+    <!-- FASE 2 -->
+    <article class="phase" id="f2">
+      <div class="phase-head"><div class="num">2</div><div><h3>Revisión primaria y estado hemodinámico</h3><div class="meta">ABCDE · eFAST · Rx tórax y pelvis</div></div></div>
+      <div class="phase-body">
+        <div class="qlabel">Tras la reanimación inicial, el paciente está…</div>
+        <div class="seg" data-key="hemo">
+          <button type="button" id="hemo-est" data-val="estable" aria-pressed="false">Estable</button>
+          <button type="button" id="hemo-tr" data-val="transitorio" aria-pressed="false">Respondedor transitorio</button>
+          <button type="button" id="hemo-in" data-val="inestable" aria-pressed="false">No respondedor</button>
+        </div>
+        <div class="verdict" id="v2"></div>
+      </div>
+    </article>
+
+    <!-- FASE 3 -->
+    <article class="phase" id="f3">
+      <div class="phase-head"><div class="num">3</div><div><h3>¿TC corporal total o selectiva?</h3><div class="meta">ACR Major Blunt Trauma 2025 · Findakly 2023</div></div></div>
+      <div class="phase-body">
+        <p class="hint">No hay reglas validadas para elegir WBCT frente a TC selectiva: estos criterios orientan, decide con juicio clínico.</p>
+        <div class="group-title">Mecanismo de alta energía</div>
+        <div class="checks">
+          <label class="chk"><input type="checkbox" id="mec-vel" data-set="mec" value="vel"><span>Colisión de vehículo a &gt;56 km/h</span></label>
+          <label class="chk"><input type="checkbox" id="mec-vuelco" data-set="mec" value="vuelco"><span>Vuelco o eyección del vehículo</span></label>
+          <label class="chk"><input type="checkbox" id="mec-moto" data-set="mec" value="moto"><span>Accidente de moto o bicicleta</span></label>
+          <label class="chk"><input type="checkbox" id="mec-atrop" data-set="mec" value="atrop"><span>Atropello</span></label>
+          <label class="chk"><input type="checkbox" id="mec-caida" data-set="mec" value="caida"><span>Caída desde &gt;4,5 m</span></label>
+          <label class="chk"><input type="checkbox" id="mec-extr" data-set="mec" value="extr"><span>Extricación prolongada &gt;30 min</span></label>
+        </div>
+        <div class="group-title">Hallazgos clínicos</div>
+        <div class="checks">
+          <label class="chk"><input type="checkbox" id="cli-conc" data-set="cli" value="conc"><span>Nivel de conciencia alterado<small>Exploración física no fiable</small></span></label>
+          <label class="chk"><input type="checkbox" id="cli-multi" data-set="cli" value="multi"><span>Signos de lesión en más de una región</span></label>
+          <label class="chk"><input type="checkbox" id="cli-neuro" data-set="cli" value="neuro"><span>Déficit neurológico focal</span></label>
+          <label class="chk"><input type="checkbox" id="cli-rx" data-set="cli" value="rx"><span>Rx de tórax anormal</span></label>
+          <label class="chk"><input type="checkbox" id="cli-fast" data-set="cli" value="fast"><span>eFAST positivo</span></label>
+          <label class="chk"><input type="checkbox" id="cli-edad" data-set="cli" value="edad"><span>Edad avanzada o fragilidad<small>Umbral bajo si ≥65 años</small></span></label>
+        </div>
+        <div class="group-title">Modificadores</div>
+        <div class="checks">
+          <label class="chk"><input type="checkbox" id="bcvi"><span>Sospecha de lesión cerebrovascular contusa<small>Traumatismo facial grave, fractura cervical, signo del cinturón en cuello (criterios de Denver)</small></span></label>
+          <label class="chk"><input type="checkbox" id="bajo"><span>Perfil de bajo rendimiento<small>&lt;65 años, caída desde su propia altura y sin hallazgos clínicos</small></span></label>
+        </div>
+        <div class="verdict" id="v3"></div>
+      </div>
+    </article>
+
+    <!-- FASE 4 -->
+    <article class="phase" id="f4">
+      <div class="phase-head"><div class="num">4</div><div><h3>Aclaramiento cervical y collarín</h3><div class="meta">ACS TQIP 2022 · NEXUS · Canadian C-Spine · EAST 2015</div></div></div>
+      <div class="phase-body">
+        <div class="qlabel">¿El paciente es evaluable?</div>
+        <div class="seg" data-key="conc">
+          <button type="button" id="conc-ev" data-val="evaluable" aria-pressed="false">Despierto y evaluable</button>
+          <button type="button" id="conc-ob" data-val="obnubilado" aria-pressed="false">Obnubilado o no evaluable</button>
+        </div>
+        <p class="hint">Evaluable: GCS 15, sin intoxicación, sin lesión distractora y colaborador (condiciones NEXUS).</p>
+
+        <div id="ev-block" hidden>
+          <div class="group-title">Cumple los cuatro (ACS TQIP)</div>
+          <div class="checks">
+            <label class="chk"><input type="checkbox" id="cv-neuro" data-set="cerv" value="neuro"><span>Exploración neurológica normal</span></label>
+            <label class="chk"><input type="checkbox" id="cv-mec" data-set="cerv" value="mec"><span>Sin mecanismo de alto riesgo<small>Caída ≥1 m o 5 escalones, carga axial, colisión a alta velocidad, vuelco o eyección, vehículo recreativo, bicicleta</small></span></label>
+            <label class="chk"><input type="checkbox" id="cv-rom" data-set="cerv" value="rom"><span>Movilidad cervical libre<small>Rota activamente 45° a cada lado</small></span></label>
+            <label class="chk"><input type="checkbox" id="cv-dolor" data-set="cerv" value="dolor"><span>Sin dolor a la palpación de la línea media cervical</span></label>
+          </div>
+          <div class="group-title">Factores de alto riesgo (Canadian C-Spine)</div>
+          <div class="checks">
+            <label class="chk"><input type="checkbox" id="ccr-edad" data-set="ccr" value="edad"><span>Edad ≥65 años</span></label>
+            <label class="chk"><input type="checkbox" id="ccr-par" data-set="ccr" value="par"><span>Parestesias en extremidades</span></label>
+          </div>
+        </div>
+
+        <div id="tc-block" hidden>
+          <div class="qlabel">Resultado de la TC cervical</div>
+          <div class="seg" data-key="tc">
+            <button type="button" id="tc-pend" data-val="pend" aria-pressed="false">Pendiente</button>
+            <button type="button" id="tc-neg" data-val="neg" aria-pressed="false">Negativa</button>
+            <button type="button" id="tc-pos" data-val="pos" aria-pressed="false">Positiva o déficit neurológico</button>
+          </div>
+        </div>
+
+        <div class="verdict" id="v4"></div>
+        <p class="hint">Columna dorsolumbar: usa las reconstrucciones de la TC de tórax, abdomen y pelvis. Si no se hizo WBCT y hay dolor o sensibilidad, pide TC dorsolumbar.</p>
+      </div>
+    </article>
+
+    <!-- RESUMEN -->
+    <article class="summary" id="resumen">
+      <h3>Resumen para la historia clínica</h3>
+      <label for="sumtxt" class="hint">Se actualiza con cada marca. Puedes editarlo antes de copiarlo.</label>
+      <textarea id="sumtxt" spellcheck="false"></textarea>
+      <div class="btns">
+        <button type="button" class="btn" id="btn-copy">Copiar resumen</button>
+        <button type="button" class="btn ghost" id="btn-ej">Cargar caso de ejemplo</button>
+        <button type="button" class="btn ghost" id="btn-reset">Empezar de cero</button>
+        <span class="status" id="copy-status" role="status"></span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ DIAGRAMA ============ -->
+<section id="diagrama">
+  <div class="sec-head">
+    <h2>Diagrama completo</h2>
+    <p>El mismo algoritmo de un vistazo, para imprimir o repasar antes de la guardia.</p>
+  </div>
+
+  <div class="flow">
+    <div class="fnode fstart">Llega paciente con traumatismo</div>
+    <div class="farrow"><svg viewBox="0 0 14 24" aria-hidden="true"><path d="M7 0v19M2 14l5 6 5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+
+    <div class="fphase">Fase 1 · RME</div>
+    <div class="fnode fdec"><span>¿Mecanismo penetrante aislado o cerrado?</span></div>
+    <div class="farrow"><svg viewBox="0 0 14 24" aria-hidden="true"><path d="M7 0v19M2 14l5 6 5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+    <div class="fbranch">
+      <div class="fb fb-green"><b class="lbl">Penetrante aislado</b>Sin RME. Individualizar si hay déficit neurológico, sospecha de lesión espinal o trauma cerrado asociado.</div>
+      <div class="fb fb-red"><b class="lbl">Cerrado + ≥1 criterio</b>RME de toda la columna:
+        <ul><li>GCS &lt;15 o intoxicación</li><li>Dolor en línea media</li><li>Focalidad neurológica</li><li>Deformidad espinal</li><li>Lesión distractora</li></ul></div>
+      <div class="fb fb-green"><b class="lbl">Cerrado sin criterios</b>RME no necesaria. Reevaluar.</div>
+    </div>
+    <div class="fnode" style="margin-top:8px">Fuera de la tabla espinal al llegar. Collarín y alineación; transferencias con equipo entrenado.</div>
+    <div class="farrow"><svg viewBox="0 0 14 24" aria-hidden="true"><path d="M7 0v19M2 14l5 6 5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+
+    <div class="fphase">Fase 2 · Hemodinámica</div>
+    <div class="fnode fdec"><span>ABCDE + eFAST + Rx tórax/pelvis. ¿Responde a la reanimación?</span></div>
+    <div class="farrow"><svg viewBox="0 0 14 24" aria-hidden="true"><path d="M7 0v19M2 14l5 6 5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+    <div class="fbranch">
+      <div class="fb fb-red"><b class="lbl">No responde</b>Control de daños: quirófano o angioembolización. Sin WBCT de rutina. RME sin retrasar maniobras vitales.</div>
+      <div class="fb fb-amber"><b class="lbl">Transitorio</b>TC solo si el escáner está junto al box y se puede reanimar durante el estudio.</div>
+      <div class="fb fb-blue"><b class="lbl">Estable</b>Pasa a la decisión de imagen.</div>
+    </div>
+    <div class="farrow"><svg viewBox="0 0 14 24" aria-hidden="true"><path d="M7 0v19M2 14l5 6 5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+
+    <div class="fphase">Fase 3 · Imagen</div>
+    <div class="fnode fdec"><span>¿Mecanismo de alta energía o hallazgo clínico de riesgo?</span></div>
+    <div class="farrow"><svg viewBox="0 0 14 24" aria-hidden="true"><path d="M7 0v19M2 14l5 6 5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+    <div class="fbranch">
+      <div class="fb fb-blue"><b class="lbl">Sí</b>WBCT con contraste IV.
+        <ul><li>&gt;56 km/h, vuelco/eyección, moto o bici, atropello, caída &gt;4,5 m, extricación &gt;30 min</li><li>Conciencia alterada, lesión multirregión, focalidad, Rx tórax anormal, eFAST+, edad avanzada</li></ul>
+        + Angio-TC de cabeza y cuello si sospecha de lesión cerebrovascular.</div>
+      <div class="fb fb-green"><b class="lbl">No</b>TC selectiva según exploración. Rendimiento bajo de la WBCT si &lt;65 años con caída desde su propia altura y sin hallazgos.</div>
+    </div>
+    <div class="farrow"><svg viewBox="0 0 14 24" aria-hidden="true"><path d="M7 0v19M2 14l5 6 5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+
+    <div class="fphase">Fase 4 · Collarín</div>
+    <div class="fnode fdec"><span>¿Paciente despierto y evaluable?</span></div>
+    <div class="farrow"><svg viewBox="0 0 14 24" aria-hidden="true"><path d="M7 0v19M2 14l5 6 5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+    <div class="fbranch">
+      <div class="fb fb-green"><b class="lbl">Evaluable + 4 criterios</b>Neuro normal, sin mecanismo de alto riesgo, movilidad libre, sin dolor en línea media, &lt;65 años y sin parestesias: retirar sin imagen.</div>
+      <div class="fb fb-amber"><b class="lbl">Evaluable sin los 4</b>TC cervical helicoidal. Negativa y asintomático: retirar.</div>
+      <div class="fb fb-amber"><b class="lbl">Obnubilado</b>TC cervical de alta calidad. Negativa: retirar collarín.</div>
+    </div>
+    <div class="farrow"><svg viewBox="0 0 14 24" aria-hidden="true"><path d="M7 0v19M2 14l5 6 5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+    <div class="fb fb-red"><b class="lbl">TC positiva o déficit neurológico</b>Mantener RME, RM y consulta a neurocirugía o columna.</div>
+  </div>
+</section>
+
+<!-- ============ REVISIÓN DE LA NOTA ============ -->
+<section id="revision">
+  <div class="sec-head">
+    <h2>Revisión de la nota original</h2>
+    <p>Lo que he cambiado al pasarla a algoritmo, por orden de importancia.</p>
+  </div>
+  <div class="legend">
+    <span class="chip c-err">Errata</span><span class="chip c-inc">Inconsistencia</span><span class="chip c-mat">Matiz</span><span class="chip c-fal">Falta</span>
+  </div>
+  <div class="findings">
+    <div class="finding"><span class="chip c-err">Errata</span><div class="where">Tabla · fila «Alteración del nivel de conciencia»</div>
+      <p>Pone «GCS 15»; debe decir «GCS &lt;15». Tal como está, el criterio queda invertido.</p></div>
+
+    <div class="finding"><span class="chip c-inc">Inconsistencia</span><div class="where">Factores clínicos de WBCT · Inestabilidad hemodinámica</div>
+      <p>Aparece como factor que «justifica» la WBCT, pero dos párrafos después se dice que el inestable va a quirófano sin TC. En el ACR 2025, para el inestable la serie radiográfica de trauma es «habitualmente apropiada» y la WBCT con contraste solo «puede ser apropiada». En el algoritmo pasa a ser una rama previa (fase 2), no un criterio de indicación.</p></div>
+
+    <div class="finding"><span class="chip c-inc">Inconsistencia</span><div class="where">Tabla · fila «Inestabilidad hemodinámica», columna RME</div>
+      <p>La marca «✓ (mantener RME)» sugiere que la inestabilidad indica RME, y no figura entre los cinco criterios. Lo correcto: no es criterio; si la RME ya estaba indicada se mantiene, sin retrasar maniobras vitales.</p></div>
+
+    <div class="finding"><span class="chip c-inc">Inconsistencia</span><div class="where">Citas en texto y tabla</div>
+      <p>Los mecanismos se citan [2][3] en el texto y [4] en la tabla; la inestabilidad, [2] en el texto y [4] en la tabla. Conviene unificar.</p></div>
+
+    <div class="finding"><span class="chip c-mat">Matiz</span><div class="where">Aclaramiento cervical · etiqueta «NEXUS/CCR»</div>
+      <p>Los cuatro criterios citados son los de ACS TQIP 2022, no NEXUS ni CCR tal cual. NEXUS exige además alerta normal, sin intoxicación ni lesión distractora; la Canadian C-Spine añade edad ≥65 años y parestesias como alto riesgo. En el algoritmo están separados.</p></div>
+
+    <div class="finding"><span class="chip c-mat">Matiz</span><div class="where">Paciente obnubilado</div>
+      <p>Precisar «TC de alta calidad» (cortes finos con reconstrucciones). La recomendación de EAST 2015 es condicional y con evidencia de muy baja calidad, aunque en 11 estudios (1.718 pacientes) no hubo lesiones inestables tras una TC de alta calidad negativa.</p></div>
+
+    <div class="finding"><span class="chip c-mat">Matiz</span><div class="where">Traumatismo penetrante</div>
+      <p>El documento conjunto ACS-COT/ACEP/NAEMSP dice que no hay papel para la RME en el penetrante. Algunos protocolos hospitalarios hacen excepción si hay trauma cerrado significativo asociado o sospecha de lesión espinal penetrante. Lo he dejado como «individualizar».</p></div>
+
+    <div class="finding"><span class="chip c-mat">Matiz</span><div class="where">Lista de factores clínicos de WBCT</div>
+      <p>«Alteración del nivel de conciencia» y «Estado neurológico alterado» son el mismo criterio repetido. «Resultados del FAST» y «Edad avanzada» no tienen umbral: los he convertido en «eFAST positivo» y «≥65 años o fragilidad».</p></div>
+
+    <div class="finding"><span class="chip c-fal">Falta</span><div class="where">Evidencia sobre resultados</div>
+      <p>El ensayo REACT-2 no encontró diferencias de mortalidad hospitalaria entre WBCT inmediata y estudio convencional con TC selectiva (16 % frente a 16 %). Refuerza la idea central de la nota: seleccionar bien a quién se le hace.</p></div>
+
+    <div class="finding"><span class="chip c-fal">Falta</span><div class="where">Aspectos prácticos</div>
+      <p>Cribado de lesión cerebrovascular contusa con angio-TC de cabeza y cuello; aclaramiento dorsolumbar con las reconstrucciones del TAP; estabilización manual en línea durante la intubación; y el ámbito: el ACR excluye pediatría y quemados.</p></div>
+
+    <div class="finding"><span class="chip c-mat">Matiz</span><div class="where">Referencia 1</div>
+      <p>Los criterios de RME proceden del documento conjunto de 2018 (Fischer et al., Prehosp Emerg Care), que la guía ACS TQIP 2022 recoge. Mejor citar la fuente original.</p></div>
+  </div>
+</section>
+
+<!-- ============ TABLA CORREGIDA ============ -->
+<section id="tabla">
+  <div class="sec-head">
+    <h2>Tabla corregida</h2>
+    <p>Las celdas con franja ámbar son las que cambian respecto a la nota.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Criterio</th><th>RME</th><th>WBCT</th></tr></thead>
+      <tbody>
+        <tr><td>Alteración del nivel de conciencia</td><td class="fix"><span class="y">Sí</span> (GCS &lt;15, intoxicación)</td><td><span class="y">Sí</span> (exploración no fiable)</td></tr>
+        <tr><td>Dolor o sensibilidad en línea media</td><td><span class="y">Sí</span></td><td><span class="m">No por sí solo</span> · TC selectiva de columna</td></tr>
+        <tr><td>Focalidad neurológica</td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td></tr>
+        <tr><td>Deformidad espinal</td><td><span class="y">Sí</span></td><td><span class="m">No por sí sola</span></td></tr>
+        <tr><td>Lesión o circunstancia distractora</td><td><span class="y">Sí</span></td><td><span class="m">No por sí sola</span></td></tr>
+        <tr><td>Alta energía: &gt;56 km/h, vuelco o eyección, moto o bici, atropello, caída &gt;4,5 m</td><td><span class="m">Según exploración</span></td><td><span class="y">Sí</span></td></tr>
+        <tr><td>Extricación &gt;30 min</td><td><span class="m">Según exploración</span></td><td class="fix"><span class="y">Sí</span> (Findakly 2023)</td></tr>
+        <tr><td>Inestabilidad hemodinámica</td><td class="fix"><span class="m">No es criterio</span> · mantener si ya indicada</td><td class="fix"><span class="m">No de rutina</span> · puede ser apropiada según el entorno</td></tr>
+        <tr><td>Penetrante aislado</td><td><span class="n">No</span></td><td>Según localización (fuera del ámbito del ACR)</td></tr>
+        <tr><td>&lt;65 años, caída desde su propia altura, sin hallazgos</td><td><span class="m">Según exploración</span></td><td class="fix"><span class="n">No</span> · bajo rendimiento</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ FUENTES ============ -->
+<section id="fuentes">
+  <div class="sec-head"><h2>Fuentes</h2></div>
+  <ol class="refs">
+    <li>Fischer PE, Perina DG, Delbridge TR, et al. Spinal Motion Restriction in the Trauma Patient – A Joint Position Statement. Prehosp Emerg Care. 2018;22(6):659-661. <a href="https://doi.org/10.1080/10903127.2018.1481476">doi:10.1080/10903127.2018.1481476</a></li>
+    <li>American College of Surgeons. ACS TQIP Spine Injury Best Practices Guidelines. 2022.</li>
+    <li>Expert Panel on Polytrauma Imaging; Lee JT, Camacho MA, et al. ACR Appropriateness Criteria® Major Blunt Trauma: Update 2025. J Am Coll Radiol. 2026. <a href="https://doi.org/10.1016/j.jacr.2026.01.030">doi:10.1016/j.jacr.2026.01.030</a></li>
+    <li>Shyu JY, Khurana B, Soto JA, et al. ACR Appropriateness Criteria® Major Blunt Trauma. J Am Coll Radiol. 2020;17(5S):S160-S174. <a href="https://doi.org/10.1016/j.jacr.2020.01.024">doi:10.1016/j.jacr.2020.01.024</a></li>
+    <li>American College of Surgeons. ACS TQIP Best Practices Guidelines in Imaging. 2018.</li>
+    <li>Findakly S, Zia A, Kavnoudias H, et al. The Use of Whole-Body Trauma CT Should Be Based on Mechanism of Injury. Injury. 2023;54(7):110828. <a href="https://doi.org/10.1016/j.injury.2023.05.059">doi:10.1016/j.injury.2023.05.059</a></li>
+    <li>Sierink JC, Treskes K, Edwards MJR, et al. Immediate total-body CT scanning versus conventional imaging and selective CT scanning in patients with severe trauma (REACT-2). Lancet. 2016;388:673-683. <a href="https://doi.org/10.1016/S0140-6736(16)30932-1">doi:10.1016/S0140-6736(16)30932-1</a></li>
+    <li>Patel MB, Humble SS, Cullinane DC, et al. Cervical spine collar clearance in the obtunded adult blunt trauma patient (EAST). J Trauma Acute Care Surg. 2015;78(2):430-441.</li>
+  </ol>
+</section>
+
+</main>
+<footer><div class="wrap">Elaborado a partir de la nota de trabajo sobre WBCT y RME, revisada contra las fuentes citadas. Adultos con traumatismo; adapta al protocolo de tu centro.</div></footer>
+
+<script>
+(function(){
+  var S = {tipo:null, hemo:null, conc:null, tc:null};
+
+  var L = {
+    rme:{conc:"alteración del nivel de conciencia", dolor:"dolor en línea media", neuro:"focalidad neurológica", deform:"deformidad espinal", distr:"lesión distractora"},
+    mec:{vel:"colisión >56 km/h", vuelco:"vuelco o eyección", moto:"moto o bicicleta", atrop:"atropello", caida:"caída >4,5 m", extr:"extricación >30 min"},
+    cli:{conc:"conciencia alterada", multi:"lesión en varias regiones", neuro:"déficit neurológico", rx:"Rx de tórax anormal", fast:"eFAST positivo", edad:"edad avanzada o fragilidad"},
+    tipo:{cerrado:"cerrado (o mixto)", penetrante:"penetrante aislado"},
+    hemo:{estable:"estable", transitorio:"respondedor transitorio", inestable:"no respondedor"}
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function picked(set){
+    var out = [];
+    document.querySelectorAll('input[data-set="'+set+'"]').forEach(function(i){ if(i.checked) out.push(i.value); });
+    return out;
+  }
+  function names(set, arr){ return arr.map(function(k){ return L[set][k]; }); }
+
+  function paint(el, v){
+    el.className = 'verdict v-' + v.c;
+    el.innerHTML = '<div class="vt">'+v.t+'</div>' + (v.b ? '<div class="vb">'+v.b+'</div>' : '');
+  }
+
+  function vRME(){
+    if(!S.tipo) return {c:'neutral', t:'Elige el tipo de traumatismo', b:'', s:'pendiente'};
+    if(S.tipo === 'penetrante'){
+      if($('pen-neuro').checked) return {c:'amber', t:'Individualizar la RME', b:'Sin indicación de RME en el penetrante aislado, pero con déficit neurológico, sospecha de lesión espinal o trauma cerrado asociado decide con el equipo según el protocolo local.', s:'individualizar (penetrante con déficit o trauma cerrado asociado)'};
+      return {c:'green', t:'Sin RME', b:'No hay papel para la RME en el traumatismo penetrante: se asocia a más mortalidad sin beneficio demostrado.', s:'no indicada (penetrante aislado)'};
+    }
+    var r = picked('rme');
+    if(r.length) return {c:'red', t:'RME de toda la columna', b:'Collarín de talla adecuada con cabeza, cuello y tronco alineados, por el riesgo de lesiones no contiguas. Tabla, cuchara o colchón de vacío solo para movilizar: retíralo al llegar.', s:'indicada en toda la columna ('+names('rme', r).join(', ')+')'};
+    return {c:'green', t:'RME no necesaria', b:'Traumatismo cerrado sin ningún criterio. Reevalúa si cambia la exploración.', s:'no necesaria (sin criterios)'};
+  }
+
+  function vHemo(){
+    if(!S.hemo) return {c:'neutral', t:'Indica la respuesta a la reanimación', b:''};
+    if(S.hemo === 'estable') return {c:'blue', t:'Estable: pasa a la decisión de imagen', b:'En el politrauma cerrado estable, la WBCT con contraste IV es la prueba de referencia.'};
+    if(S.hemo === 'transitorio') return {c:'amber', t:'Respondedor transitorio', b:'TC solo si el escáner está junto al box y el equipo puede seguir reanimando durante el estudio. Si no, quirófano o angioembolización. El ACR 2025 califica la WBCT con contraste como «puede ser apropiada» en el inestable, según el entorno.'};
+    return {c:'red', t:'Control de daños', b:'Reanimación, eFAST y Rx de tórax y pelvis en el box; quirófano o angioembolización sin WBCT de rutina. Mantén la RME si estaba indicada, sin retrasar maniobras vitales (estabilización manual en línea durante la intubación).'};
+  }
+
+  function vImg(){
+    var bc = $('bcvi').checked;
+    var extra = bc ? ' Añade angio-TC de cabeza y cuello.' : '';
+    if(S.hemo === 'inestable') return {c:'neutral', t:'Imagen aplazada', b:'Prioridad: control de la hemorragia. Reevalúa la imagen cuando se estabilice.', s:'aplazada (control de daños)'};
+    var m = picked('mec'), c = picked('cli');
+    var reasons = names('mec', m).concat(names('cli', c));
+    var pre = S.hemo ? '' : 'Confirma antes la estabilidad hemodinámica. ';
+    if(reasons.length){
+      return {c:'blue', t:'WBCT con contraste IV', b: pre + 'Motivo: ' + reasons.join('; ') + '. Cráneo sin contraste, columna cervical y tórax-abdomen-pelvis con contraste IV, con reconstrucciones de columna dorsal y lumbar.' + extra,
+        s:'WBCT con contraste IV ('+reasons.join(', ')+')' + (bc ? ' + angio-TC de cabeza y cuello' : '')};
+    }
+    if($('bajo').checked) return {c:'green', t:'Imagen selectiva o ninguna', b: pre + 'Perfil de bajo rendimiento de la WBCT. Pide solo lo que indique la exploración.' + extra, s:'selectiva según exploración (perfil de bajo rendimiento)' + (bc ? ' + angio-TC de cabeza y cuello' : '')};
+    return {c:'amber', t:'Imagen selectiva', b: pre + 'Sin criterios marcados. TC por regiones según la exploración y reevaluación.' + extra, s:'selectiva según exploración' + (bc ? ' + angio-TC de cabeza y cuello' : '')};
+  }
+
+  function vCerv(){
+    $('ev-block').hidden = S.conc !== 'evaluable';
+    var needCT = false, why = '';
+    if(!S.conc){ $('tc-block').hidden = true; return {c:'neutral', t:'Indica si el paciente es evaluable', b:'', s:'pendiente de valorar'}; }
+    if(S.conc === 'evaluable'){
+      var cv = picked('cerv'), ccr = picked('ccr');
+      var all4 = cv.length === 4;
+      if(all4 && !ccr.length){
+        $('tc-block').hidden = true;
+        return {c:'green', t:'Retirar collarín sin imagen', b:'Cumple los cuatro criterios ACS TQIP y no tiene factores de alto riesgo.', s:'aclarada clínicamente, collarín retirado sin imagen'};
+      }
+      needCT = true;
+      why = !all4 ? 'No cumple los cuatro criterios para retirar sin imagen' : 'Tiene factores de alto riesgo';
+      if(!all4 && ccr.length) why += ' y tiene factores de alto riesgo';
+      why += '. ';
+    } else {
+      needCT = true;
+      why = 'Paciente no evaluable: TC de alta calidad (cortes finos con reconstrucciones sagital y coronal). ';
+    }
+    $('tc-block').hidden = !needCT;
+    if(S.tc === 'neg'){
+      if(S.conc === 'evaluable') return {c:'green', t:'Retirar collarín', b:'TC negativa y neurológicamente asintomático (ACS TQIP 2022). Si persiste dolor en línea media, mantén el collarín y valora RM o consulta a columna.', s:'TC cervical negativa, collarín retirado'};
+      return {c:'green', t:'Retirar collarín', b:'En el adulto obnubilado basta una TC cervical de alta calidad negativa (ACS TQIP 2022; EAST 2015, recomendación condicional). Reexplora cuando despierte.', s:'TC cervical de alta calidad negativa en obnubilado, collarín retirado'};
+    }
+    if(S.tc === 'pos') return {c:'red', t:'Mantener RME', b:'Collarín, RM y consulta a neurocirugía o columna.', s:'TC positiva o déficit: mantener RME, RM y consulta a columna'};
+    return {c:'amber', t:'TC cervical helicoidal', b: why + 'Mantén el collarín hasta el resultado.', s:'mantener collarín, TC cervical ' + (S.tc === 'pend' ? 'pendiente' : 'solicitada')};
+  }
+
+  function update(){
+    $('rme-block').hidden = S.tipo === 'penetrante';
+    $('pen-block').hidden = S.tipo !== 'penetrante';
+    var a = vRME(), b = vHemo(), c = vImg(), d = vCerv();
+    paint($('v1'), a); paint($('v2'), b); paint($('v3'), c); paint($('v4'), d);
+
+    var lines = [
+      'TRAUMA – RME / IMAGEN / COLUMNA CERVICAL',
+      '• Traumatismo: ' + (S.tipo ? L.tipo[S.tipo] : 'no indicado'),
+      '• RME: ' + a.s,
+      '• Hemodinámica: ' + (S.hemo ? L.hemo[S.hemo] : 'no indicada'),
+      '• Imagen: ' + c.s,
+      '• Columna cervical: ' + d.s,
+      '• Tabla espinal: retirada a la llegada'
+    ];
+    $('sumtxt').value = lines.join('\n');
+  }
+
+  function setSeg(key, val){
+    S[key] = val;
+    document.querySelectorAll('.seg[data-key="'+key+'"] button').forEach(function(btn){
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-val') === val ? 'true' : 'false');
+    });
+  }
+
+  document.querySelectorAll('.seg').forEach(function(seg){
+    var key = seg.getAttribute('data-key');
+    seg.addEventListener('click', function(e){
+      var btn = e.target.closest('button'); if(!btn) return;
+      var val = btn.getAttribute('data-val');
+      setSeg(key, S[key] === val ? null : val);
+      if(key === 'conc') setSeg('tc', null);
+      update();
+    });
+  });
+  document.querySelectorAll('input[type="checkbox"]').forEach(function(i){ i.addEventListener('change', update); });
+
+  function resetAll(){
+    ['tipo','hemo','conc','tc'].forEach(function(k){ setSeg(k, null); });
+    document.querySelectorAll('input[type="checkbox"]').forEach(function(i){ i.checked = false; });
+    $('copy-status').textContent = '';
+  }
+
+  $('btn-reset').addEventListener('click', function(){ resetAll(); update(); });
+
+  $('btn-ej').addEventListener('click', function(){
+    resetAll();
+    // Ejemplo: motorista, GCS 14, dolor cervical, estable tras volumen
+    setSeg('tipo','cerrado');
+    ['rme-conc','rme-dolor','mec-moto','cli-conc'].forEach(function(id){ $(id).checked = true; });
+    setSeg('hemo','estable');
+    setSeg('conc','obnubilado');
+    setSeg('tc','pend');
+    update();
+    $('copy-status').textContent = 'Ejemplo: motorista con GCS 14 y dolor cervical.';
+  });
+
+  $('btn-copy').addEventListener('click', function(){
+    var ta = $('sumtxt'), st = $('copy-status');
+    try{
+      navigator.clipboard.writeText(ta.value).then(function(){ st.textContent = 'Copiado.'; }, function(){
+        ta.focus(); ta.select(); st.textContent = 'Texto seleccionado: cópialo manualmente.';
+      });
+    }catch(err){ ta.focus(); ta.select(); st.textContent = 'Texto seleccionado: cópialo manualmente.'; }
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>

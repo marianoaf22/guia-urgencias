@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<title>Seguimiento de cetoacidosis diabética</title>
+<meta name="claude:search" content="Herramienta interactiva en español para el manejo de la cetoacidosis diabética (CAD) en adultos. Se introducen datos y analítica, confirma el diagnóstico, valora la gravedad, calcula sueros, insulina y potasio, registra controles horarios, ajusta glucosado y potasio en cada uno y comprueba la resolución y el paso a insulina subcutánea. Cabecera granate con órdenes en paralelo de suero fisiológico, insulina, glucosado y potasio, gráficas de evolución y resumen para copiar. También: calculadora CAD, DKA, anión GAP.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170c12);--ink:light-dark(#24101a,#f7e9ef);--mut:light-dark(#6a4c59,#c7a9b6);--pink:light-dark(#fbe6ec,#2b1520);--line:light-dark(#dfbecb,#59324a);--band:light-dark(#5c1033,#3d0a22);--ok:light-dark(#0a6262,#6fd6cd);--okbg:light-dark(#d9f0ee,#0d3534);--bad:light-dark(#b81414,#ff9a94);--badbg:light-dark(#ffe0dc,#4a1212);--field:light-dark(#fff,#210f18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(26px,4vw,48px) max(16px,calc((100% - 1180px)/2))}.alt{background:var(--pink)}
+h1{font-size:clamp(30px,5vw,40px);line-height:1.05;margin:0;font-weight:800}h2{font-size:clamp(24px,3.4vw,32px);line-height:1.1;margin:0 0 16px;font-weight:800}h3{font-size:18px;margin:0 0 8px}p{margin:0 0 10px;max-width:68ch}
+input,select,button,textarea{font:inherit;font-size:16px;color:inherit}input:not([type=checkbox]),select,textarea{width:100%;height:46px;padding:0 10px;border:1px solid var(--mut);border-radius:6px;background:var(--field)}
+button{min-height:44px;padding:8px 16px;border:1px solid currentColor;border-radius:6px;background:none;font-weight:600;cursor:pointer}button.pri{background:var(--band);color:#fff;border-color:var(--band)}
+:focus-visible{outline:3px solid light-dark(#0a6262,#6fd6cd);outline-offset:2px}input[type=checkbox]{width:22px;height:22px;margin:0;flex:none;accent-color:#8a1c4e}
+label{font-size:14px;font-weight:600;display:block}label small{font-weight:400;color:var(--mut);font-size:13px}label.ck{display:flex;gap:10px;align-items:center;min-height:44px;font-size:16px;font-weight:500}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));align-items:end}.two{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.err{color:var(--bad);font-size:13px;display:block}
+ul.c{list-style:none;margin:0;padding:0}ul.c li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}ul.c small{color:var(--mut);font-size:14px;display:block}
+.tag{font-size:14px;font-weight:700;padding:3px 10px;border-radius:5px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}.tag.ok{background:var(--okbg);color:var(--ok);border-color:transparent}.tag.bad{background:var(--badbg);color:var(--bad);border-color:transparent}
+.box{padding:14px 16px;border-radius:8px;background:var(--pink);margin:14px 0}.alt .box{background:var(--bg)}.box.bad,.alt .box.bad{background:var(--badbg)}.box.ok,.alt .box.ok{background:var(--okbg)}.box p:last-child{margin:0}
+.add{font-size:13px;font-weight:700;border:1px dashed currentColor;border-radius:4px;padding:1px 6px;margin-right:6px;white-space:nowrap}
+.verd{font-size:24px;font-weight:800;line-height:1.2;margin:0 0 6px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{text-align:left;font-size:14px;color:var(--mut)}th,td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}td small{display:block;font-size:13px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--mut);font-size:14px}}
+</style></head><body>
+
+<style>
+header{background:var(--band);color:#fff}header select,header input:not([type=checkbox]){background:#fff;color:#24101a;border:0}header option{color:#24101a;background:#fff}
+.top{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));align-items:end;margin-bottom:22px}.top p{margin:8px 0 0;color:#f6cfdc}.top select{flex:1 1 150px;width:auto}
+.now{display:grid;gap:1px;grid-template-columns:repeat(2,minmax(0,1fr));background:#d99bb0;color:#3b0820}.now article{background:#f9d3df;padding:16px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}.now h3{margin:0;font-size:17px}.now b.v{font-size:clamp(28px,4.4vw,40px);line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums}.now .pr{font-weight:700;font-size:16px;margin:0}.now p{margin:0;font-size:15px;line-height:1.4}.now .st{font-weight:800;font-size:14px;padding:3px 10px;border-radius:5px;border:1.5px solid #3b0820}.now .st.go{background:#5c1033;color:#fff;border-color:#5c1033}.now .st.no{background:#b81414;color:#fff;border-color:#b81414}.now button{margin-top:6px;background:#fff}.now .tot{grid-column:1/-1;background:#fff;padding:12px 16px;font-weight:600}
+#al{background:#fff;color:#fff;border-radius:8px 8px 0 0;padding:14px 16px 8px}#al h2{color:#24101a;font-size:24px;margin:0 0 8px}#al p{background:#b81414;border-radius:6px;padding:10px 12px;margin:0 0 6px;max-width:none;font-weight:600}
+.opt{background:#fff;color:#24101a;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));padding:14px 18px;align-items:end}header .opt select{border:1px solid #6a4c59}.opt a{display:grid;place-items:center;min-height:46px;background:#5c1033;color:#fff;border-radius:6px;font-weight:700;text-decoration:none}
+#acts{background:#fff;color:#24101a;border-radius:0 0 8px 8px;padding:18px}#acts h2{font-size:24px;margin:0 0 8px}#acts ul{margin:0;padding:0;list-style:none}#acts li{padding:9px 0;border-top:1px solid #ecd0da}#acts li.bad{background:#b81414;color:#fff;border-radius:6px;padding:10px 12px;margin-bottom:6px;border:0;font-weight:600}
+nav{display:flex;gap:4px;background:var(--bg);border-bottom:1px solid var(--line);padding-block:4px!important}nav a{flex:none;color:inherit;font-weight:600;text-decoration:none;padding:10px 12px;white-space:nowrap}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
+@media(max-width:640px){.now{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band">
+ <div class="top"><div><h1>Seguimiento de cetoacidosis diabética</h1><p>Adultos. Apoyo a la decisión: verifica cada dosis antes de prescribir.</p></div>
+ <div><label for="cur">Paciente</label><div class="row"><select id="cur"></select><button id="new">Nuevo</button><button id="ej">Ejemplo</button><button id="del">Borrar</button></div></div></div>
+ <div id="al" aria-live="polite"></div><div class="now" id="now"></div>
+ <div class="opt"><label>Glucosado que se usará<select id="sgt" data-k="sgt"><option value="">Al 10%, 125 ml/h</option><option value="5">Al 5%, 250 ml/h</option></select></label><label>Dónde va el potasio<select id="ksg" data-k="ksg"><option value="">Solo en el SSF 0,9%</option><option value="1">En el SSF y en el glucosado</option></select></label><a href="#f">Registrar control</a></div><div id="acts"></div>
+</header>
+<nav class="band scroll" aria-label="Secciones"><a href="#datos">Diagnóstico</a><a href="#gravedad">Gravedad</a><a href="#inicio">Tratamiento</a><a href="#controles">Controles</a><a href="#ajuste">Pauta por horas</a><a href="#resolucion">Resolución</a><a href="#resumen">Resumen</a></nav>
+
+<section class="band" id="datos"><h2>Datos y confirmación diagnóstica</h2>
+<div class="g">
+<label>Box o alias <small>sin datos identificativos</small><input id="alias" data-k="alias" maxlength="30" autocomplete="off"></label>
+<label>Edad <small>años</small><input id="edad" data-k="edad" inputmode="numeric"></label>
+<label>Peso <small>kg</small><input id="peso" data-k="peso" inputmode="decimal"></label>
+<label>Diabetes<select id="tipo" data-k="tipo"><option value="">Sin elegir</option><option value="dm1">DM tipo 1 conocida</option><option value="dm2">DM tipo 2 u otra conocida</option><option value="debut">Nuevo diagnóstico</option></select></label>
+<label>Hora 0 <small>analítica e inicio del tratamiento</small><input type="datetime-local" id="t0" data-k="t0"></label><button id="t0now">Hora 0 = ahora</button></div>
+<div class="row" style="margin:12px 0 20px;column-gap:26px"><label class="ck"><input type="checkbox" id="emb" data-k="emb">Embarazo</label><label class="ck"><input type="checkbox" id="icr" data-k="icr">Insuficiencia cardíaca o renal</label></div>
+<div class="g">
+<label>Cetonemia <small>mmol/L</small><input id="cet" data-k="cet" inputmode="decimal"></label>
+<label>Cetonuria<select id="cetu" data-k="cetu"><option value="">No medida</option><option value="0">Negativa</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+ o más</option></select></label>
+<label>Glucosa <small>mg/dL</small><input id="glu" data-k="glu" inputmode="decimal"></label>
+<label>Bicarbonato <small>mmol/L</small><input id="bic" data-k="bic" inputmode="decimal"></label>
+<label>pH <small>venoso o arterial</small><input id="ph" data-k="ph" inputmode="decimal"></label>
+<label>Potasio <small>mmol/L</small><input id="kp" data-k="kp" inputmode="decimal"></label></div>
+<div id="dx" style="margin-top:20px"></div></section>
+
+<section class="band alt" id="gravedad"><h2>Valoración de gravedad</h2>
+<div class="two"><div><div class="g">
+<label>Sodio <small>mmol/L</small><input id="na" data-k="na" inputmode="decimal"></label>
+<label>Cloro <small>mmol/L</small><input id="cl" data-k="cl" inputmode="decimal"></label>
+<label>Glasgow<input id="gcs" data-k="gcs" inputmode="numeric"></label>
+<label>SatO2 <small>%</small><input id="sat" data-k="sat" inputmode="decimal"></label>
+<label>PAS <small>mmHg</small><input id="pas" data-k="pas" inputmode="numeric"></label>
+<label>FC <small>lpm</small><input id="fc" data-k="fc" inputmode="numeric"></label></div>
+<label style="margin-top:14px">Fórmula del anión GAP<select id="agf" data-k="agf"><option value="">(Na + K) − (Cl + HCO3)</option><option value="sin">Na − (Cl + HCO3)</option></select></label><div id="ag"></div></div>
+<div id="sev"></div></div></section>
+
+<section class="band" id="inicio"><h2>Tratamiento de la fase inicial</h2>
+<style>.lit{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:4px 12px;padding:7px 0;align-items:center}.bar{height:30px;position:relative;background:var(--pink);border-radius:4px;overflow:hidden}.bar i{position:absolute;inset-block:0;background:light-dark(#d98aa5,#8b3c5c)}.bar i.on{background:light-dark(#8a1c4e,#f29ab8)}.lit small{grid-column:2;font-size:14px;color:var(--mut)}.lit b{font-size:15px}</style>
+<div class="two"><div><h3>Fluidoterapia con SSF 0,9%</h3><div class="g" style="margin-bottom:10px"><label>Bolos de 500 ml ya dados<input id="bol" data-k="bol" inputmode="numeric" placeholder="0"></label><label>Velocidad elegida<select id="red" data-k="red"><option value="">Estándar</option><option value="75">75% de la estándar</option><option value="50">50% de la estándar</option><option value="100">100%, riesgo valorado</option></select></label></div><div id="flu"></div></div>
+<div><h3>Potasio</h3><div id="pot"></div><h3 style="margin-top:22px">Insulina y tareas</h3><label class="ck"><input type="checkbox" id="basal" data-k="basal">Usa insulina de acción prolongada</label><label>Insulina basal, dosis y horario<input id="basalt" data-k="basalt" maxlength="60" autocomplete="off"></label><div id="tasks" style="margin-top:8px"></div></div></div></section>
+
+<section class="band alt" id="controles"><h2>Controles y ajuste</h2>
+<p>Objetivos por hora: bicarbonato sube ≥ 3 mmol/L, cetonemia baja ≥ 0,5 mmol/L y glucosa baja ≥ 55 mg/dL.</p>
+<div id="next"></div>
+<form id="f"><h3 id="ft">Registrar control</h3><div class="g">
+<label>Hora <small>vacía = ahora</small><input type="datetime-local" id="c_t"></label>
+<label>Glucosa <small>mg/dL</small><input id="c_glu" inputmode="decimal"></label>
+<label>Cetonemia <small>mmol/L</small><input id="c_cet" inputmode="decimal"></label>
+<label>Bicarbonato <small>mmol/L</small><input id="c_bic" inputmode="decimal"></label>
+<label>pH venoso<input id="c_ph" inputmode="decimal"></label>
+<label>Potasio <small>mmol/L</small><input id="c_kp" inputmode="decimal"></label>
+<label>PAS <small>mmHg</small><input id="c_pas" inputmode="numeric"></label>
+<label>Insulina tras el control <small>UI/h, si cambia</small><input id="c_ins" inputmode="decimal"></label>
+<label>Glucosado puesto <small>ml/h, si cambia</small><input id="c_sg" inputmode="decimal"></label>
+<label>Potasio puesto <small>mmol por 500 ml, si cambia</small><input id="c_kd" inputmode="decimal"></label>
+<button class="pri" id="save">Guardar control</button><button type="button" id="cancel" hidden>Cancelar</button></div><p class="err" id="ferr" role="alert"></p></form>
+<div id="ver"></div>
+<h3 id="ajuste" style="font-size:22px;margin-top:26px">Pauta en cada control</h3>
+<div id="adj"></div>
+<h3 style="margin-top:26px">Evolución</h3>
+<style>#ch{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));margin:18px 0}#ch svg{width:100%;height:150px;display:block}#ch text{font:600 13px Figtree,sans-serif;fill:var(--ink)}#ch .d{fill:var(--mut);font-weight:400}</style>
+<div id="ch"><div><h3>Glucosa, mg/dL</h3><svg id="s_glu" role="img" aria-label="Evolución de la glucosa"></svg></div><div><h3>Cetonemia, mmol/L</h3><svg id="s_cet" role="img" aria-label="Evolución de la cetonemia"></svg></div><div><h3>Bicarbonato, mmol/L</h3><svg id="s_bic" role="img" aria-label="Evolución del bicarbonato"></svg></div></div>
+<div id="tab"></div></section>
+
+<section class="band" id="resolucion"><h2>Resolución y paso a insulina subcutánea</h2><div class="two"><div id="res"></div>
+<div><label class="ck"><input type="checkbox" id="vo" data-k="vo">Tolera la vía oral (come y bebe)</label><label>Hora de la insulina rápida sc con la comida<input type="datetime-local" id="sc" data-k="sc"></label><button id="scnow" style="margin-top:10px">Administrada ahora</button><div id="tra"></div></div></div></section>
+
+<section class="band alt" id="resumen"><h2>Resumen para la historia</h2><textarea id="txt" readonly rows="12" style="height:auto;padding:12px;line-height:1.5"></textarea><div class="row" style="margin-top:10px"><button class="pri" id="copy">Copiar resumen</button><span id="cmsg" role="status"></span></div></section>
+
+<section class="band"><h2>Criterios de la herramienta</h2><div class="two"><div><h3>Qué procede del protocolo</h3><p>Criterios diagnósticos y de gravedad, volúmenes, dosis, objetivos por hora y criterios de resolución son los del texto aportado.</p><p>Los objetivos dejan de exigirse cuando el valor ya está corregido: glucosa &lt; 250 mg/dL, bicarbonato &gt; 18 o cetonemia &lt; 0,3 mmol/L. Con menos de 30 minutos entre muestras no se calcula velocidad.</p><p>El protocolo no define la PAS de 90 mmHg exactos: aquí se maneja como hipotensión.</p></div><div><h3>Qué se ha añadido</h3><p>Todo lo marcado <span class="add">Añadido</span> no figura en el protocolo. Son avisos de seguridad la conducta si la glucosa vuelve a subir y la frecuencia de controles, tomados de las guías JBDS 02 (2023) y del consenso ADA/EASD 2024, o de práctica habitual. Valídalos con tu servicio.</p><p>Velocidades añadidas: glucosado al 5% a 250 ml/h (misma glucosa que 125 ml/h al 10%); bolo de 200 ml al 10% en 15 min si glucosa &lt; 70; potasio entre 10 y 20 mmol/h e insulina en pausa si K+ &lt; 3,5; insulina a 0,05 UI/kg/h con glucosa &lt; 250.</p><p>Ambas guías aceptan una cetonemia &lt; 0,6 mmol/L como resolución. Aquí se mantiene el límite de 0,3 de tu protocolo, más estricto.</p><p>Los datos se guardan solo en este navegador y pueden perderse. No sustituyen a la historia clínica.</p></div></div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),H=36e5,esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const R={edad:[0,120],peso:[25,300],cet:[0,20],glu:[10,2500],bic:[0,50],ph:[6.5,7.8],kp:[1,10],na:[90,200],cl:[60,160],gcs:[3,15],sat:[30,100],pas:[30,300],fc:[15,260],bol:[0,20],ins:[0,50],sg:[0,500],kd:[0,40]};
+const INT=['edad','gcs','bol'],PK=['glu','cet','bic','ph','kp','pas','ins','sg','kd'];
+const num=(k,s)=>{s=String(s??'').trim().replace(',','.');if(!/^\d+(\.\d+)?$/.test(s))return null;const n=+s;return n>=R[k][0]&&n<=R[k][1]&&(!INT.includes(k)||n%1===0)?n:null};
+const f=(n,d=1)=>n==null?'—':n.toLocaleString('es-ES',{maximumFractionDigits:d});
+const p2=n=>String(n).padStart(2,'0'),loc=t=>{const d=new Date(t);return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}`};
+const ms=s=>{const t=s?new Date(s).getTime():NaN;return isNaN(t)?null:t},hm=t=>{const d=new Date(t),s=p2(d.getHours())+':'+p2(d.getMinutes());return d.toDateString()===new Date().toDateString()?s:`${p2(d.getDate())}/${p2(d.getMonth()+1)} ${s}`};
+const dur=x=>{const m=Math.round(Math.abs(x)/6e4);return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')};
+const ADD='<span class="add">Añadido</span>',tag=(h,a,b)=>h==null?'<span class="tag">Falta dato</span>':h?`<span class="tag ${b}">${a[0]}</span>`:`<span class="tag">${a[1]}</span>`;
+const mk=()=>({id:Date.now()+''+Math.random(),v:{},tasks:{},ctl:[]});
+let S={cur:0,list:[mk()]},edit=null,undo=null,arm=0;
+const P=()=>S.list[S.cur],LIT=[1,2,2,4,4,6,6];
+
+function calc(p,now){
+ const v=p.v,n=k=>num(k,v[k]),o={},t0=ms(v.t0);
+ const cet=n('cet'),cu=v.cetu?+v.cetu:null,g=n('glu'),b=n('bic'),ph=n('ph');
+ const known=v.tipo==='dm1'||v.tipo==='dm2';
+ const c1=cet>=3&&cet!=null||cu>=2&&cu!=null?true:cet!=null||cu!=null?false:null;
+ const c2=known||g>200?true:g!=null?false:null;
+ const c3=b!=null&&b<15||ph!=null&&ph<7.3?true:b!=null&&ph!=null?false:null;
+ o.crit=[['Cetonemia ≥ 3,0 mmol/L o cetonuria ≥ 2+',c1,[cet!=null?'cetonemia '+f(cet):'',cu!=null?'cetonuria '+(cu?cu+'+':'negativa'):''].filter(Boolean).join(', ')],['Glucosa > 200 mg/dL o diabetes previa',c2,[g!=null?f(g,0)+' mg/dL':'',known?'diabetes conocida':''].filter(Boolean).join(', ')],['Bicarbonato < 15,0 mmol/L y/o pH < 7,30',c3,[b!=null?'HCO3 '+f(b):'',ph!=null?'pH '+f(ph,2):''].filter(Boolean).join(', ')]];
+ const cs=[c1,c2,c3];o.dx=cs.includes(false)?false:cs.includes(null)?null:true;
+ const k=n('kp'),na=n('na'),cl=n('cl');o.ag=na!=null&&cl!=null&&b!=null&&(v.agf||k!=null)?na+(v.agf?0:k)-cl-b:null;
+ const lt=(x,y)=>x==null?null:x<y,gt=(x,y)=>x==null?null:x>y,fc=n('fc'),pas0=n('pas');
+ o.sev=[['Cetonemia > 6 mmol/L',gt(cet,6),f(cet)],['Bicarbonato < 5 mmol/L',lt(b,5),f(b)],['pH < 7,1',lt(ph,7.1),f(ph,2)],['Potasio inicial < 3,5 mmol/L',lt(k,3.5),f(k)],['Anión GAP > 16',gt(o.ag,16),f(o.ag)],['Glasgow < 12',lt(n('gcs'),12),f(n('gcs'))],['SatO2 < 92%',lt(n('sat'),92),f(n('sat'))],['PAS < 90 mmHg',lt(pas0,90),f(pas0)],['FC > 100 o < 60 lpm',fc==null?null:fc>100||fc<60,f(fc)]];
+ o.hit=o.sev.filter(x=>x[1]).length;o.mis=o.sev.filter(x=>x[1]==null).length;
+ // serie temporal
+ const base=n('peso')?Math.round(n('peso')*1)/10:null;o.base=base;o.t0=t0;
+ const pts=[{t:t0??0,glu:g,cet,bic:b,ph,kp:k,pas:pas0,sg:v.sg0,kd:v.kd0,ty:v.ty0,ins:v.ins0,b0:1},...p.ctl.slice().sort((a,b)=>a.t-b.t)];
+ let ins=base;const T=[['glu','Glucosa',-55,x=>x<250],['cet','Cetonemia',-.5,x=>x<.3],['bic','Bicarbonato',3,x=>x>18]];
+ pts.forEach((c,i)=>{c={...c};pts[i]=c;c.before=ins;if(c.ins!=null)ins=c.ins;c.after=ins;c.r={};
+  if(i&&t0!=null)for(const[key,nm,tg,done]of T){if(c[key]==null)continue;let j=i-1;while(j>=0&&pts[j][key]==null)j--;if(j<0)continue;const h=(c.t-pts[j].t)/H,e={nm};c.r[key]=e;
+   if(done(c[key])){e.why='ya corregido';if(h>=.5)e.rate=(c[key]-pts[j][key])/h}else if(h<.5)e.why='intervalo < 30 min';else{e.rate=(c[key]-pts[j][key])/h;e.ok=tg<0?e.rate<=tg+1e-9:e.rate>=tg-1e-9}}
+  const q=Object.values(c.r).map(x=>x.ok).filter(x=>x!=null);c.verd=q.length?!q.includes(false):null});
+ o.pts=pts;o.ins=ins;const last=key=>{for(let i=pts.length-1;i>=0;i--)if(pts[i][key]!=null)return pts[i];return null};
+ o.L=key=>last(key)?.[key]??null;o.Lt=key=>last(key)?.t;o.lastC=pts.length>1?pts[pts.length-1]:null;
+ o.K=o.L('kp');o.G=o.L('glu');o.PAS=o.L('pas');o.shock=o.PAS!=null&&o.PAS<=90;
+ o.run=!!p.tasks.perf||pts.some(c=>c.ins!=null);
+ // sueros
+ const age=n('edad');o.age=age;o.risk=[age!=null&&age<25?'< 25 años':'',age>70?'> 70 años':'',v.emb?'embarazo':'',v.icr?'insuficiencia cardíaca o renal':''].filter(Boolean);
+ o.fac=v.red?+v.red/100:1;o.bol=n('bol')||0;let s=(t0??0)+o.bol*9e5;o.lit=LIT.map((d,i)=>{const h=d/o.fac,x={i,h,a:s,b:s+h*H,ml:1000/h};s=x.b;return x});
+ o.li=t0==null?null:o.lit.find(x=>now<x.b)||'fin';o.ml=o.li==='fin'||!o.li?null:o.li.ml;
+ o.kc=o.K==null?null:o.K>5.5?0:o.K>=3.5?40:-1;
+ // pauta de glucosado y potasio en cada control
+ let gl=null,ka=null,pa=null,on=false,sgp=null,kdp=null,typ=null;const mlAt=t=>t0==null?null:o.lit.find(x=>t<x.b)?.ml??null;
+ pts.forEach((c,i)=>{const pg=gl,pk=ka,was=on,pq=i?pts[i-1].q:null;gl=c.glu??gl;ka=c.kp??ka;pa=c.pas??pa;if(gl!=null&&gl<250)on=true;if(c.sg!=null){sgp=c.sg;typ=c.ty??typ??''}const ty=i===pts.length-1?v.sgt||'':c.ty??typ??(v.sgt||''),V=ty?250:125,N=ty?'5%':'10%';if(c.kd!=null)kdp=c.kd;
+  const q=c.q={on,ty,typ,sg:gl==null?null:on?V:0,kd:ka==null?null:ka>5.5?0:ka>=3.5?20:-1,shock:pa!=null&&pa<=90,ml:mlAt(c.t),pg,pk,sgp,kdp};
+  q.txtG=gl==null?'Falta glucosa':on&&!was?`Iniciar al ${N}, ${V} ml/h`:on?`Al ${N}, ${V} ml/h`:'No indicado';
+  q.txtK=q.kd==null?'Falta K+':q.shock?'Sin potasio en el bolo':q.kd<0?'Adjunto: potasio adicional':q.kd===0?(pq?.kd>0?'Suspender':'No administrar'):pq&&pq.kd!=null&&(pq.kd!==20||pq.shock)?'Iniciar 20 mmol/500 ml':(pq?.kd===20?'Mantener ':'')+'20 mmol/500 ml'});
+ o.q=pts[pts.length-1].q;o.dex=o.q.on;
+ o.sgv=v.sgt?250:125;o.sgn=v.sgt?'5%':'10%';const sgK=v.ksg&&o.dex&&!(o.G<70)?o.sgv*.04:0;o.sgK=sgK;o.kh=o.kc>0&&o.ml&&!o.shock?o.ml*o.kc/1000+sgK:null;
+ if(o.K!=null&&o.K<3.5){const sf=o.ml&&!o.shock,kd=sf?Math.min(20,Math.floor(1e4/o.ml)):0,x=sf?o.ml*kd/500:0,ex=x<10?Math.ceil((10-x)/.04):0;o.kl={ssf:sf,kd,ex,tot:x+ex*.04}}
+ o.kmax=o.kh>20?Math.floor(20/((o.ml+(sgK?o.sgv:0))/500)):null;
+ o.lowK=o.K!=null&&o.K<3.5;o.hypo=o.G!=null&&o.G<70;
+ o.res=[['pH venoso > 7,3','ph',x=>x>7.3,2],['Bicarbonato venoso > 18 mmol/L','bic',x=>x>18,1],['Cetonemia < 0,3 mmol/L','cet',x=>x<.3,2]].map(([a,key,q,d])=>{const x=p.ctl.length?o.L(key):null;return[a,x==null?null:q(x),x==null?'':`${f(x,d)} a las ${hm(o.Lt(key))}`]});
+ o.done=o.res.every(x=>x[1]);o.sc=ms(v.sc);
+ const iv=+v.iv||1,lt0=o.lastC?o.lastC.t:t0;o.nx=lt0==null?null:lt0+iv*H;const hr=o.nx&&t0!=null?Math.round((o.nx-t0)/H):0;o.gas=hr<=1||hr%2===0;
+ return o}
+
+function put(id,h){const e=$(id);if(e._h===h)return;const a=document.activeElement?.id;e._h=h;e.innerHTML=h;if(a&&e.querySelector('#'+CSS.escape(a)))$(a).focus()}
+const li=(a,s,t)=>`<li><div>${a}${s?`<small>${s}</small>`:''}</div>${t||''}</li>`;
+
+function render(){
+ const p=P(),v=p.v,now=Date.now(),o=calc(p,now);
+ $('cur').innerHTML=S.list.map((x,i)=>`<option value="${i}" ${i===S.cur?'selected':''}>${esc(x.v.alias||'Paciente '+(i+1))}</option>`).join('');
+ for(const e of document.querySelectorAll('[data-k],#f input'))if(e.type==='text'){const k=e.dataset.k||e.id.slice(2);if(!R[k])continue;const bad=e.value.trim()&&num(k,e.value)==null;e.setAttribute('aria-invalid',!!bad);let m=e.nextElementSibling;if(bad&&!m){m=document.createElement('span');m.className='err';m.textContent=`Revisa: ${f(R[k][0])} a ${f(R[k][1])}`;e.after(m)}else if(!bad&&m)m.remove()}
+ // cabecera
+ const act=o.dx===true,w=act&&o.sc==null,over=o.risk.length&&!v.red;
+ const OR=act?orders(o,p,now,over):null;
+ put('now',OR?OR.c.map(x=>`<article><span class="st ${x.cl}">${x.st}</span><h3>${x.nm}</h3><b class="v">${x.big}</b>${x.pr?`<p class="pr">${x.pr}</p>`:''}${x.l.filter(Boolean).map(y=>`<p>${y}</p>`).join('')}${x.b.map(y=>`<button id="o_${y[0]}" data-act="${y[0]}">${y[1]}</button>`).join('')}</article>`).join('')+`<div class="tot">${OR.t}</div>`:'<div class="tot">Las órdenes de suero, insulina, glucosado y potasio aparecen al confirmar el diagnóstico.</div>');
+ const A=[],B=[];let ti;const c=o.lastC;
+ if(o.dx!==false&&o.shock)A.push(`PAS ${f(o.PAS)} mmHg: 500 ml de SSF 0,9% en 15 min y repetir hasta PAS > 90 mmHg.`);
+ if(o.lowK)A.push(`K+ ${f(o.K)} mmol/L: revisión urgente por el adjunto. Potasio adicional e insulina según las órdenes de abajo.`);
+ if(o.hypo)A.push(`${ADD} Glucosa ${f(o.G,0)} mg/dL: hipoglucemia. Pausar la insulina iv y pasar el bolo de glucosado.`);
+ if(o.dx===null){ti=Object.keys(v).some(k=>v[k])?'Completa el diagnóstico':'Introduce los datos del paciente';o.crit.filter(x=>x[1]==null).forEach(x=>B.push('Falta: '+x[0]+'.'))}
+ else if(o.dx===false){ti='No cumple criterios de CAD';o.crit.filter(x=>x[1]===false).forEach(x=>B.push('No cumplido: '+x[0]+'.'));B.push('No se propone pauta. Reevalúa el diagnóstico o repite la analítica si persiste la sospecha.')}
+ else{
+  ti=o.sc!=null?'Paso a insulina subcutánea':o.done?'Criterios de resolución cumplidos':(o.hit?'CAD con criterios de gravedad':o.mis?'CAD confirmada, gravedad incompleta':'CAD sin criterios de gravedad');
+  if(o.hit&&!o.done&&o.sc==null)B.push(`<b>Considerar UCI</b>: ${o.hit} criterio${o.hit>1?'s':''} de gravedad al inicio.`);
+  if(v.peso==null||o.base==null)B.push('Falta el peso para calcular la insulina.');if(o.t0==null)B.push('Falta la hora 0 para programar sueros y controles.');else if(o.t0>now+6e4)B.push('La hora 0 está en el futuro: revísala.');
+  if(w){if(over)B.push(`Reducir la velocidad del suero: ${o.risk.join(', ')}. Elige la velocidad en Tratamiento.`);
+   if(!o.done&&c&&c.verd===false)B.push('Último control: objetivos no cumplidos. Verificar bombas y conexiones.');else if(!o.done&&c&&c.verd)B.push('Último control: objetivos cumplidos.');
+   if(o.done)B.push(v.vo?'Tolera vía oral: administrar insulina rápida sc con la comida y anotar la hora.':'Aún sin tolerancia oral registrada: mantener la perfusión y revisar con el adjunto.');
+   if(o.t0!=null&&!o.done&&now-o.t0>24*H)B.push('Han pasado más de 24 h sin resolución: reevaluar con adjunto y Endocrinología.');
+   if(o.nx)B.push(`<b>Próximo control ${hm(o.nx)}</b>, ${o.nx<now?'retrasado '+dur(now-o.nx):'en '+dur(o.nx-now)}.`)}
+  else B.push(scTxt(o,now))}
+ put('al',`<h2>${ti}</h2>${A.map(x=>`<p>${x}</p>`).join('')}`);
+ put('acts',`<ul>${B.map(x=>`<li>${x}</li>`).join('')}</ul>${p.ej?'<small>Caso ficticio de ejemplo.</small>':''}`);
+ // diagnóstico y gravedad
+ put('dx',`<ul class="c">${o.crit.map(x=>li(x[0],x[2],tag(x[1],['Cumple','No cumple'],'ok'))).join('')}</ul><div class="box ${o.dx?'ok':''}"><p class="verd">${o.dx?'CAD confirmada':o.dx===false?'No cumple los tres criterios':'Diagnóstico pendiente'}</p>${o.age!=null&&o.age<18?`<p>${ADD} Menor de 18 años: usar el protocolo pediátrico.</p>`:''}</div>`);
+ put('ag',`<div class="box"><p>Anión GAP</p><p class="verd">${f(o.ag)}${o.ag!=null?' mmol/L':''}</p>${o.ag==null?`<p>Necesita sodio, cloro${v.agf?'':', potasio'} y bicarbonato.</p>`:''}</div>`);
+ put('sev',`<div class="box ${o.hit?'bad':o.mis?'':'ok'}" style="margin-top:0"><p class="verd">${o.hit?`Grave: considerar UCI`:o.mis?'Valoración incompleta':'Sin criterios de gravedad'}</p><p>${o.hit} de 9 criterios presentes${o.mis?`, ${o.mis} sin dato`:''}. Basta uno.</p></div><ul class="c">${o.sev.map(x=>li(x[0],x[1]==null?'':'Valor: '+x[2],tag(x[1],['Presente','Ausente'],'bad'))).join('')}</ul>`);
+ // sueros
+ const a0=o.lit[0].a,tot=o.lit[6].b-a0;
+ put('flu',(o.PAS==null?'<div class="box"><p>Falta la PAS para decidir entre bolo y pauta estándar.</p></div>':o.shock?`<div class="box bad"><p><b>PAS ${f(o.PAS)} mmHg.</b> 500 ml en 15 min; repetir hasta PAS > 90 mmHg. La pauta estándar empieza después.</p></div>`:'')+(o.risk.length?`<div class="box bad"><p><b>Reducir velocidad:</b> ${o.risk.join(', ')}. El protocolo no fija cuánto; elige el porcentaje.</p></div>`:'')+
+ o.lit.map(x=>`<div class="lit"><b>Litro ${x.i+1}</b><div class="bar"><i class="${o.li===x&&!o.shock?'on':''}" style="left:${(x.a-a0)/tot*100}%;width:${x.h*H/tot*100}%"></i></div><small>${f(x.h)} h a ${f(x.ml,0)} ml/h${o.t0!=null?`, de ${hm(x.a)} a ${hm(x.b)}`:''}${o.li===x&&!o.shock?', <b>en curso según horario</b>':''}</small></div>`).join('')+'<p><small>Horario teórico desde la hora 0, con 15 min por cada bolo.</small></p>');
+ put('pot',`<ul class="c">${[['> 5,5 mmol/L','No administrar',o.kc===0],['3,5 a 5,5 mmol/L','20 mmol por cada 500 ml de solución',o.kc===40],['< 3,5 mmol/L','Revisión urgente por adjunto; potasio adicional',o.kc===-1]].map(x=>li('K+ '+x[0],x[1],x[2]?`<span class="tag ${o.kc<0?'bad':'ok'}">Actual: ${f(o.K)}</span>`:'')).join('')}</ul><p style="margin-top:10px"><small>${ADD}Confirmar diuresis y función renal. No superar 20 mmol/h sin monitorización y vía adecuada.</small></p>`);
+ const hold=o.lowK?` <b>K+ < 3,5: decidir antes con el adjunto.</b>`:'',TK=[['ssf','SSF 0,9% iniciado',''],['bolo','10 UI de insulina soluble sc o im','Dosis inmediata del protocolo.'+hold+` ${ADD} En JBDS solo si se retrasa la perfusión.`],['perf',`Perfusión iv a ${o.base?f(o.base)+' UI/h':'0,1 UI/kg/h'}`,'50 UI en 50 ml de SSF 0,9% (1 UI/ml).'+hold+(o.base>15?` ${ADD} Más de 15 UI/h: confirmar con Endocrinología.`:'')],...(v.basal?[['bas','Continuar insulina basal habitual',esc(v.basalt||'Anota dosis y horario')]]:[]),['pk','Potasio ajustado a la analítica','']];
+ put('tasks',act?`<ul class="c">${TK.map(x=>`<li style="grid-template-columns:auto minmax(0,1fr)"><input type="checkbox" id="tk_${x[0]}" data-task="${x[0]}" ${p.tasks[x[0]]?'checked':''}><label for="tk_${x[0]}" style="font-size:16px">${x[1]}<small style="display:block">${p.tasks[x[0]]?'Hecho '+hm(p.tasks[x[0]])+'. ':''}${x[2]}</small></label></li>`).join('')}</ul>`:'<p>Las tareas aparecen al confirmar el diagnóstico.</p>');
+ // controles
+ put('next',o.t0==null?'<div class="box"><p>Indica la hora 0 en Diagnóstico para poder registrar controles.</p></div>':`<div class="box ${o.nx<now&&o.sc==null?'bad':''}"><p class="verd">Próximo control: ${hm(o.nx)}</p><p>Glucosa, cetonemia y constantes${o.gas?', más gasometría venosa y potasio':''}. ${ADD}</p><p>Glucosa y cetonemia cada hora; bicarbonato, pH y potasio a los 60 min, a las 2 h y después cada 2 h.</p><label>Intervalo<select id="iv" style="max-width:220px"><option value="1">Cada hora</option><option value="2" ${v.iv==='2'?'selected':''}>Cada 2 horas</option></select></label></div>`);
+ put('ver',c&&act?`<div class="box ${c.verd===false&&!o.done?'bad':c.verd?'ok':''}"><p class="verd">${o.done?'Criterios de resolución cumplidos':c.verd===false?'Objetivos no cumplidos':c.verd?'Objetivos cumplidos':'Velocidad no valorable'}</p><p>${o.done?'Pasa a la sección de resolución.':c.verd===false?fail(o,c):c.verd?`Mantener la perfusión a ${f(o.ins)} UI/h.`:'Faltan valores comparables, están corregidos o el intervalo es menor de 30 min.'}</p>${c.verd===false&&!o.done&&!o.lowK&&!o.hypo&&!o.done&&c.before!=null&&o.run&&c.after>0&&!(c.after>=c.before+.999)?`<button data-act="up">Bombas verificadas: registrar ${f(c.before+1)} UI/h</button>`:''}</div>`:'');
+ put('adj',adj(o,act));
+ const cell=(c,k,d)=>{const r=c.r?.[k];return f(c[k],d)+(r?`<small style="color:var(--${r.ok===false?'bad':r.ok?'ok':'mut'})">${r.rate!=null?(r.rate>0?'+':'')+f(r.rate,k==='glu'?0:1)+'/h ':''}${r.ok===false?'insuficiente':r.ok?'cumple':r.why}</small>`:'')};
+ const hd=['Hora','Glucosa','Cetonemia','HCO3','pH','K+','PAS','Insulina',''];
+ put('tab',o.t0==null?'':`<table class="stack"><thead><tr>${hd.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${o.pts.map((c,i)=>[`<b>${hm(c.t)}</b>${c.b0?' inicial':` (+${dur(c.t-o.t0)})`}`,cell(c,'glu',0),cell(c,'cet',1),cell(c,'bic',1),f(c.ph,2),f(c.kp),f(c.pas),c.after==null?'—':f(c.after)+' UI/h',c.b0?'':`<div class="row"><button data-ed="${c.id}" id="ed${i}">Editar</button><button data-rm="${c.id}" id="rm${i}">Quitar</button></div>`]).map(r=>`<tr>${r.map((x,i)=>`<td data-l="${hd[i]}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table>${undo?'<div class="row" style="margin-top:10px"><span>Control quitado.</span><button id="undo">Deshacer</button></div>':''}`);
+ $('ft').textContent=edit?'Editar control':'Registrar control';$('cancel').hidden=!edit;
+ draw(o);
+ // resolución
+ put('res',`<ul class="c">${o.res.map(x=>li(x[0],x[2]||'Sin control registrado',tag(x[1],['Cumple','No cumple'],'ok'))).join('')}</ul><div class="box ${o.done?'ok':''}"><p class="verd">${o.done?'CAD resuelta según el protocolo':'Resolución no confirmada'}</p>${o.done?'':'<p>Mantener la perfusión de insulina y los controles.</p>'}</div>`);
+ put('tra',`<div class="box ${o.sc!=null&&!o.done?'bad':''}"><p>${o.sc!=null?scTxt(o,now):o.done&&v.vo?'Listo para la dosis sc con la comida.':'Requiere resolución y tolerancia oral antes de la dosis sc.'}</p><p>Mantener la perfusión iv hasta 30-60 min después de la dosis sc.</p><p><b>${{dm1:'DM tipo 1 conocida: reiniciar la pauta previa.',debut:'Nuevo diagnóstico: consultar con Endocrinología.',dm2:'DM tipo 2 u otra: el protocolo no lo especifica; individualizar con el adjunto.'}[v.tipo]||'Indica el tipo de diabetes para orientar la pauta posterior.'}</b></p></div>`);
+ // resumen
+ const strip=s=>{const d=document.createElement('div');d.innerHTML=s.replaceAll(ADD,'');return d.textContent.replace(/\s+/g,' ').trim()};
+ $('txt').value=[p.ej?'CASO FICTICIO DE EJEMPLO':'',`CAD: ${ti}. ${v.alias||''}`.trim(),`Edad ${f(o.age)} años, peso ${f(num('peso',v.peso))} kg. Hora 0: ${o.t0?hm(o.t0):'—'}.`,`Inicial: glucosa ${f(o.pts[0].glu,0)} mg/dL, cetonemia ${f(o.pts[0].cet)}, HCO3 ${f(o.pts[0].bic)}, pH ${f(o.pts[0].ph,2)}, K+ ${f(o.pts[0].kp)}, anión GAP ${f(o.ag)}.`,`Gravedad: ${o.sev.filter(x=>x[1]).map(x=>`${x[0]} (${x[2]})`).join('; ')||'ningún criterio presente'}${o.mis?`. Sin dato: ${o.mis}`:''}.`,...TK.filter(x=>p.tasks[x[0]]).map(x=>`${hm(p.tasks[x[0]])} ${x[1]}.`),...o.pts.slice(1).map(c=>`Control ${hm(c.t)}: glucosa ${f(c.glu,0)}, cetonemia ${f(c.cet)}, HCO3 ${f(c.bic)}, pH ${f(c.ph,2)}, K+ ${f(c.kp)}, PAS ${f(c.pas)}, insulina ${o.run?f(c.after)+' UI/h':'sin iniciar'}. Glucosado: ${c.q.txtG.toLowerCase()}${c.q.sgp!=null?` (puesto ${f(c.q.sgp)} ml/h)`:''}. Potasio: ${c.q.txtK}${c.q.kdp!=null?` (puesto ${f(c.q.kdp)} mmol/500 ml)`:''}. Objetivos: ${c.verd==null?'no valorables':c.verd?'cumplidos':'no cumplidos'}.`),...(OR?['Pauta actual:',...OR.c.map(x=>`- ${x.nm}: ${x.st}. ${x.big}. ${x.pr}.`)]:[]),'Situación:',...A.concat(B).map(x=>'- '+strip(x))].filter(Boolean).join('\n');
+ try{localStorage.setItem('cad-v1',JSON.stringify(S))}catch{}
+}
+function orders(o,p,now,over){const q=o.q,v=p.v,c=o.lastC,C=[],add=(st,cl,nm,big,pr,l=[],b=[])=>C.push({st,cl,nm,big,pr,l,b});
+ const stop=o.sc!=null&&now>=o.sc+H,L=o.li&&o.li!=='fin'?o.li:null,half=o.base?Math.round(o.base*5)/10:null,le=over?'≤ ':'';let kT=0,mT=0,gT=0;
+ // 1 suero fisiológico
+ const nx=L&&o.lit[L.i+1],pv=L&&o.lit[L.i-1],chg=pv&&Math.round(pv.ml)!==Math.round(L.ml)&&now-L.a<18e5;
+ if(o.shock){add('Bolo ahora','no','Suero fisiológico 0,9%','2000 ml/h','500 ml en 15 min, sin potasio en el bolo',['Repetir hasta PAS > 90 mmHg. Después, pauta estándar.']);mT+=2000}
+ else if(o.t0==null)add('Falta la hora 0','','Suero fisiológico 0,9%','—','Indica la hora 0 en Diagnóstico');
+ else if(!L)add('Reevaluar','go','Suero fisiológico 0,9%','—','Completados los 7 litros previstos',['Decidir el ritmo según volemia y diuresis.']);
+ else{add(!p.tasks.ssf?'Iniciar':chg?`Cambiar: ${f(pv.ml,0)} a ${f(L.ml,0)} ml/h`:'Mantener',!p.tasks.ssf||chg?'go':'','Suero fisiológico 0,9%',le+f(L.ml,0)+' ml/h',`Bolsas de 500 ml, una cada ${dur(5e5/L.ml*3600)}`,[`Litro ${L.i+1} de 7, hasta las ${hm(L.b)}.${nx?` Después, litro ${nx.i+1} a ${f(nx.ml,0)} ml/h.`:''}`,over?`<b>Reducir por ${o.risk.join(', ')}.</b> Elige la velocidad en Tratamiento.`:'',o.PAS==null?'Falta la PAS para descartar que necesite bolo.':'','No se suspende al añadir glucosado.'],p.tasks.ssf?[]:[['ssf','Registrar iniciado']]);mT+=L.ml}
+ // 2 insulina
+ const IN='Insulina rápida iv en bomba',PR='50 UI en 50 ml de SSF 0,9% (1 UI/ml)',iv=n=>f(n)+' ml/h',ui=n=>`${PR}. Dosis: ${f(n)} UI/h`;let run=o.run?o.ins:0;
+ const lo=o.dex&&half&&run>half+.05&&!o.lowK&&!o.hypo;
+ if(stop)add('Retirar','no',IN,'0 ml/h','Han pasado 60 min desde la dosis sc');
+ else if(o.base==null)add('Falta el peso','',IN,'—',PR,['0,1 UI/kg/h al indicar el peso.']);
+ else if(o.hypo||o.lowK){add(run>0?'Pausar, confirmar con adjunto':o.run?'Mantener en pausa':'No iniciar todavía','no',IN,'0 ml/h',PR,[o.hypo?`${ADD} Reiniciar cuando la glucosa sea > 70 mg/dL, valorando dosis menor.`:'',o.lowK?`${ADD} ${o.run?'Reiniciar':'Iniciar'} cuando K+ ≥ 3,5 mmol/L.`:''],run>0?[['pause','Registrar pausada']]:[])}
+ else if(!o.run)add('Iniciar','go',IN,iv(o.base),ui(o.base),[`0,1 UI/kg/h.${!p.tasks.bolo?' Antes, 10 UI de insulina soluble sc o im.':''}`,o.base>15?`${ADD} Más de 15 UI/h: confirmar con Endocrinología.`:''],[['perf','Registrar iniciada']]);
+ else if(run===0){const n=o.dex?half:o.base;add('Reiniciar, confirmar con adjunto','go',IN,iv(n),ui(n),[`${ADD} Glucosa y K+ ya lo permiten. ${o.dex?'Dosis reducida, 0,05 UI/kg/h.':'0,1 UI/kg/h.'}`],[['rest','Registrar reiniciada']])}
+ else if(o.sc==null&&c&&c.verd===false&&!o.done&&c.after<c.before+.999){const n=Math.round((c.before+1)*10)/10;add(`Subir: ${f(run)} a ${f(n)} UI/h`,'go',IN,iv(n),ui(n),[`Objetivo insuficiente en ${bad(c)}. Antes, verificar bombas y conexiones.`,n>15?`${ADD} Más de 15 UI/h: consultar con Endocrinología.`:''],[['up','Registrar '+f(n)+' UI/h']])}
+ else add('Mantener','',IN,iv(run),ui(run),[o.sc!=null?`Retirar entre ${hm(o.sc+18e5)} y ${hm(o.sc+H)}.`:'',lo&&!(c&&c.verd===false)?`${ADD} ${o.G<200?'<b>Glucosa < 200: bajar':'Glucosa < 250: valorar bajar'} a ${f(half)} UI/h (0,05 UI/kg/h)${o.G<200?'</b>':''} para mantener la glucosa cerca de 200 mg/dL.`:''],lo&&!(c&&c.verd===false)?[['lo','Registrar '+f(half)+' UI/h']]:[]);
+ // 3 glucosado
+ const SG='Suero glucosado al '+o.sgn,same=q.sgp===o.sgv&&(q.typ??'')===(v.sgt||''),reg=[['sg',`Registrar ${o.sgv} ml/h`]];
+ if(o.hypo)add('Bolo ahora','no','Suero glucosado al 10%','800 ml/h','200 ml en 15 min, sin potasio',[`${ADD} Repetir la glucemia a los 10-15 min. Si sigue < 70 mg/dL, repetir el bolo.`,`Después, glucosado al ${o.sgn} a ${o.sgv} ml/h.`]),mT+=800,gT=80;
+ else if(o.G==null)add('Falta la glucosa','','Suero glucosado','—','');
+ else if(stop&&o.dex)add('Retirar','no',SG,'0 ml/h','Junto con la insulina iv',[ADD]);
+ else if(!o.dex)add('No poner todavía','','Suero glucosado','0 ml/h',`Glucosa ${f(o.G,0)} mg/dL`,[`Al bajar de 250: glucosado al ${o.sgn} a ${o.sgv} ml/h, en paralelo al fisiológico.`]);
+ else{add(same?'Mantener':q.sgp>0?'Cambiar':'Añadir en paralelo',same?'':'go',SG,o.sgv+' ml/h',`Aporta 12,5 g de glucosa por hora`,[`Glucosa ${f(o.G,0)} mg/dL. Va junto con el fisiológico, no en su lugar.`,v.sgt?`${ADD} Al 5% necesita el doble de volumen para la misma glucosa.`:'',o.G>=250?`${ADD} Ha vuelto a subir: no retirarlo mientras persista la cetosis; revisar con el adjunto.`:'',o.risk.length?`<b>Vigilar sobrecarga:</b> ${o.risk.join(', ')}.`:''],same?[]:reg);mT+=o.sgv;gT=12.5}
+ // 4 potasio
+ const KN='Cloruro potásico',tk=o.Lt('kp'),l=[];if(o.K!=null)l.push(`K+ ${f(o.K)} mmol/L${tk&&now-tk>2.25*H?`. ${ADD} Muestra de hace ${dur(now-tk)}: repetir antes de ajustar`:''}.`);
+ if(o.K==null)add('Falta el K+','',KN,'—','');
+ else if(o.K>5.5)add(q.kdp>0?'Suspender':'No poner','no',KN,'0 mmol/h','Sueros sin potasio',l.concat('Se inicia cuando K+ ≤ 5,5.'),q.kdp>0?[['kd','Registrar suspendido']]:[]);
+ else if(o.lowK){const x=o.kl.ssf,e=o.kl.ex;kT=o.kl.tot;mT+=e;add('Reforzar, confirmar con adjunto','no',KN,f(kT)+' mmol/h',x?`${o.kl.kd} mmol en cada 500 ml de SSF`:'En suero aparte, no en el bolo',l.concat(e?`Bolsa aparte en paralelo: 20 mmol en 500 ml de SSF a ${e} ml/h.`:'',`${ADD} Mínimo 10 mmol/h y máximo 20, con monitorización ECG. Repetir K+ en 1 h.`,v.ksg&&o.dex?'No añadir además potasio al glucosado.':''),q.kdp===o.kl.kd||!x?[]:[['kd',`Registrar ${o.kl.kd} mmol/500 ml`]])}
+ else if(o.shock||!L)add(o.shock?'Esperar al fin del bolo':'Pendiente del suero','',KN,o.shock?'0 mmol/h':'—','20 mmol por cada 500 ml',l.concat(o.shock?'Se añade al pasar a la pauta estándar.':''));
+ else{kT=o.kh;const sm=q.kdp===20;if(q.pk!=null&&o.K<q.pk&&o.K<4)l.push(`${ADD} En descenso (${f(q.pk)} a ${f(o.K)}): repetir en 1 h.`);
+  if(o.kmax!=null)l.push(`${ADD} <b>Supera 20 mmol/h.</b> Sin monitorización, poner como máximo ${o.kmax} mmol por cada 500 ml a este ritmo.`);
+  add(sm?'Mantener':q.kdp>0?'Cambiar':'Añadir al suero',sm&&o.kmax==null?'':o.kmax!=null?'no':'go',KN,le+f(kT)+' mmol/h',`20 mmol en cada 500 ml ${o.sgK?'de fisiológico y de glucosado':'de SSF 0,9%'}`,l,sm?[]:o.kmax!=null?[['kd','Registrar 20 mmol/500 ml'],['kx',`Registrar ${o.kmax} mmol/500 ml`]]:[['kd','Registrar 20 mmol/500 ml']])}
+ if(v.basal)C[1].l.push(`Además, insulina basal habitual: ${esc(v.basalt||'anota dosis y horario')}.`);
+ return{c:C,t:`En paralelo: ${le}${f(mT,0)} ml/h de sueros, ${f(kT)} mmol/h de potasio y ${f(gT)} g/h de glucosa. Registra solo lo que ya esté puesto.`}}
+function bad(c){return Object.values(c.r).filter(x=>x.ok===false).map(x=>x.nm.toLowerCase()).join(', ')}
+function adj(o,act){return act?hist(o):'<div class="box"><p>La pauta aparece al confirmar el diagnóstico.</p></div>'}
+function hist(o){const h=['Hora','Glucosa','K+','SSF 0,9%','Insulina','Glucosado','Potasio','Puesto'],ar=(a,b)=>a==null||b==null||a===b?'':a<b?' ↑':' ↓';
+ return`<table class="stack" style="margin-top:16px"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${o.pts.map(c=>{const q=c.q;return[o.t0==null?'Inicial':hm(c.t),f(c.glu,0)+ar(q.pg,c.glu),f(c.kp)+ar(q.pk,c.kp),q.shock?'Bolo 500 ml':q.ml?f(q.ml,0)+' ml/h':'—',o.run&&c.after!=null?f(c.after)+' UI/h':'Sin iniciar',`<b>${q.txtG}</b>`,`<b>${q.txtK}</b>`,[q.sgp!=null?`Glucosado${q.sgp?q.typ?' 5%':' 10%':''} ${f(q.sgp)} ml/h`:'',q.kdp!=null?'K+ '+f(q.kdp)+' mmol/500 ml':''].filter(Boolean).join(', ')||'Sin registrar']}).map(r=>`<tr>${r.map((x,i)=>`<td data-l="${h[i]}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+function fail(o,c){if(c.after===0)return 'Insulina en pausa: revisar con el adjunto si puede reiniciarse.';const q=Object.values(c.r).filter(x=>x.ok===false).map(x=>x.nm.toLowerCase()).join(', ');
+ return `Objetivo insuficiente en ${q}. Verificar bombas y conexiones. `+(o.lowK||o.hypo?'No subir la insulina sin revisión del adjunto.':c.before==null?'':c.after>=c.before+.999?`Insulina ya aumentada a ${f(c.after)} UI/h; reevaluar en el próximo control.`:`Si todo es correcto, aumentar la insulina 1 UI/h: de ${f(c.before)} a <b>${f(c.before+1)} UI/h</b>.${c.before+1>15?` ${ADD} Más de 15 UI/h: consultar con Endocrinología.`:''}`)}
+function scTxt(o,now){const a=o.sc+18e5,b=o.sc+H;return (o.done?'':'<b>Dosis sc registrada sin cumplir los criterios de resolución: revisar.</b> ')+(P().v.vo?'':'<b>Falta registrar la tolerancia oral.</b> ')+`Dosis sc a las ${hm(o.sc)}. ${now<a?`Mantener la perfusión iv; retirar entre ${hm(a)} y ${hm(b)}.`:now<b?`Ya puede retirarse la perfusión iv (hasta ${hm(b)}).`:`Ventana cumplida a las ${hm(b)}: retirar la perfusión iv si sigue en marcha.`}`}
+
+function draw(o=calc(P(),Date.now())){for(const[k,lim,d]of[['glu',250,0],['cet',.3,1],['bic',18,1]]){const s=$('s_'+k),W=s.clientWidth||300,q=o.t0==null?[]:o.pts.filter(x=>x[k]!=null);
+ if(!q.length){s.innerHTML='<text class="d" x="0" y="70">Sin datos</text>';continue}
+ const mx=Math.max(lim,...q.map(x=>x[k]))*1.12,t1=Math.max(q[q.length-1].t,o.t0+H),t9=Math.min(o.t0,q[0].t),X=t=>16+(t-t9)/(t1-t9)*(W-48),Y=y=>124-y/mx*100,n=q.length;
+ s.innerHTML=`<line x1="0" x2="${W}" y1="${Y(lim)}" y2="${Y(lim)}" stroke="var(--ok)" stroke-dasharray="5 4"/><text class="d" x="${W}" y="146" text-anchor="end">Línea: ${k==='bic'?'>':'<'} ${f(lim)}</text><text class="d" x="0" y="146">${hm(q[0].t)}</text><polyline fill="none" stroke="var(--ink)" stroke-width="2.5" points="${q.map(x=>X(x.t)+','+Y(x[k])).join(' ')}"/>`+q.map((x,i)=>`<circle cx="${X(x.t)}" cy="${Y(x[k])}" r="4.5" fill="${x.r[k]?.ok===false?'var(--bad)':'var(--ink)'}"/>${i===0||i===n-1?`<text x="${X(x.t)}" y="${Y(x[k])-9}" text-anchor="middle">${f(x[k],d)}</text>`:''}`).join('')}}
+
+function fill(){const v=P().v;for(const e of document.querySelectorAll('[data-k]'))e.type==='checkbox'?e.checked=!!v[e.dataset.k]:e.value=v[e.dataset.k]??'';clearF();render()}
+function clearF(){edit=null;for(const e of $('f').querySelectorAll('input'))e.value='';$('ferr').textContent=''}
+function setT(k){$(k).value=loc(Date.now());P().v[k]=$(k).value;render()}
+document.addEventListener('input',e=>{const x=e.target;if(x.id==='cur'){S.cur=+x.value;undo=null;fill();return}if(x.id==='iv'){P().v.iv=x.value;render();return}if(x.dataset.task){const t=P().tasks;x.checked?t[x.dataset.task]=Date.now():delete t[x.dataset.task];render();return}
+ if(x.dataset.k){P().v[x.dataset.k]=x.type==='checkbox'?x.checked:x.value;render()}else if(x.closest('#f'))render()});
+document.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;const p=P();if(x.id!=='del'&&arm){arm=0;$('del').textContent='Borrar'}
+ if(x.id==='new'){S.list.push(mk());S.cur=S.list.length-1;undo=null;fill();$('alias').focus()}
+ else if(x.id==='ej'){S.list=S.list.filter(q=>!q.ej&&(Object.keys(q.v).length||q.ctl.length));S.list.push(demo());S.cur=S.list.length-1;undo=null;fill()}
+ else if(x.id==='del'){if(!arm){arm=1;x.textContent='¿Borrar? Confirmar';return}arm=0;x.textContent='Borrar';S.list.splice(S.cur,1);if(!S.list.length)S.list=[mk()];S.cur=0;undo=null;fill()}
+ else if(x.id==='t0now')setT('t0');else if(x.id==='scnow')setT('sc');
+ else if(x.dataset.act){const a=x.dataset.act,o=calc(p,Date.now()),q=o.q,lc=o.lastC,c=lc&&p.ctl.find(z=>z.id===lc.id),set=(k,n)=>{c?c[k]=n:p.v[k+'0']=n},R1=n=>Math.round(n*10)/10;
+  if(a==='ssf'||a==='perf')p.tasks[a]=Date.now();else if(a==='up')set('ins',R1(lc.before+1));else if(a==='lo')set('ins',R1(o.base/2));else if(a==='pause')set('ins',0);else if(a==='rest')set('ins',R1(o.dex?o.base/2:o.base));
+  else if(a==='sg'){set('sg',o.sgv);set('ty',p.v.sgt||'')}else if(a==='kd')set('kd',o.K>5.5?0:o.lowK?o.kl.kd:20);else if(a==='kx')set('kd',o.kmax);render()}
+ else if(x.dataset.ed){const c=p.ctl.find(q=>q.id===x.dataset.ed);edit=c.id;$('c_t').value=loc(c.t);for(const k of PK)$('c_'+k).value=c[k]==null?'':String(c[k]).replace('.',',');render();$('c_glu').focus()}
+ else if(x.dataset.rm){undo=p.ctl.find(q=>q.id===x.dataset.rm);p.ctl=p.ctl.filter(q=>q!==undo);if(edit===undo.id)clearF();render()}
+ else if(x.id==='undo'){p.ctl.push(undo);undo=null;render()}
+ else if(x.id==='cancel'){clearF();render()}
+ else if(x.id==='copy'){const ok=()=>$('cmsg').textContent='Copiado.',no=()=>{$('txt').focus();$('txt').select();$('cmsg').textContent='Texto seleccionado: cópialo manualmente.'};try{navigator.clipboard.writeText($('txt').value).then(ok,no)}catch{no()}}});
+$('f').addEventListener('submit',e=>{e.preventDefault();const p=P(),t0=ms(p.v.t0),t=ms($('c_t').value)??Date.now(),er=m=>$('ferr').textContent=m;
+ if(t0==null)return er('Indica primero la hora 0 en Diagnóstico.');if(t<=t0)return er('La hora del control debe ser posterior a la hora 0.');if(t>Date.now()+3e5)return er('La hora del control está en el futuro.');
+ const c={id:edit||'c'+Date.now(),t};let m=0;for(const k of PK){const s=$('c_'+k).value,n=num(k,s);if(s.trim()&&n==null)return er('Revisa los valores fuera de rango.');if(n!=null){c[k]=n;m++}}
+ if(!m)return er('Introduce al menos un valor.');if(c.sg!=null)c.ty=p.ctl.find(q=>q.id===c.id)?.ty??(p.v.sgt||'');p.ctl=p.ctl.filter(q=>q.id!==c.id);p.ctl.push(c);undo=null;clearF();render();$('ver').scrollIntoView({block:'center'})});
+function demo(){const p=mk(),z=Date.now()-3.2*H;p.ej=1;p.v={alias:'Caso ficticio',edad:'46',peso:'70',tipo:'dm1',t0:loc(z),cet:'5,8',cetu:'3',glu:'480',bic:'9',ph:'7,12',kp:'5,8',sg0:0,kd0:0,na:'134',cl:'98',gcs:'15',sat:'97',pas:'112',fc:'108',basal:true,basalt:'Glargina 20 UI a las 22:00'};const s=ms(p.v.t0);p.tasks={ssf:s+3e5,bolo:s+3e5,perf:s+9e5};
+ p.ctl=[{glu:410,cet:5.1,bic:12.2,ph:7.18,kp:5.1,kd:20,pas:118},{glu:330,cet:4.4,bic:15.3,ph:7.23,kp:4.4,pas:120},{glu:244,cet:4.2,bic:16.4,ph:7.25,kp:3.9,pas:122}].map((c,i)=>({...c,id:'e'+i,t:s+(i+1)*H}));return p}
+function start(d){let s=d?.S;if(!s)try{s=JSON.parse(localStorage.getItem('cad-v1'))}catch{}if(s?.list?.length)S=s;fill();if(d?.F){for(const k in d.F)if($(k))$(k).value=d.F[k];edit=d.edit;render()}
+ const ro=new ResizeObserver(()=>draw());ro.observe($('ch'));setInterval(render,3e4)}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,edit,F:Object.fromEntries([...$('f').querySelectorAll('input')].map(e=>[e.id,e.value]))}));
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script></body></html>

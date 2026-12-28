@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas ecográfico de la disnea</title>
+<meta name="claude:search" content="Atlas visual de la ecografía en la disnea aguda: pulmón, corazón y venas. Un mapa del tórax muestra los puntos BLUE y dónde va la sonda; cada ficha indica sonda, posición, marcador, cortes esquemáticos normal y patológico, qué buscar y la trampa típica. Incluye el árbol del protocolo BLUE, la guía con la auscultación (CLINIC-LUS) y una tabla de patrones por diagnóstico. Parecido a una lámina de atlas o una tarjeta de bolsillo de ecografía pulmonar POCUS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#101316,#e9edf0);--mut:light-dark(#59626b,#9ba5ae);--line:light-dark(#dde2e6,#2c3137);--card:light-dark(#f3f5f7,#1a1d21);--chip:light-dark(#e5e9ed,#272b31);--bf:light-dark(#e8ecf0,#23272c);--bs:light-dark(#a1aab3,#5b646d);--bl:light-dark(#cbd2d8,#383f46);--fan:light-dark(#dde3e8,#2a3036);--pr:light-dark(#3a4047,#6a737d);--l:#2b74d6;--c:#d8403a;--v:#c98200;--x:#d63b30;--hf:'Archivo',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Source Sans 3',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--hf);line-height:1.08;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td,.stack th{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut);font-weight:600}.stack th{padding-inline-start:0}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<clipPath id="cs"><path d="M146,8 L154,8 L295.9,157.1 A210,210 0 0 1 4.1,157.1 Z"/></clipPath>
+<clipPath id="cc"><path d="M129.2,27.6 A30,30 0 0 0 170.8,27.6 L295.9,157.1 A210,210 0 0 1 4.1,157.1 Z"/></clipPath>
+<clipPath id="cl"><path d="M10,8 H290 V214 H10 Z"/></clipPath>
+<filter id="spk" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".95" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.6 0 0 0 1.05"/></filter>
+<linearGradient id="att" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+<linearGradient id="jet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff04a"/><stop offset=".35" stop-color="#36d36b"/><stop offset=".65" stop-color="#2d6cff"/><stop offset="1" stop-color="#ff3b30"/></linearGradient>
+</defs>
+</svg>
+
+<style>
+.hero{background:#0e1012;color:#f2f4f6;--bf:#22272c;--bs:#5a636c;--bl:#363d44;--mut:#a9b2ba;color-scheme:dark}
+.hero .wrap{display:grid;gap:22px 40px;grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "m" "i"}
+@media(min-width:860px){.hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"m h" "m i";align-items:start}}
+.hd{grid-area:h}.mapbox{grid-area:m}.idx{grid-area:i}
+.hero h1{font-size:clamp(36px,6vw,52px);font-weight:800}
+.lede{color:#c3cad1;font-size:17px;max-width:62ch;margin:12px 0 0}
+.mapbox svg{display:block;width:100%;max-height:74vh;margin:0 auto}
+.map .bd *{fill:var(--bf);stroke:var(--bs);stroke-width:1.4}
+.map .bl{fill:none;stroke:var(--bl);stroke-width:1.2}
+.map .dt{fill:var(--bs)}
+.map .bn{font:700 11px var(--hf);fill:#fff;text-anchor:middle}
+.map .ml{font:600 11px 'Source Sans 3',sans-serif;fill:var(--mut)}
+.map .zn{fill:#2b74d6;fill-opacity:.14;stroke:#2b74d6;stroke-width:1.2;stroke-dasharray:3 2}
+.mk{fill:#f5c400;stroke:#000;stroke-width:1.2}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.steps li{display:flex;align-items:center;gap:8px;background:#1b1f23;border-radius:12px;padding:8px 12px 8px 8px}
+.steps b{min-width:30px;height:30px;padding:0 6px;border-radius:8px;display:grid;place-items:center;font:800 15px var(--hf);color:#fff}
+.steps span{font-size:15px;line-height:1.2}
+.steps small{display:block;color:#9aa3ab;font-size:13px}
+.idx{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.idx h2{font-size:18px;font-weight:700;margin-bottom:6px}
+.idx ol{list-style:none;margin:0;padding:0}
+.idx a{display:flex;align-items:center;gap:10px;min-height:40px;text-decoration:none;font-size:16px}
+.idx a:hover span:last-child{text-decoration:underline}
+.idx .n{flex:none;min-width:26px;height:26px;border-radius:13px;display:grid;place-items:center;font:700 13px var(--hf);color:#fff;padding:0 6px}
+</style>
+<header class="band hero" id="mapa">
+<div class="wrap">
+<div class="hd">
+<h1>Ecografía en la disnea</h1>
+<p class="lede">Pulmón, corazón y venas en 8 ventanas: dónde va la sonda, qué se ve y qué diagnóstico apoya. Toca un número del mapa para ir a su ficha.</p>
+<ol class="steps" aria-label="Orden de exploración">
+<li><b style="background:var(--l)">1</b><span>Pleura<small>¿desliza?</small></span></li>
+<li><b style="background:var(--l)">2</b><span>Líneas<small>¿A o B?</small></span></li>
+<li><b style="background:var(--l)">3·4</b><span>PLAPS<small>consolidación, derrame</small></span></li>
+<li><b style="background:var(--c)">5·6</b><span>Corazón<small>VI, VD, mitral</small></span></li>
+<li><b style="background:var(--v)">7</b><span>VCI<small>¿congestión?</small></span></li>
+<li><b style="background:var(--v)">8</b><span>TVP<small>si perfil A</small></span></li>
+</ol>
+</div>
+<div class="mapbox" id="heromap"></div>
+<nav class="idx" aria-label="Ventanas">
+<div><h2>Pulmón</h2><ol id="i-l"></ol></div>
+<div><h2>Corazón</h2><ol id="i-c"></ol></div>
+<div><h2>Venas</h2><ol id="i-v"></ol></div>
+</nav>
+</div>
+</header>
+
+<style>
+.nav{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);white-space:nowrap}
+.nav a{flex:none;text-decoration:none;font:600 15px var(--hf);padding:10px 14px;border-radius:20px;background:var(--chip)}
+.sond{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:18px}
+.sond figure{margin:0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+.sond svg{width:96px;display:block}
+.sond h3{font-size:19px}
+.sond p{margin:4px 0 0;font-size:15px;color:var(--mut)}
+.pr{fill:var(--pr)}.fan{fill:var(--fan)}
+.conv{margin-top:22px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.conv div{background:var(--card);border-radius:14px;padding:14px 16px;font-size:16px}
+.conv b{font-family:var(--hf)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#f5c400;border:1.5px solid #000;vertical-align:-1px;margin:0 2px}
+.sec h2{font-size:clamp(30px,4.5vw,44px);font-weight:800}
+.sub{margin:8px 0 0;color:var(--mut);font-size:17px;max-width:70ch}
+.note{margin:6px 0 0;color:var(--mut);font-size:14px}
+</style>
+<nav class="nav scroll" aria-label="Secciones">
+<a href="#mapa">Mapa</a><a href="#sondas">Sondas</a><a href="#pulmon">Pulmón</a><a href="#corazon">Corazón</a><a href="#venas">Venas</a><a href="#blue">BLUE</a><a href="#fonendo">Con el fonendo</a><a href="#patrones">Patrones</a><a href="#fuentes">Fuentes</a>
+</nav>
+
+<section class="band sec" id="sondas">
+<div class="wrap">
+<h2>Tres sondas, un marcador</h2>
+<p class="sub">El marcador de la sonda (muesca, relieve o luz en un lateral) corresponde al punto de color de la pantalla. Todo el atlas se orienta con esa regla.</p>
+<div class="sond">
+<figure><svg viewBox="0 0 120 124" aria-hidden="true"><path class="fan" d="M57,92 L63,92 L104,122 L16,122 Z"/><rect class="pr" x="48" y="6" width="24" height="52" rx="8"/><path class="pr" d="M42,56 H78 V80 Q78,90 68,90 H52 Q42,90 42,80 Z"/><circle class="mk" cx="80" cy="68" r="3.5"/></svg><figcaption><h3>Sectorial</h3><p>1-5 MHz · cabe entre costillas · corazón y VCI; sirve también para el pulmón.</p></figcaption></figure>
+<figure><svg viewBox="0 0 120 124" aria-hidden="true"><path class="fan" d="M36,86 Q60,100 84,86 L114,122 L6,122 Z"/><rect class="pr" x="46" y="6" width="28" height="50" rx="8"/><path class="pr" d="M32,54 H88 V76 Q60,98 32,76 Z"/><circle class="mk" cx="90" cy="64" r="3.5"/></svg><figcaption><h3>Convexa</h3><p>2-5 MHz · campo ancho y profundo · líneas B, consolidación y derrame.</p></figcaption></figure>
+<figure><svg viewBox="0 0 120 124" aria-hidden="true"><path class="fan" d="M28,90 H92 V122 H28 Z"/><rect class="pr" x="48" y="6" width="24" height="50" rx="8"/><path class="pr" d="M26,54 H94 V86 Q94,88 92,88 H28 Q26,88 26,86 Z"/><circle class="mk" cx="96" cy="66" r="3.5"/></svg><figcaption><h3>Lineal</h3><p>5-12 MHz · alta resolución, poca profundidad · pleura, deslizamiento y TVP.</p></figcaption></figure>
+</div>
+<div class="conv">
+<div><b>Preset abdominal o pulmonar</b> (pulmón, VCI, TVP): punto <span class="dot"></span> a la izquierda de la pantalla. Marcador hacia la cabeza: la cabeza sale a la izquierda. Para el pulmón, quita filtros y armónicos si el equipo lo permite: las líneas B se ven mejor.</div>
+<div><b>Preset cardiaco</b> (ventanas 5 y 6): punto <span class="dot"></span> a la derecha. Con el preset abdominal en el corazón, gira el marcador 180° y la imagen sale igual.</div>
+</div>
+</div>
+</section>
+
+<style>
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));margin-top:22px}
+.win{background:var(--card);border-radius:16px;padding:16px}
+.win header{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--k);color:#fff;font:800 18px var(--hf);display:grid;place-items:center}
+.win h3{font-size:22px;font-weight:700}
+.q{margin:4px 0 0!important;color:var(--mut);font-size:15px}
+.top{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;margin-top:14px}
+.mini svg{display:block;width:100%}
+.win dl{margin:0;font-size:15px;line-height:1.4}
+.win dt{font:600 13px var(--hf);color:var(--mut)}
+.win dd{margin:0 0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.seg button{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px var(--hf);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button.x[aria-pressed=true]{background:var(--x);border-color:var(--x);color:#fff}
+.seg button:focus-visible{outline:3px solid var(--l);outline-offset:2px}
+.img{margin:10px 0 0;max-width:520px}
+.us{display:block;width:100%;height:auto;border-radius:12px;background:#000}
+.us text{font:600 12.5px var(--hf);fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#000;stroke-width:3.2px;stroke-linejoin:round}
+.us text.m{font-size:11.5px;font-weight:500;fill:#e4e4e4}
+.us text.x{fill:#ff8d82}.us text.cl{fill:#ffd23d}
+.us text.s{text-anchor:start}.us text.e{text-anchor:end}
+.cal{fill:none;stroke:#ffd23d;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.slide{fill:none;stroke:#fff;stroke-width:2.4;stroke-dasharray:2 6;animation:ants .45s linear infinite}
+@keyframes ants{to{stroke-dashoffset:-8}}
+.bron{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;animation:br 1.5s ease-in-out infinite alternate}
+@keyframes br{to{transform:translate(4px,7px)}}
+.cap{margin:8px 0 0!important;font-size:15px;color:var(--mut);max-width:520px}
+.win h4{font-size:16px;font-weight:700;margin:16px 0 4px}
+.win p{margin:0}
+.find{margin:0;padding-left:18px}
+.find li{margin:0 0 7px}
+.tags{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:6px;vertical-align:1px}
+.sk{font:600 13px var(--hf);padding:1px 8px;border-radius:10px;background:var(--chip);white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.sk i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.trap{margin-top:12px!important;padding:10px 12px;border-radius:10px;background:var(--chip);font-size:15px}
+.trap b{font-family:var(--hf);margin-right:6px}
+</style>
+<section class="band sec" id="pulmon">
+<div class="wrap">
+<h2>Pulmón: pleura y parénquima</h2>
+<p class="sub">Cuatro preguntas en orden: ¿desliza la pleura?, ¿líneas A o B?, ¿hay consolidación?, ¿hay derrame?</p>
+<p class="note">Los cortes son esquemas dibujados para orientar, no imágenes reales.</p>
+<div class="grid" id="g-l"></div>
+</div>
+</section>
+
+<section class="band sec" id="corazon">
+<div class="wrap">
+<h2>Corazón: ¿es cardiogénico?</h2>
+<p class="sub">Un VI que contrae mal, una válvula que falla de golpe o un VD sobrecargado cambian el diagnóstico y el tratamiento.</p>
+<div class="grid" id="g-c"></div>
+</div>
+</section>
+
+<section class="band sec" id="venas">
+<div class="wrap">
+<h2>Venas: congestión y trombo</h2>
+<p class="sub">La VCI separa el pulmón húmedo por congestión del que no lo es; la TVP convierte un perfil A en un TEP.</p>
+<div class="grid" id="g-v"></div>
+</div>
+</section>
+
+<style>
+.q0{display:inline-flex;margin-top:20px;background:var(--ink);color:var(--bg);font:700 18px var(--hf);padding:12px 16px;border-radius:12px}
+.blue{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));margin-top:14px}
+.col{background:var(--card);border-radius:16px;padding:16px}
+.col h3{font-size:21px;margin-bottom:4px}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.col h3+.rw{border-top:0}
+.pf{font:700 17px var(--hf)}
+.pf small{display:block;font:400 15px 'Source Sans 3',sans-serif;color:var(--mut);margin-top:2px}
+.dx{font:700 14px var(--hf);color:#fff;padding:7px 11px;border-radius:10px;white-space:nowrap;justify-self:end}
+.br2{grid-column:1/-1;display:grid;gap:8px;padding-left:12px;border-left:3px solid var(--line)}
+.br2 div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;font-size:16px}
+.fine{margin:12px 0 0;color:var(--mut);font-size:15px}
+.cl2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));margin-top:20px}
+.pat{width:100%;border-collapse:collapse;font-size:16px;margin-top:20px}
+.pat th,.pat td{padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.pat thead th{font:700 16px var(--hf)}
+.pat tbody th{font:700 16px var(--hf)}
+.pat tbody th i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.src{margin:14px 0 0;padding-left:20px;font-size:15px;color:var(--mut);max-width:90ch}
+.src li{margin-bottom:6px}
+.fin{margin:18px 0 0;font-size:15px;color:var(--mut)}
+</style>
+<section class="band sec" id="blue">
+<div class="wrap">
+<h2>Protocolo BLUE</h2>
+<p class="sub">Puntos BLUE superior e inferior de ambos lados, PLAPS y venas. Los perfiles salen de la pleura anterior.</p>
+<div class="q0">Pleura anterior: ¿desliza?</div>
+<div class="blue">
+<div class="col"><h3>Desliza</h3>
+<div class="rw"><div class="pf">Perfil B<small>Líneas B difusas y bilaterales</small></div><span class="dx" style="background:#d8403a">Edema pulmonar</span></div>
+<div class="rw"><div class="pf">Perfil A/B o C<small>Líneas B en un solo lado o consolidación anterior</small></div><span class="dx" style="background:#c98200">Neumonía</span></div>
+<div class="rw"><div class="pf">Perfil A<small>Líneas A en ambos lados: buscar TVP y PLAPS</small></div>
+<div class="br2">
+<div><span>Con TVP</span><span class="dx" style="background:#7a4fc2">TEP</span></div>
+<div><span>Sin TVP, PLAPS positivo</span><span class="dx" style="background:#c98200">Neumonía</span></div>
+<div><span>Sin TVP ni PLAPS</span><span class="dx" style="background:#62717f">EPOC o asma</span></div>
+</div></div>
+</div>
+<div class="col"><h3>No desliza</h3>
+<div class="rw"><div class="pf">Perfil B′<small>Líneas B sin deslizamiento</small></div><span class="dx" style="background:#c98200">Neumonía o SDRA</span></div>
+<div class="rw"><div class="pf">Perfil A′<small>Líneas A sin deslizamiento: buscar el punto pulmón</small></div>
+<div class="br2">
+<div><span>Punto pulmón</span><span class="dx" style="background:#2b74d6">Neumotórax</span></div>
+<div><span>Sin punto pulmón ni pulso pulmonar</span><span>Probable: Rx o TC; si está inestable, descomprimir</span></div>
+</div></div>
+</div>
+</div>
+<p class="fine">Con este árbol, la ecografía acertó en torno al 90% de los diagnósticos de insuficiencia respiratoria aguda en el estudio original. Añadir el corazón y la VCI afina el edema cardiogénico.</p>
+</div>
+</section>
+
+<section class="band sec" id="fonendo">
+<div class="wrap">
+<h2>Con el fonendo: CLINIC-LUS</h2>
+<p class="sub">Del Murillo: la auscultación decide qué buscar primero con la sonda.</p>
+<div class="cl2">
+<div class="col"><h3>Auscultación normal</h3>
+<div class="rw"><div class="pf">Imagen de líquido<small>Anecoico sobre el diafragma</small></div><span class="dx" style="background:#5b6b7a">Derrame</span></div>
+<div class="rw"><div class="pf">No desliza<small>¿Bullas, pleurodesis o EPOC previa?</small></div><span class="dx" style="background:#2b74d6">Neumotórax</span></div>
+<div class="rw"><div class="pf">Desliza, perfil A<small>Mirar el VD y buscar TVP</small></div><span class="dx" style="background:#7a4fc2">TEP</span></div>
+<div class="rw"><div class="pf">Imagen sólida<small>Consolidación que no se oía</small></div><span class="dx" style="background:#c98200">Neumonía</span></div>
+</div>
+<div class="col"><h3>Ruidos sobreañadidos</h3>
+<div class="rw"><div class="pf">Sibilantes<small>Perfil A</small></div><span class="dx" style="background:#62717f">Asma o EPOC</span></div>
+<div class="rw"><div class="pf">Crepitantes difusos<small>Muchas líneas B</small></div>
+<div class="br2">
+<div><span>Homogéneas, de predominio en declive</span><span class="dx" style="background:#d8403a">Edema pulmonar</span></div>
+<div><span>Heterogéneas, pleura irregular</span><span class="dx" style="background:#b0476a">SDRA o fibrosis</span></div>
+</div></div>
+<div class="rw"><div class="pf">Crepitantes localizados<small>Líneas B focales con o sin consolidación</small></div><span class="dx" style="background:#c98200">Neumonía o contusión</span></div>
+<div class="rw"><div class="pf">Crepitantes con patrón normal<small>Sin líneas B ni consolidación</small></div><span class="dx" style="background:#62717f">Bronquitis</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band sec" id="patrones">
+<div class="wrap">
+<h2>Patrón por diagnóstico</h2>
+<p class="sub">Junta pulmón, corazón y venas: la fila que más encaja es el diagnóstico más probable.</p>
+<table class="pat stack">
+<thead><tr><th>Diagnóstico</th><th>Pulmón</th><th>Corazón</th><th>VCI</th><th>TVP</th></tr></thead>
+<tbody>
+<tr><th><i style="background:#d8403a"></i>Edema cardiogénico</th><td>Perfil B bilateral y homogéneo, pleura fina; derrame bilateral</td><td>FEVI baja, IM aguda o AI dilatada</td><td>Pletórica</td><td>No</td></tr>
+<tr><th><i style="background:#c98200"></i>Neumonía</th><td>Consolidación con broncograma dinámico, B focales, perfil A/B o C; derrame paraneumónico</td><td>Normal o hiperdinámico</td><td>Variable</td><td>No</td></tr>
+<tr><th><i style="background:#62717f"></i>EPOC o asma</th><td>Perfil A con deslizamiento (a veces reducido), PLAPS negativo</td><td>Normal o VD crónico (cor pulmonale)</td><td>Normal</td><td>No</td></tr>
+<tr><th><i style="background:#7a4fc2"></i>TEP</th><td>Perfil A; a veces infartos subpleurales</td><td>VD ≥ VI, McConnell, TAPSE bajo</td><td>Pletórica</td><td>Sí, la apoya</td></tr>
+<tr><th><i style="background:#2b74d6"></i>Neumotórax</th><td>Sin deslizamiento, perfil A′, punto pulmón</td><td>Normal; si es a tensión, cavidades pequeñas</td><td>Normal o pletórica (a tensión)</td><td>No</td></tr>
+<tr><th><i style="background:#b0476a"></i>SDRA</th><td>B parcheadas con zonas respetadas, pleura irregular, consolidaciones subpleurales</td><td>FEVI conservada</td><td>No pletórica</td><td>No</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="band sec" id="fuentes">
+<div class="wrap">
+<h2>Fuentes</h2>
+<ol class="src">
+<li>Jiménez Murillo L, Montero Pérez FJ. Medicina de urgencias y emergencias. 7.ª ed. Elsevier; 2023. Cap. 217 (ecografía pulmonar, CLINIC-LUS, figs. 217.14 y 217.15).</li>
+<li>Lichtenstein DA, Mezière GA. Relevance of lung ultrasound in the diagnosis of acute respiratory failure: the BLUE protocol. Chest. 2008;134:117-125.</li>
+<li>Lichtenstein DA. BLUE-protocol and FALLS-protocol: two applications of lung ultrasound in the critically ill. Chest. 2015;147:1659-1670.</li>
+<li>Volpicelli G, et al. International evidence-based recommendations for point-of-care lung ultrasound. Intensive Care Med. 2012;38:577-591.</li>
+<li>Demi L, et al. New international guidelines and consensus on the use of lung ultrasound. J Ultrasound Med. 2023;42:309-344.</li>
+<li>Lichtenstein D, et al. The dynamic air bronchogram: a lung ultrasound sign of alveolar consolidation ruling out atelectasis. Chest. 2009;135:1421-1425.</li>
+<li>Balik M, et al. Ultrasound estimation of volume of pleural fluid in mechanically ventilated patients. Intensive Care Med. 2006;32:318-321.</li>
+<li>McDonagh TA, et al. 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure. Eur Heart J. 2021;42:3599-3726.</li>
+<li>Lang RM, et al. Recommendations for cardiac chamber quantification by echocardiography in adults (ASE/EACVI). J Am Soc Echocardiogr. 2015;28:1-39.</li>
+<li>Needleman L, et al. Ultrasound for lower extremity deep venous thrombosis: multidisciplinary recommendations. Circulation. 2018;137:1505-1515.</li>
+</ol>
+<p class="fin">Esquema de apoyo para la guardia: la ecografía responde preguntas concretas y se interpreta con la clínica; ante la duda, estudio reglado.</p>
+</div>
+</section>
+
+<script>
+{
+const AN='#040404',MY='#8b8b8b',BR='#d9d9d9',HY='#f5f5f5',LV='#686868';
+const PC={l:'#2b74d6',c:'#d8403a',v:'#c98200'};
+const SK={E:'Edema pulmonar',N:'Neumonía',A:'EPOC o asma',T:'TEP',P:'Neumotórax',S:'SDRA'};
+const DX={E:'#d8403a',N:'#c98200',A:'#62717f',T:'#7a4fc2',P:'#2b74d6',S:'#b0476a'};
+const F={s:'M146,8 L154,8 L295.9,157.1 A210,210 0 0 1 4.1,157.1 Z',c:'M129.2,27.6 A30,30 0 0 0 170.8,27.6 L295.9,157.1 A210,210 0 0 1 4.1,157.1 Z',l:'M10,8 H290 V214 H10 Z'};
+const e=(cx,cy,rx,ry,r,f,x)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"${r?` transform="rotate(${r} ${cx} ${cy})"`:''} fill="${f||AN}"${x?' '+x:''}/>`;
+const p=(d,f,x)=>`<path d="${d}" fill="${f||AN}"${x?' '+x:''}/>`;
+const l=(d,w,s)=>`<path d="${d}" fill="none" stroke="${s||BR}" stroke-width="${w||3}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const t=(x,y,s,c)=>`<text x="${x}" y="${y}"${c?` class="${c}"`:''}>${s}</text>`;
+const sl=d=>`<path class="slide" d="${d}"/>`;
+const wall=w=>`stroke="${BR}" stroke-width="${w||3}"`;
+const thin='stroke="#bdbdbd" stroke-width="1.5"';
+const cal=(x,a,b)=>`<path class="cal" d="M${x},${a}V${b}M${x-5},${a}h10M${x-5},${b}h10"/>`;
+const pt=(r,a)=>{const k=a*Math.PI/180;return [150+r*Math.sin(k),6+r*Math.cos(k)].map(v=>v.toFixed(1)).join(',');};
+const arc=(r,a1,a2)=>`M${pt(r,a1)} A${r},${r} 0 0 0 ${pt(r,a2)}`;
+const spine=q=>q.map(([x,y])=>l(`M${x-10},${y} q10,-7 20,0`,4,HY)).join('');
+const cw=`M${pt(30,-44)} A30,30 0 0 0 ${pt(30,44)} L${pt(44,44)} A44,44 0 0 1 ${pt(44,-44)} Z`;
+const DIA='M300,30 Q170,60 136,222',LUNG='M0,0 L300,0 L300,30 Q170,60 136,222 L0,222 Z',LIV='M300,30 Q170,60 136,222 L300,222 Z';
+
+const I={};
+I.plr=(o={})=>{let b='',k='',v='';
+ b+=l('M14,22 H184 M14,34 H184',1.5,'#777');
+ b+=p('M18,54 H54 V214 H18 Z','#070707')+p('M140,54 H176 V214 H140 Z','#070707');
+ b+=l('M16,53 Q36,44 56,53',5,HY)+l('M138,53 Q158,44 178,53',5,HY)+l('M56,68 H138',4,HY);
+ b+=l('M56,128 H138',2.5,'#a0a0a0')+l('M56,188 H138',2,'#7e7e7e');
+ b+=p('M184,8 H192 V214 H184 Z','#000')+p('M192,8 H290 V214 H192 Z','#4a4a4a');
+ b+=l([16,24,31,39,47,55,61].map(y=>`M192,${y}H290`).join(''),1.5,'#8a8a8a')+l('M192,68 H290',4,HY);
+ let z='';for(let y=76;y<212;y+=7)z+=o.m==='pp'?`M222,${y}H252`:`M192,${y}H290`;
+ if(o.m)b+=l(z,1.6,'#8a8a8a');
+ if(!o.m)v=sl('M58,68 H136');if(o.m==='pp')v=sl('M58,68 H96');
+ k=t(36,40,'costilla','m')+t(36,140,'sombra','m')+t(97,61,'línea pleural','m')+t(97,121,'línea A','m')+t(241,96,'modo M','m');
+ k+=o.m==='x'?t(97,160,'sin deslizamiento','x m')+t(241,206,'código de barras','x m'):o.m==='pp'?t(241,206,'punto pulmón','x m'):t(241,206,'orilla de playa','m');
+ return {f:'l',m:'L',b,t:k,o:v};};
+I.lin=(o={})=>{let b='',k='',v='';
+ b+=p('M120.9,49.1 L130.5,54.2 L69.4,205.3 L29.8,184.2 Z','#070707')+p('M179.1,49.1 L169.5,54.2 L230.6,205.3 L270.2,184.2 Z','#070707');
+ b+=l('M120.9,49.1 Q125,53 130.5,54.2',5,HY)+l('M169.5,54.2 Q175,53 179.1,49.1',5,HY);
+ if(o.k==='s'){
+  const J=[0,2,-2,3,-1,2,-3,1,3,-2,0,2,-1,3,-2];
+  b+=l(J.map((j,i)=>(i?'L':'M')+pt(58+j,-21+i*3)).join(' '),5,HY);
+  for(const a of [-17,-13,-10,7])b+=`<path d="M${pt(62,a)} L${pt(215,a)}" stroke="#e8e8e8" stroke-width="${a===-13?10:6}" opacity=".8"/>`;
+  b+=l(arc(116,12,22),2.5,'#a0a0a0')+l(arc(174,12,22),2,'#7e7e7e')+p(`M${pt(60,-4)} L${pt(60,2)} L${pt(76,-1)} Z`,'#262626');
+  v=sl(arc(58,-20,20));k=t(150,46,'pleura irregular','x m')+t(104,150,'B parcheadas','x')+t(200,150,'zona respetada','m');}
+ else{
+  b+=l(arc(58,-22,22),4,HY);
+  if(o.k==='b'){for(const a of [-14,-5,4,13])b+=`<path d="M${pt(60,a)} L${pt(215,a)}" stroke="#e8e8e8" stroke-width="6" opacity=".8"/>`;k=t(150,130,'≥ 3 líneas B','x');}
+  else{b+=l(arc(116,-22,22),2.5,'#a0a0a0')+l(arc(174,-22,22),2,'#7e7e7e');k=t(150,114,'líneas A','m');}
+  v=sl(arc(58,-20,20));k+=t(150,48,'pleura fina','m');}
+ return {f:'c',m:'L',b,t:k,o:v};};
+const base=(fill)=>p(cw,'#5c5c5c')+l(arc(37,-44,44),1.5,'#7a7a7a')+p(LUNG,fill);
+const lower=()=>p(LIV,LV)+spine([[186,198],[212,190]])+l(DIA,4,'#e8e8e8');
+const alines=()=>l(arc(92,-44,30),2.5,'#9a9a9a')+l(arc(138,-44,30),2,'#828282')+l(arc(184,-44,30),2,'#6e6e6e');
+I.con=(o={})=>{let b='',k='',v='';
+ b+=base('#545454');
+ if(!o.k||o.k==='i')b+=alines();
+ if(o.k==='n'){const R=[120,134,116,138,122,130,114,136,124,128,118];
+  b+=p(`M${pt(47,-40)} A47,47 0 0 0 ${pt(47,0)} `+R.map((r,i)=>'L'+pt(r,-i*4)).join(' ')+' Z','#7b7b7b');
+  v='<path class="bron" d="M112,70 l8,14 l4,16 M120,84 l14,6 M92,96 l10,10 l3,14 M136,66 l2,18 M104,108 l12,8"/>';
+  k=t(116,62,'consolidación')+t(124,104,'broncograma dinámico','x m')+t(64,160,'borde irregular','m');}
+ else if(o.k==='a'){b+=p(`M${pt(47,-40)} A47,47 0 0 0 ${pt(47,-2)} L${pt(112,-4)} Q${pt(152,-20)} ${pt(112,-38)} Z`,'#828282')+l(`M${pt(60,-29)} L${pt(110,-28)} M${pt(60,-21)} L${pt(116,-21)} M${pt(60,-13)} L${pt(110,-14)}`,2.2,'#f0f0f0');
+  k=t(118,62,'atelectasia')+t(80,160,'broncograma estático','x m');}
+ else if(o.k==='i'){b+=p(`M${pt(47,-36)} A47,47 0 0 0 ${pt(47,-20)} L${pt(84,-28)} Z`,'#222')+p(`M${pt(47,-12)} A47,47 0 0 0 ${pt(47,-1)} L${pt(76,-6)} Z`,'#222');
+  k=t(92,108,'infartos subpleurales','x m')+t(90,140,'líneas A','m');}
+ else k=t(90,118,'pulmón aireado','m')+t(66,174,'sin columna','m');
+ b+=lower()+l(arc(46,-44,44),3.5,HY);
+ k+=t(232,156,'Hígado')+t(212,108,'diafragma','m s');
+ return {f:'c',m:'L',g:'#555',b,t:k,o:v};};
+I.der=(o={})=>{let b='',k='',v='';
+ b+=base(AN);
+ b+=p('M10,160 Q70,118 136,122 Q90,138 24,186 Z','#7d7d7d')+spine([[40,172],[64,184],[90,194],[116,201]]);
+ if(o.k==='c'){b+=l('M60,62 Q86,100 72,146 M100,52 Q124,86 112,116 M34,100 Q80,94 124,72 M64,150 Q100,170 128,166',1.8,'#bdbdbd');
+  b+=[[50,80],[82,74],[96,98],[58,118],[118,96],[40,140],[104,140],[132,150],[76,160],[90,60],[120,180],[62,190]].map(([x,y])=>e(x,y,1.6,1.6,0,'#a8a8a8')).join('');}
+ b+=lower()+l(arc(45,-44,44),3,HY);
+ if(o.k==='m')v=cal(126,47,120);
+ k=t(70,146,'pulmón','m')+t(84,218,'signo de la columna','x m')+t(232,156,'Hígado')+t(212,108,'diafragma','m s');
+ k+=o.k==='c'?t(80,90,'tabiques y ecos','x'):o.k==='m'?t(134,84,'Sep máx × 20 = mL','cl s'):t(78,92,'derrame anecoico','x');
+ return {f:'c',m:'L',g:'#555',b,t:k,o:v};};
+I.plax=(o={})=>{let b='',k='',v='';
+ b+=p('M60,46 Q150,34 250,48 L246,70 Q150,58 66,72 Z');
+ b+=p('M10,76 Q100,68 180,80 L184,94 Q100,86 10,94 Z',MY);
+ if(o.lv)b+=p('M10,96 Q100,88 182,98 Q196,120 192,140 Q120,152 10,156 Z')+p('M10,156 Q120,152 194,140 L208,160 Q120,170 10,176 Z',MY);
+ else b+=p('M10,96 Q100,88 182,98 Q190,112 186,128 Q120,138 10,140 Z')+p('M10,140 Q120,138 188,128 L204,150 Q120,158 10,162 Z',MY);
+ b+=p('M192,112 Q240,108 270,118 Q280,150 262,166 Q230,172 206,158 Q192,135 192,112 Z');
+ b+=p('M180,80 Q230,74 296,74 L296,104 Q240,106 188,106 Q182,94 180,80 Z')+l('M178,79 Q230,70 296,71')+l('M188,107 Q240,108 296,105')+l('M205,83 L214,92 M205,103 L214,95',2.5,HY);
+ if(o.lv)b+=l('M190,107 L184,122',2.5,HY)+l('M206,158 L192,141',2.5,HY);
+ else b+=l('M190,107 L175,122',2.5,HY)+l('M203,150 L187,132',2.5,HY);
+ if(o.peri)b+=p('M10,163 Q120,159 204,152 Q214,160 212,170 Q120,180 10,184 Z')+l('M10,185 Q120,181 213,171 Q240,174 276,174',4,'#e4e4e4');
+ else if(o.lv)b+=l('M10,178 Q120,174 208,162 Q236,170 276,176',4,'#e4e4e4');
+ else b+=l('M10,164 Q120,160 204,153 Q236,166 276,172',4,'#e4e4e4');
+ b+=e(226,190,11,10,0,AN,wall(2.5));
+ k=t(150,57,'VD')+t(222,95,'Ao')+t(240,144,'AI')+t(240,195,'Ao desc','s m');
+ if(o.lv){v=cal(181,93,121);k+=t(96,128,'VI dilatado','x')+t(174,113,'EPSS','cl e');}
+ else k+=t(96,120,'VI');
+ if(o.peri)k+=t(104,177,'Derrame pericárdico','x');
+ return {f:'s',m:'R',b,t:k,o:v};};
+I.a4c=(o={})=>{let b='',k='',v='';
+ b+=p('M150,24 Q232,80 236,150 L232,214 L68,214 L64,150 Q70,80 150,24 Z','#767676');
+ if(o.d){b+=p('M148,40 Q74,86 62,150 L152,150 Q154,96 148,40 Z')+p('M160,46 Q196,92 200,148 L160,148 Q164,96 160,46 Z')+p('M64,160 L150,160 Q154,190 140,208 Q102,216 76,204 Q58,182 64,160 Z')+p('M164,158 L204,158 Q212,186 198,204 Q182,210 168,202 Q160,182 164,158 Z');
+  b+=l('M162,151 L172,142 M198,151 L190,142',2.5,HY)+l('M64,152 L80,142 M150,152 L138,142',2.5,HY);
+  k=t(106,112,'VD ≥ VI','x')+t(181,112,'VI')+t(104,190,'AD dilatada','x m')+t(184,186,'AI');}
+ else{b+=p('M156,40 Q210,86 214,148 L162,148 Q158,90 156,40 Z')+p('M144,46 Q100,90 92,150 L140,150 Q142,96 144,46 Z')+p('M162,158 L214,158 Q222,188 206,206 Q186,214 166,204 Q158,182 162,158 Z')+p('M90,160 L140,160 Q144,186 134,204 Q114,212 96,202 Q84,182 90,160 Z');
+  b+=l('M164,150 L178,140 M212,150 L200,140',2.5,HY)+l('M94,152 L106,142 M138,152 L128,142',2.5,HY);
+  k=t(188,110,'VI')+t(120,114,'VD')+t(114,188,'AD');
+  if(o.im){v='<path d="M148,142 L232,142 L238,212 L142,212 Z" fill="none" stroke="#cfcfcf" stroke-width="1" stroke-dasharray="3 3"/><path d="M188,150 Q164,168 170,194 Q188,212 208,196 Q214,170 192,150 Z" fill="url(#jet)" opacity=".92"/>';k+=t(242,176,'IM grave','x s');}
+  else{v='<path class="cal" d="M84,140V164M80,144l4,-4l4,4M80,160l4,4l4,-4"/>';k+=t(190,188,'AI')+t(84,132,'TAPSE','cl');}}
+ b+=l('M152,20 Q238,76 242,150',3.5,'#dedede')+l('M148,20 Q62,80 58,150',3,'#cfcfcf');
+ return {f:'s',m:'R',b,t:k,o:v};};
+I.vci=(o={})=>{const h=o.p?16:8;let b='',k='';
+ b+=e(46,128,36,28)+l('M70,64 Q92,110 80,176',3,'#cfcfcf');
+ b+=p(`M118,58 Q130,96 126,${127-h} L140,${127-h} Q144,94 134,56 Z`);
+ b+=p(`M70,${125-h} Q180,${123-h} 296,${127-h} L296,${127+h} Q180,${125+h} 70,${125+h} Z`)+l(`M70,${125-h} Q180,${123-h} 296,${127-h}`,2.5)+l(`M70,${125+h} Q180,${125+h} 296,${127+h}`,2.5);
+ const pts=[];for(let x=178;x<=290;x+=2){const a=o.p?0:(1-Math.cos((x-178)/112*Math.PI*4))/2;pts.push([x,o.p?168:172+12*a,o.p?204:200-12*a]);}
+ const top='M'+pts.map(q=>q[0]+','+q[1].toFixed(1)).join(' L'),bot='M'+pts.map(q=>q[0]+','+q[2].toFixed(1)).join(' L');
+ const poly=top+' L'+pts.slice().reverse().map(q=>q[0]+','+q[2].toFixed(1)).join(' L')+' Z';
+ const v=`<rect x="176" y="146" width="116" height="70" rx="4" fill="#4a4a4a"/><rect x="176" y="146" width="116" height="70" filter="url(#spk)"/><path d="${poly}" fill="${AN}"/>${l(top,2,'#d0d0d0')}${l(bot,2,'#d0d0d0')}<rect x="176" y="146" width="116" height="70" rx="4" fill="none" stroke="#8e979f"/>`+cal(104,125-h,125+h);
+ k=t(46,132,'AD')+t(232,129,'VCI')+t(180,66,'Hígado')+t(116,84,'suprahepática','m e')+t(182,159,'modo M','m s')+(o.p?t(104,103,'&gt; 2,1 cm','cl'):t(104,111,'≤ 2,1 cm','cl'));
+ return {f:'s',m:'L',g:'#626262',b,t:k,o:v};};
+I.tvp=(o={})=>{let b='',k='',v='';
+ b+=l('M14,22 H286 M14,36 H286',1.5,'#777');
+ if(o.k==='pop'){b+=e(150,80,15,9,0,AN,thin)+e(150,120,11,11,0,AN,wall(3.5));k=t(150,62,'vena poplítea')+t(150,152,'arteria poplítea');}
+ else{const c=o.k==='c',th=o.k==='t';
+  b+=e(110,104,14,c||th?12:14,0,AN,wall(3.5));
+  if(c)b+=l('M144,114 Q170,112 196,114',3,'#bdbdbd');
+  else if(th)b+=e(170,112,30,22,0,'#6e6e6e',thin)+e(176,106,10,6,0,'#8a8a8a');
+  else b+=e(170,112,26,18,0,AN,thin)+e(212,86,10,8,0,AN,thin);
+  if(c||th)v='<path class="cal" d="M150,10V28M142,20l8,8l8,-8"/>';
+  k=t(110,136,'arteria')+(c?t(170,134,'vena colapsada'):th?t(170,152,'no colapsa: trombo','x'):t(170,146,'vena femoral')+t(232,74,'safena','m'));}
+ return {f:'l',m:'L',g:'#555',b,t:k,o:v};};
+
+const us=m=>`<svg viewBox="0 0 300 222" class="us" role="img" aria-label="${m.a}"><rect width="300" height="222" fill="#000"/><g clip-path="url(#c${m.f})"><path d="${F[m.f]}" fill="${m.g||'#4e4e4e'}"/>${m.b}<rect width="300" height="222" filter="url(#spk)"/><rect width="300" height="222" fill="url(#att)"/></g>${m.o||''}${m.t||''}<circle cx="${m.m==='R'?284:16}" cy="16" r="5" class="mk"/></svg>`;
+
+const W=[
+{id:'pleura',n:'1',pt:'l',ti:'Pleura anterior',q:'¿Desliza? ¿Neumotórax?',
+ so:'Lineal 5-12 MHz (vale la convexa o la sectorial)',dn:'Punto BLUE superior: con las dos manos bajo la clavícula (sin pulgares), en la base del 3.º-4.º dedo de la mano de arriba; en torno al 2.º espacio intercostal, línea medioclavicular. Sonda longitudinal, perpendicular a las costillas.',
+ mk:'Hacia la cabeza.',pa:'Cabeza a la izquierda; dos costillas con su sombra.',
+ ve:'Signo del murciélago (dos costillas y la línea pleural entre ellas), deslizamiento pleural («hormigas») y líneas A. En modo M, orilla de playa.',
+ bu:[['Sin deslizamiento con líneas A (perfil A′): buscar el punto pulmón.','P'],['Punto pulmón: confirma el neumotórax (especificidad cercana al 100%); cuanto más lateral, mayor es.','P'],['Sin deslizamiento con líneas B (perfil B′): neumonía o SDRA.','N S'],['Deslizamiento, líneas B o pulso pulmonar (la pleura late con el corazón) descartan el neumotórax en ese punto.','']],
+ tr:'Tampoco desliza en la intubación selectiva, la apnea, las adherencias o la pleurodesis, las bullas o la EPOC grave. Sonda quieta y perpendicular, sin apretar.',cr:'50 70 200 110',
+ st:[['Normal','n',()=>I.plr(),'La línea pleural desliza («hormigas»); modo M en orilla de playa.'],['Neumotórax','x',()=>I.plr({m:'x'}),'Pleura quieta y modo M en código de barras.'],['Punto pulmón','x',()=>I.plr({m:'pp'}),'En modo M alterna playa y código de barras: el borde del neumotórax.']]},
+{id:'lineas',n:'2',pt:'l',ti:'Líneas A y B: 8 zonas',q:'¿Pulmón seco o con agua?',
+ so:'Convexa o sectorial (lineal para mirar la pleura)',dn:'Cuatro zonas por lado: anterior (de paraesternal a axilar anterior) y lateral (de axilar anterior a posterior), cada una superior e inferior. El punto BLUE inferior está en el centro de la palma de la mano de abajo.',
+ mk:'Hacia la cabeza.',pa:'Cabeza a la izquierda.',me:'Zona positiva: ≥ 3 líneas B en un espacio intercostal.',
+ ve:'Pleura fina entre dos sombras costales y líneas A, horizontales, que repiten la pleura: pulmón aireado.',
+ bu:[['≥ 2 zonas positivas por lado, bilaterales y homogéneas, con pleura fina (perfil B): edema pulmonar; cardiogénico si el VI contrae mal y la VCI está pletórica.','E'],['Líneas B parcheadas con zonas respetadas, pleura engrosada e irregular y consolidaciones subpleurales: SDRA o neumonía.','S N'],['Líneas B en un solo lado (perfil A/B): neumonía.','N'],['Perfil A bilateral con deslizamiento: EPOC o asma, o TEP; buscar TVP.','A T'],['Las líneas B bajan en horas con el tratamiento depletivo: sirven para monitorizar.','E']],
+ tr:'Una o dos líneas B en las bases laterales son normales. La línea B verdadera nace en la pleura, llega al fondo sin apagarse, se mueve con el deslizamiento y borra las líneas A; las colas de cometa cortas no cuentan.',cr:'40 80 220 150',zn:1,
+ st:[['Perfil A','n',()=>I.lin(),'Líneas horizontales que repiten la pleura: pulmón aireado.'],['Perfil B','x',()=>I.lin({k:'b'}),'Líneas B difusas y homogéneas que borran las A, con pleura fina: edema pulmonar.'],['B parcheadas','x',()=>I.lin({k:'s'}),'Pleura irregular, líneas B en parches, zona respetada y consolidación subpleural: SDRA o neumonía.']]},
+{id:'plaps',n:'3',pt:'l',ti:'PLAPS: consolidación',q:'¿Neumonía? ¿Atelectasia? ¿Infarto?',
+ so:'Convexa 2-5 MHz',dn:'Punto PLAPS: línea axilar posterior a la altura del punto BLUE inferior, lo más posterior posible con el paciente en supino. Explorar también donde se ausculten crepitantes.',
+ mk:'Hacia la cabeza.',pa:'Cabeza a la izquierda; diafragma e hígado o bazo abajo a la derecha.',
+ ve:'Pulmón aireado sobre el diafragma: en inspiración baja como una cortina y tapa el hígado o el bazo; la columna no se ve por encima del diafragma.',
+ bu:[['Tejido de aspecto hepático (hepatización) con borde profundo irregular (signo de la trituración): consolidación.','N'],['Broncograma aéreo dinámico (puntos brillantes que se mueven con la respiración): neumonía, muy específico.','N'],['Consolidación homogénea con broncograma estático y pérdida de volumen: atelectasia.',''],['Consolidaciones subpleurales pequeñas, triangulares o redondeadas, sin broncograma: infartos por TEP.','T'],['Broncograma líquido (tubos anecoicos ramificados): neumonía obstructiva.','N']],
+ tr:'El hígado o el bazo mal identificados simulan una consolidación: localiza siempre el diafragma. Solo se ve lo que toca la pleura: una consolidación central no sale.',cr:'30 150 240 90',
+ st:[['Normal','n',()=>I.con(),'Pulmón aireado sobre el diafragma, sin columna visible.'],['Neumonía','x',()=>I.con({k:'n'}),'Hepatización, borde irregular y broncograma aéreo que se mueve.'],['Atelectasia','x',()=>I.con({k:'a'}),'Consolidación homogénea con broncograma estático y pérdida de volumen.'],['Infarto','x',()=>I.con({k:'i'}),'Lesiones subpleurales triangulares sin broncograma: apoyan TEP.']]},
+{id:'derrame',n:'4',pt:'l',ti:'PLAPS: derrame pleural',q:'¿Cuánto? ¿Simple o complicado?',
+ so:'Convexa 2-5 MHz',dn:'Punto PLAPS y base, sobre el diafragma, lo más posterior posible; sentado si se puede.',
+ mk:'Hacia la cabeza.',pa:'Cabeza a la izquierda.',me:'Volumen aproximado (Balik, supino, en espiración): separación máxima entre pleuras en la base, en mm, × 20 = mL.',
+ ve:'Anecoico sobre el diafragma, entre diafragma, pared y pulmón (signo del cuadrilátero), con la columna visible por encima (signo de la columna). En modo M, el pulmón se acerca y se aleja con la respiración (signo del sinusoide). Se ve desde unos 5 mL.',
+ bu:[['Bilateral, con líneas B y VCI pletórica: insuficiencia cardiaca.','E'],['Tabiques, ecos en suspensión o contenido ecogénico: exudado complicado, empiema o hemotórax; valorar drenaje.','N'],['Pulmón atelectásico flotando «en lengua»: derrame grande.',''],['Para puncionar: más de 1 cm de grosor y sin órganos en la trayectoria; marcar en la misma postura de la punción.','']],
+ tr:'Un derrame anecoico puede ser exudado; el ecogénico casi nunca es trasudado. La ascitis queda por debajo del diafragma.',cr:'30 150 240 90',
+ st:[['Simple','n',()=>I.der(),'Anecoico sobre el diafragma, pulmón flotante y columna visible.'],['Complicado','x',()=>I.der({k:'c'}),'Tabiques y ecos en suspensión: exudado complicado o empiema.'],['Medir','n',()=>I.der({k:'m'}),'Separación máxima entre pleuras en la base × 20 = mL aproximados.']]},
+{id:'plax',n:'5',pt:'c',ti:'Paraesternal eje largo',q:'¿Cómo contrae el VI? ¿Derrame?',
+ so:'Sectorial 1-5 MHz',dn:'Borde esternal izquierdo, 3.º-4.º espacio intercostal. Si no sale: un espacio más abajo o decúbito lateral izquierdo.',
+ mk:'Hacia el hombro derecho (preset cardiaco).',pa:'Ápex a la izquierda, aorta a la derecha.',
+ ve:'VD arriba, septo, VI, válvulas mitral y aórtica, raíz aórtica, AI y la aorta descendente detrás de la AI.',
+ bu:[['VI dilatado que apenas engrosa y EPSS (distancia septo-valva mitral anterior) &gt; 7 mm: FEVI reducida, apoya edema cardiogénico.','E'],['VI que contrae bien con perfil B: pensar en SDRA, sobrecarga de volumen, IM aguda o disfunción diastólica.','S'],['AI mayor que la raíz aórtica: presiones de llenado altas o valvulopatía mitral.','E'],['Derrame pericárdico: valorar taponamiento en el subcostal.',''],['VD mayor que la raíz aórtica y la AI: sobrecarga de VD.','T']],
+ tr:'La FEVI a ojo engaña en la taquicardia o la FA rápida: mira varios latidos y otro plano.',cr:'80 80 150 150',
+ st:[['Normal','n',()=>I.plax(),'VI de tamaño normal; la valva mitral anterior casi toca el septo.'],['VI dilatado','x',()=>I.plax({lv:1}),'VI grande con la valva mitral anterior lejos del septo: EPSS aumentado.'],['Derrame pericárdico','x',()=>I.plax({peri:1}),'El líquido pericárdico queda por delante de la aorta descendente.']]},
+{id:'a4c',n:'6',pt:'c',ti:'Apical 4 cámaras',q:'¿VD dilatado? ¿Insuficiencia mitral?',
+ so:'Sectorial 1-5 MHz',dn:'Latido de la punta: 5.º espacio intercostal, por debajo y por fuera de la mamila izquierda; mejor en decúbito lateral izquierdo.',
+ mk:'Hacia la axila izquierda (las 3), con el haz apuntando al hombro derecho.',pa:'Ápex arriba; VI a la derecha, VD a la izquierda.',
+ ve:'Las 4 cámaras con el septo vertical y las válvulas mitral y tricúspide; Doppler color sobre la mitral.',
+ bu:[['VD ≥ VI (normal: VD &lt; 2/3 del VI), septo desplazado, McConnell o TAPSE &lt; 17 mm: sobrecarga de VD (TEP o hipertensión pulmonar).','T'],['Chorro de insuficiencia mitral que llena la AI o llega a las venas pulmonares: IM grave; si es aguda (rotura de cuerda o de músculo papilar), edema pulmonar súbito.','E'],['Hipocinesia global o segmentaria del VI.','E']],
+ tr:'VD dilatado con pared libre &gt; 5 mm: sobrecarga crónica (EPOC, hipertensión pulmonar), no TEP agudo.',cr:'80 80 150 150',
+ st:[['Normal','n',()=>I.a4c(),'VD más pequeño que el VI; el TAPSE se mide en el anillo tricuspídeo lateral.'],['VD ≥ VI','x',()=>I.a4c({d:1}),'VD y AD dilatados; el septo se desplaza hacia el VI.'],['IM grave','x',()=>I.a4c({im:1}),'Chorro en mosaico que llena la AI en sístole.']]},
+{id:'vci',n:'7',pt:'v',ti:'Vena cava inferior',q:'¿Hay congestión?',
+ so:'Sectorial o convexa',dn:'Subxifoidea: desde el subcostal, girar a longitudinal 1-2 cm a la derecha de la línea media y seguir la VCI hasta la AD.',
+ mk:'Hacia la cabeza.',pa:'Cabeza a la izquierda (preset abdominal).',me:'A 1-2 cm de la unión con la AD, en espiración, sin apretar.',
+ ve:'VCI atravesando el hígado hasta la AD; la suprahepática desemboca justo antes.',
+ bu:[['Pletórica (&gt; 2,1 cm, colapso &lt; 50%) con perfil B: edema cardiogénico o sobrecarga.','E'],['Pletórica con perfil A y VD dilatado: TEP.','T'],['Pequeña que colapsa con perfil B: no parece cardiogénico; pensar en SDRA o neumonía.','S N'],['VCI ≥ 2 cm: completar con VExUS (Doppler suprahepático, portal e intrarrenal).','E']],
+ tr:'Con ventilación mecánica o gran esfuerzo inspiratorio la VCI engaña. No confundir con la aorta (pared gruesa, pulsátil, no entra en la AD).',cr:'70 150 160 120',
+ st:[['Pequeña que colapsa','n',()=>I.vci(),'VCI fina que colapsa más del 50% con la inspiración (modo M).'],['Pletórica','x',()=>I.vci({p:1}),'VCI mayor de 2,1 cm sin variación respiratoria.']]},
+{id:'tvp',n:'8',pt:'v',ti:'TVP en dos puntos',q:'¿Perfil A con trombo? Es un TEP',
+ so:'Lineal 5-12 MHz',dn:'1) Femoral común bajo el ligamento inguinal, desde la unión con la safena hasta la bifurcación. 2) Poplítea en el hueco poplíteo hasta la trifurcación, con la rodilla flexionada y en rotación externa.',
+ mk:'Transversal: a la derecha del paciente.',pa:'Pierna derecha: arteria a la izquierda, vena a la derecha.',
+ ve:'«Mickey Mouse»: vena femoral común, arteria femoral común y safena mayor. En la poplítea, la vena queda más superficial que la arteria.',
+ bu:[['Perfil A con TVP: TEP (protocolo BLUE, muy específico).','T'],['La vena no colapsa por completo con una presión que ya deforma la arteria: TVP.','T']],
+ tr:'Comprimir en transversal cada 1-2 cm, nunca en longitudinal. Sin TVP no se descarta un TEP: si la sospecha sigue, angio-TC.',cr:'40 270 170 170',
+ st:[['Femoral','n',()=>I.tvp(),'Arteria, vena femoral común y safena mayor.'],['Compresión normal','n',()=>I.tvp({k:'c'}),'Al comprimir, la vena desaparece y la arteria sigue redonda.'],['TVP','x',()=>I.tvp({k:'t'}),'La vena no colapsa y tiene contenido ecogénico.'],['Poplítea','n',()=>I.tvp({k:'pop'}),'La vena poplítea, superficial, sobre la arteria.']]}
+];
+const WI={};W.forEach(w=>WI[w.id]=w);
+
+const BODY=`<g class="bd"><ellipse cx="150" cy="38" rx="21" ry="25"/><path d="M140,58 L140,80 L160,80 L160,58 Z"/><path d="M80,94 C64,98 56,110 54,128 L44,236 C42,250 46,260 55,261 C62,262 65,255 66,246 L74,150 Z"/><path d="M220,94 C236,98 244,110 246,128 L256,236 C258,250 254,260 245,261 C238,262 235,255 234,246 L226,150 Z"/><path d="M138,76 C118,84 96,84 80,94 C72,102 70,116 72,132 C76,166 84,204 88,236 C90,258 82,278 80,300 C80,314 86,322 94,328 L206,328 C214,322 220,314 220,300 C218,278 210,258 212,236 C216,204 224,166 228,132 C230,116 228,102 220,94 C204,84 182,84 162,76 Z"/><path d="M94,326 C90,356 96,394 104,440 L138,440 C140,404 146,364 149,334 Z"/><path d="M206,326 C210,356 204,394 196,440 L162,440 C160,404 154,364 151,334 Z"/></g><g class="bl"><path d="M100,98 Q124,92 146,99 M200,98 Q176,92 154,99"/><path d="M144,100 H156 V188 L150,198 L144,188 Z"/><path d="M144,116 Q112,114 88,130 M144,134 Q112,132 88,150 M144,152 Q114,152 90,170 M144,170 Q116,172 92,190 M156,116 Q188,114 212,130 M156,134 Q188,132 212,150 M156,152 Q186,152 210,170 M156,170 Q184,172 208,190"/><path d="M144,198 Q112,214 90,238 M156,198 Q188,214 210,238"/><path d="M100,300 Q124,312 142,326 M200,300 Q176,312 158,326 M138,324 Q150,330 162,324"/><path d="M108,408 Q120,414 134,408 M166,408 Q180,414 192,408"/></g><circle cx="114" cy="148" r="2.5" class="dt"/><circle cx="186" cy="148" r="2.5" class="dt"/><ellipse cx="150" cy="264" rx="2.5" ry="3.5" class="dt"/>`;
+const ZONES='<g class="zn"><rect x="100" y="100" width="42" height="50"/><rect x="100" y="152" width="42" height="48"/><rect x="77" y="110" width="21" height="50"/><rect x="80" y="162" width="18" height="50"/><rect x="158" y="100" width="42" height="50"/><rect x="158" y="152" width="42" height="48"/><rect x="202" y="110" width="21" height="50"/><rect x="202" y="162" width="18" height="50"/></g>';
+const G={pleura:[[114,116,-90],[186,116,-90]],lineas:[[104,176,-90],[216,166,-90]],plaps:[[80,214,-90],[226,206,-90]],derrame:[[80,214,-90],[226,206,-90]],plax:[[161,146,-125]],a4c:[[192,178,0]],vci:[[132,228,-90]],tvp:[[112,318,180],[116,402,180,1]]};
+const B={pleura:[[97,108,'1'],[203,108,'1']],lineas:[[88,176,'2'],[232,160,'2']],plaps:[[58,228,'3·4'],[248,220,'3·4']],plax:[[139,160,'5']],a4c:[[192,195,'6']],vci:[[115,230,'7']],tvp:[[90,330,'8'],[94,404,'8']]};
+const probe=(x,y,a,c,d)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-14" y="-5" width="28" height="10" rx="3.5" fill="${d?'none':c}" stroke="${d?c:'#000'}" stroke-opacity="${d?1:.45}" stroke-width="${d?2:1}"${d?' stroke-dasharray="3 2"':''}/><circle cx="10" cy="0" r="3" class="mk"/></g>`;
+const badge=(x,y,s,c)=>{const w=s.length>2?15:s.length>1?11:9;return `<rect x="${x-w}" y="${y-9}" width="${2*w}" height="18" rx="9" fill="${c}"/><text x="${x}" y="${y+4}" class="bn">${s}</text>`;};
+const map=(ids,vb,hero,zn)=>{let s=`<svg viewBox="${vb}" class="map" role="img" aria-label="${hero?'Mapa de posiciones de la sonda':'Posición de la sonda'}">${BODY}${zn?ZONES:''}`;
+ for(const id of ids){const w=WI[id],c=PC[w.pt];let g='';
+  G[id].forEach(q=>{g+=probe(q[0],q[1],q[2],c,q[3]);});
+  if(hero){(B[id]||[]).forEach(q=>g+=badge(q[0],q[1],q[2],c));s+=`<a href="#${id}" aria-label="${w.n}. ${w.ti}">${g}</a>`;}else s+=g;}
+ if(hero)s+=`<text x="30" y="86" class="ml">derecha</text><text x="270" y="86" class="ml" text-anchor="end">izquierda</text><text x="130" y="426" class="ml">poplítea, por detrás</text>`;
+ return s+'</svg>';};
+
+const card=(w,i)=>`<article class="win" id="${w.id}" style="--k:${PC[w.pt]}">
+<header><span class="num">${w.n}</span><div><h3>${w.ti}</h3><p class="q">${w.q}</p></div></header>
+<div class="top"><div class="mini">${map([w.id],w.cr,false,w.zn)}</div><dl><dt>Sonda</dt><dd>${w.so}</dd><dt>Dónde</dt><dd>${w.dn}</dd><dt>Marcador</dt><dd>${w.mk}</dd><dt>En pantalla</dt><dd>${w.pa}</dd>${w.me?`<dt>Medida</dt><dd>${w.me}</dd>`:''}</dl></div>
+<div class="seg" role="group" aria-label="Corte ecográfico">${w.st.map((s,j)=>`<button type="button" data-w="${i}" data-s="${j}" class="${s[1]}" aria-pressed="${j?'false':'true'}">${s[0]}</button>`).join('')}</div>
+<figure class="img" id="f-${w.id}"></figure><p class="cap" id="c-${w.id}"></p>
+<h4>Qué se ve</h4><p>${w.ve}</p>
+<h4>Qué buscar</h4><ul class="find">${w.bu.map(b=>`<li>${b[0]}${b[1]?`<span class="tags">${b[1].split(' ').map(x=>`<span class="sk"><i style="background:${DX[x]}"></i>${SK[x]}</span>`).join('')}</span>`:''}</li>`).join('')}</ul>
+<p class="trap"><b>Trampa</b>${w.tr}</p></article>`;
+
+const draw=(i,j)=>{const w=W[i],s=w.st[j],m=s[2]();m.a=w.ti+': '+s[0];
+ document.getElementById('f-'+w.id).innerHTML=us(m);
+ document.getElementById('c-'+w.id).textContent=s[3];
+ document.querySelectorAll('#'+w.id+' .seg button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===j)));};
+
+document.getElementById('heromap').innerHTML=map(['pleura','lineas','plaps','plax','a4c','vci','tvp'],'24 8 252 428',true);
+for(const g of ['l','c','v']){
+ document.getElementById('g-'+g).innerHTML=W.map((w,i)=>w.pt===g?card(w,i):'').join('');
+ document.getElementById('i-'+g).innerHTML=W.filter(w=>w.pt===g).map(w=>`<li><a href="#${w.id}"><span class="n" style="background:${PC[g]}">${w.n}</span><span>${w.ti}</span></a></li>`).join('');}
+W.forEach((w,i)=>draw(i,0));
+document.addEventListener('click',ev=>{const b=ev.target.closest('.seg button');if(b)draw(+b.dataset.w,+b.dataset.s);});
+}
+</script>
+</body>
+</html>

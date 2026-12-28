@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infarto: territorio y arteria</title>
+<meta name="claude:search" content="Ilustración interactiva del infarto agudo de miocardio: al elegir un patrón, un corazón animado muestra la arteria coronaria ocluida, el flujo detenido y la zona isquémica, y un ECG de 12 derivaciones con V3R-V4R y V7-V9 marca dónde sube y baja el ST. Incluye los planos frontal y horizontal con el vector de lesión, el mapa de 17 segmentos y los umbrales de IAMCEST. Parecido a una lámina de cardiología o un simulador de localización del infarto por ECG.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#101316,#e9edf0);--mut:light-dark(#59626b,#9ba5ae);--line:light-dark(#dde2e6,#2c3137);--card:light-dark(#f3f5f7,#1a1d21);--chip:light-dark(#e5e9ed,#272b31);--up:#ff5a4f;--dn:#4f9bff;--tw:#ffc23d;--hf:'Archivo',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Source Sans 3',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--hf);line-height:1.08;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(26px,4vw,52px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td,.stack th{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mut);font-weight:600}.stack th{padding-inline-start:0}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:#0e1012;color:#eef1f4;color-scheme:dark}
+.hero h1{font-size:clamp(34px,5.6vw,52px);font-weight:800}
+.lede{color:#c3cad1;font-size:17px;max-width:70ch;margin:10px 0 0}
+.chips{display:grid;gap:10px;margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.cg h2{font:700 14px var(--hf);color:#9aa3ab;margin-bottom:6px}
+.cg div{display:flex;flex-wrap:wrap;gap:6px}
+.ch{min-height:44px;padding:0 14px;border-radius:22px;background:#1b1f23;color:#eef1f4;border:1px solid #2d3339;font:600 15px var(--hf);cursor:pointer}
+.ch[aria-pressed=true]{background:#f2f4f6;color:#0e1012;border-color:#f2f4f6}
+.ch:focus-visible,.ld:focus-visible,.lp:focus-visible{outline:3px solid #ffd23d;outline-offset:2px}
+.stage{display:grid;gap:18px 28px;margin-top:20px;grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "e" "t"}
+@media(min-width:960px){.stage{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"h e" "h t";align-items:start}}
+.hz{grid-area:h}.ez{grid-area:e}.tz{grid-area:t}
+#heart{display:block;width:100%;max-height:68vh;margin:0 auto}
+.mus{stroke:#5a1712;stroke-width:1.2}
+.ves{fill:none;stroke-linecap:round}
+.hl{font:600 12.5px var(--hf);fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#0e1012;stroke-width:3.2px;stroke-linejoin:round}
+.hl.m{font-size:11.5px;font-weight:500;fill:#d9dee3}
+.hl.y{fill:#ffd23d}
+.beat{transform-box:view-box;transform-origin:220px 240px;animation:beat 1s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(.975)}28%{transform:scale(1.008)}}
+.ao{fill:none;stroke:#4a120d;stroke-width:7.5;stroke-linecap:round;stroke-linejoin:round}
+.ar{fill:none;stroke:#f0583f;stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round}
+.bk{stroke-dasharray:5 5;opacity:.7}
+.fl{fill:none;stroke:#fff;stroke-width:1.7;stroke-dasharray:2 11;stroke-linecap:round;animation:flow .9s linear infinite;opacity:.9}
+.fl.slow{animation-duration:3.4s;opacity:.45}
+@keyframes flow{to{stroke-dashoffset:-13}}
+.ad{fill:none;stroke:#7a6c69;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.hi{fill:none;stroke:#ffd23d;stroke-width:11;stroke-linecap:round;stroke-linejoin:round;opacity:.5}
+.isq{fill:#e3e9ff;stroke:#fff;stroke-width:1.2;stroke-dasharray:3 3;animation:isq 1.6s ease-in-out infinite alternate}
+@keyframes isq{from{fill-opacity:.22}to{fill-opacity:.68}}
+.mira{fill:#ffd23d;fill-opacity:.4;stroke:#ffd23d;stroke-width:1.2}
+.cring{fill:none;stroke:#ffd23d;stroke-width:2.4;transform-box:fill-box;transform-origin:center;animation:pulse 1.4s ease-out infinite}
+@keyframes pulse{from{transform:scale(.6);opacity:1}to{transform:scale(2.1);opacity:0}}
+.sten{fill:none;stroke:#ffd23d;stroke-width:3;stroke-dasharray:3 2}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;padding:0;list-style:none;font-size:14px;color:#aeb6bd}
+.leg i{display:inline-block;width:18px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.ecg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.ecg.x5{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:4px}
+.eh{font:600 13px var(--hf);color:#9aa3ab;margin:10px 0 0}
+.ld{position:relative;padding:0;border:0;border-radius:8px;cursor:pointer;background-color:#14171a;background-image:linear-gradient(rgba(255,110,110,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(255,110,110,.2) 1px,transparent 1px),linear-gradient(rgba(255,110,110,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,110,110,.08) 1px,transparent 1px);background-size:30px 30px,30px 30px,6px 6px,6px 6px;transition:opacity .2s}
+.ld span{position:absolute;left:6px;top:3px;font:700 13px var(--hf);color:#cfd5db;pointer-events:none}
+.ld svg{display:block;width:100%;height:auto}
+.tr{fill:none;stroke:#e9edf0;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.ld.up .tr{stroke:var(--up);stroke-width:2.2}.ld.up span{color:var(--up)}
+.ld.dn .tr{stroke:var(--dn);stroke-width:2.2}.ld.dn span{color:var(--dn)}
+.ld.tw .tr{stroke:var(--tw);stroke-width:2.2}.ld.tw span{color:var(--tw)}
+.ecgs.lm .ld:not(.grp){opacity:.3}
+.ld.grp{box-shadow:inset 0 0 0 2px #ffd23d}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 0;font-size:14px;color:#aeb6bd}
+.key b{font-weight:700}
+.info{background:#171a1e;border-radius:16px;padding:16px 18px}
+.info .k{font:600 13px var(--hf);color:#9aa3ab;margin:0}
+.info h3{font-size:clamp(22px,3vw,28px);font-weight:800;margin:4px 0 10px}
+.rowl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.rowl em{font-style:normal;font:600 14px var(--hf);color:#aeb6bd;min-width:7.5em}
+.pill{font:700 13px var(--hf);padding:3px 9px;border-radius:9px;color:#0e1012}
+.pill.up{background:var(--up)}.pill.dn{background:var(--dn)}.pill.tw{background:var(--tw)}.pill.n{background:#3a4148;color:#eef1f4}
+.info ul{margin:12px 0 0;padding-left:18px}
+.info li{margin-bottom:7px}
+.ojo{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#2a1d14;color:#ffd9b8;font-size:15px}
+.ojo b{font-family:var(--hf);margin-right:6px;color:#ffb36b}
+.back{margin:10px 0 0;font-size:14px;color:#9aa3ab}
+</style>
+<header class="band hero" id="patron">
+<div class="wrap">
+<h1>Infarto: territorio y arteria</h1>
+<p class="lede">Elige un patrón: el corazón muestra la arteria ocluida y la zona en riesgo; el ECG, dónde sube y dónde baja el ST. Toca una derivación para ver qué cara del corazón mira.</p>
+<div class="chips" id="chips"></div>
+<div class="stage">
+<div class="hz">
+<svg id="heart" viewBox="20 18 350 368" role="img" aria-label="Corazón en visión anterior con las arterias coronarias">
+<defs>
+<radialGradient id="shine" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient>
+</defs>
+<g class="beat">
+<path class="ves" d="M138,36 L140,150" stroke="#5f7fb8" stroke-width="26"/>
+<path class="ves" d="M182,64 l-6,-26 M202,54 l0,-24 M222,56 l6,-24" stroke="#c9685a" stroke-width="10"/>
+<path class="ves" d="M178,160 C172,120 166,92 178,72 C192,50 230,48 250,66 C258,74 260,90 258,104" stroke="#d27462" stroke-width="30"/>
+<path class="ves" d="M180,150 C176,118 172,96 182,78" stroke="#f0a596" stroke-width="5" opacity=".6"/>
+<path class="ves" d="M212,168 C214,140 222,118 236,104 C252,96 272,96 296,104" stroke="#6c8ccc" stroke-width="27"/>
+<path class="mus" d="M146,140 C112,136 86,164 88,206 C90,246 112,272 140,274 C150,240 150,180 146,140 Z" fill="#b8584e"/>
+<path class="mus" d="M146,142 C134,128 150,114 166,124 C170,136 160,146 146,142 Z" fill="#c76a5f"/>
+<path class="mus" d="M228,148 C262,136 302,148 314,190 C324,240 304,302 260,346 C248,282 238,210 228,148 Z" fill="#a9453e"/>
+<path class="mus" d="M146,148 C176,138 204,140 230,150 C238,205 246,268 260,342 C214,326 168,304 138,278 C152,240 152,190 146,148 Z" fill="#c4625a"/>
+<path class="mus" d="M262,138 C272,122 296,122 302,136 C294,144 278,146 266,146 Z" fill="#9f423b"/>
+<path d="M146,140 C112,136 86,164 88,206 C90,246 112,272 140,274 C168,304 214,326 260,346 C304,302 324,240 314,190 C302,148 262,136 228,148 C204,140 176,138 146,148 Z" fill="url(#shine)"/>
+<g id="terr"></g>
+<g id="arts"></g>
+<g id="clot"></g>
+<text class="hl m" x="178" y="104">Ao</text><text class="hl m" x="266" y="90">AP</text><text class="hl m" x="106" y="204">AD</text><text class="hl m" x="188" y="266">VD</text><text class="hl m" x="272" y="230">VI</text>
+<text class="hl" x="204" y="124">TCI</text><text class="hl" x="222" y="252">DA</text><text class="hl" x="258" y="172">D1</text><text class="hl" x="272" y="122">Cx</text><text class="hl" x="330" y="212">OM</text><text class="hl" x="120" y="240">CD</text><text class="hl m" x="184" y="226">rama VD</text><text class="hl m" x="232" y="352">DP</text><text class="hl m" x="324" y="300">PL</text>
+<g id="tags"></g>
+</g>
+</svg>
+<ul class="leg"><li><i style="background:#f0583f"></i>Flujo</li><li><i style="background:#7a6c69"></i>Sin flujo</li><li><i style="background:#e3e9ff"></i>Zona en riesgo</li><li><i style="background:repeating-linear-gradient(90deg,#f0583f 0 5px,transparent 5px 9px)"></i>Cara posterior (detrás)</li></ul>
+</div>
+<div class="ez">
+<div class="ecgs" id="ecgs">
+<div class="ecg" id="e12"></div>
+<p class="eh">Derechas y posteriores</p>
+<div class="ecg x5" id="eX"></div>
+</div>
+<p class="key"><span><b style="color:var(--up)">Rojo</b> ST elevado</span><span><b style="color:var(--dn)">Azul</b> ST descendido</span><span><b style="color:var(--tw)">Ámbar</b> cambio de la onda T</span></p>
+</div>
+<div class="tz"><div class="info" id="info" aria-live="polite"></div></div>
+</div>
+</div>
+</header>
+
+<style>
+.nav{display:flex;gap:6px;padding:10px max(4vw,16px);border-bottom:1px solid var(--line);white-space:nowrap}
+.nav a{flex:none;text-decoration:none;font:600 15px var(--hf);padding:10px 14px;border-radius:20px;background:var(--chip)}
+.sec h2{font-size:clamp(28px,4.2vw,42px);font-weight:800}
+.sub{margin:8px 0 0;color:var(--mut);font-size:17px;max-width:72ch}
+.planes{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin-top:20px}
+.pl{margin:0;background:var(--card);border-radius:16px;padding:14px}
+.pl svg{display:block;width:100%;height:auto}
+.pl figcaption{margin-top:8px;font-size:15px;color:var(--mut)}
+.pl h3{font-size:19px;margin-bottom:8px}
+.ax{stroke:var(--mut);stroke-width:1;stroke-dasharray:3 4;opacity:.7}
+.ring{fill:none;stroke:var(--line);stroke-width:1.5}
+.lp{cursor:pointer}
+.lp circle{fill:var(--bg);stroke:var(--mut);stroke-width:1.5}
+.lp text{font:700 12px var(--hf);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.lp.up circle{fill:var(--up);stroke:var(--up)}.lp.up text{fill:#fff}
+.lp.dn circle{fill:var(--dn);stroke:var(--dn)}.lp.dn text{fill:#fff}
+.lp.tw circle{fill:var(--tw);stroke:var(--tw)}.lp.tw text{fill:#111}
+.lp.sel circle{fill:#ffd23d;stroke:#111;stroke-width:2}.lp.sel text{fill:#111}
+.wd{fill:#ffd23d;fill-opacity:.35}
+.vec{stroke:#e0453a;stroke-width:5;stroke-linecap:round;fill:none;stroke-dasharray:120;animation:grow .7s ease-out both}
+@keyframes grow{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}
+.vh{fill:#e0453a}
+.pt{font:600 12px 'Source Sans 3',sans-serif;fill:var(--mut);text-anchor:middle}
+.body{fill:light-dark(#eef1f4,#1d2125);stroke:var(--mut);stroke-width:1.2}
+.lung{fill:light-dark(#e3e8ee,#252a30)}
+.bone{fill:light-dark(#cfd5db,#4a525a)}
+.bseg{stroke:var(--bg);stroke-width:2}
+.bnum{font:700 12px var(--hf);text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.bl{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:14px;color:var(--mut)}
+.bl i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style>
+<nav class="nav scroll" aria-label="Secciones"><a href="#patron">Patrón</a><a href="#planos">Qué mira cada derivación</a><a href="#grupos">Grupos</a><a href="#umbrales">Umbrales</a><a href="#fuentes">Fuentes</a></nav>
+
+<section class="band sec" id="planos">
+<div class="wrap">
+<h2>Qué mira cada derivación</h2>
+<p class="sub">La flecha roja es el vector de lesión: apunta hacia el miocardio dañado. Las derivaciones que lo miran de frente elevan el ST; las opuestas lo descienden (imagen recíproca). Toca una derivación en cualquier plano.</p>
+<div class="planes">
+<figure class="pl"><h3>Plano frontal: miembros</h3><svg id="pf" viewBox="0 0 320 340" role="img" aria-label="Sistema hexaxial con las derivaciones de los miembros"></svg><figcaption>II, III y aVF miran abajo (cara inferior); I y aVL, a la izquierda y arriba (lateral alto); aVR mira la cavidad desde el hombro derecho.</figcaption></figure>
+<figure class="pl"><h3>Plano horizontal: precordiales</h3><svg id="ph" viewBox="-12 0 384 330" role="img" aria-label="Corte transversal del tórax con las derivaciones precordiales"></svg><figcaption>Visto desde los pies. V1-V2 septo, V3-V4 anterior, V5-V6 lateral; V3R-V4R el ventrículo derecho; V7-V9 la cara posterior.</figcaption></figure>
+<figure class="pl"><h3>17 segmentos del VI</h3><svg id="pb" viewBox="0 0 300 260" role="img" aria-label="Mapa polar de 17 segmentos"></svg><div class="bl"><span><i style="background:#7a4fc2"></i>DA</span><span><i style="background:#2e8fb0"></i>Cx</span><span><i style="background:#c98200"></i>CD</span><span><i style="background:#e0453a"></i>En riesgo</span></div><figcaption>Vista desde el ápex, con dominancia derecha: el reparto de la punta y de la cara inferolateral varía entre personas.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<style>
+.tab{width:100%;border-collapse:collapse;font-size:16px;margin-top:18px}
+.tab th,.tab td{padding:11px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tab thead th{font:700 16px var(--hf)}
+.tab tbody th{font:700 16px var(--hf)}
+.thr{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:18px}
+.thr div{background:var(--card);border-radius:14px;padding:14px 16px}
+.thr b{display:block;font:800 30px/1.1 var(--hf)}
+.thr span{display:block;font:700 15px var(--hf);margin-top:4px}
+.thr small{display:block;color:var(--mut);font-size:15px;margin-top:2px}
+.rep{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--card);font-size:16px}
+.rep b{font-family:var(--hf)}
+.src{margin:14px 0 0;padding-left:20px;font-size:15px;color:var(--mut);max-width:90ch}
+.src li{margin-bottom:6px}
+.fin{margin:18px 0 0;font-size:15px;color:var(--mut)}
+</style>
+<section class="band sec" id="grupos">
+<div class="wrap">
+<h2>Grupos de derivaciones</h2>
+<p class="sub">El ST debe cambiar en al menos dos derivaciones contiguas, del mismo grupo.</p>
+<table class="tab stack">
+<thead><tr><th>Cara</th><th>Derivaciones</th><th>Arteria habitual</th><th>Imagen recíproca</th></tr></thead>
+<tbody>
+<tr><th>Septal</th><td>V1, V2</td><td>DA (ramas septales)</td><td>—</td></tr>
+<tr><th>Anterior</th><td>V3, V4</td><td>DA</td><td>II, III, aVF si la DA es proximal</td></tr>
+<tr><th>Lateral alta</th><td>I, aVL</td><td>Primera diagonal o marginal de la Cx</td><td>III, aVF</td></tr>
+<tr><th>Lateral baja</th><td>V5, V6</td><td>Cx, diagonales o DA distal</td><td>V1-V3 si hay componente posterior</td></tr>
+<tr><th>Inferior</th><td>II, III, aVF</td><td>CD (80-90%) o Cx dominante</td><td>I, aVL</td></tr>
+<tr><th>Ventrículo derecho</th><td>V3R, V4R (y V1)</td><td>CD proximal</td><td>—</td></tr>
+<tr><th>Posterior</th><td>V7, V8, V9</td><td>Cx o CD</td><td>V1-V3: descenso con R alta</td></tr>
+<tr><th>Cavidad</th><td>aVR</td><td>Tronco, DA proximal o 3 vasos</td><td>Descenso difuso en el resto</td></tr>
+</tbody>
+</table>
+<p class="sub">Electrodos extra: V3R y V4R en espejo de V3 y V4 en el hemitórax derecho; V7 en la axilar posterior, V8 en la punta de la escápula y V9 paravertebral izquierdo, en el 5.º espacio intercostal.</p>
+</div>
+</section>
+
+<section class="band sec" id="umbrales">
+<div class="wrap">
+<h2>Cuándo es un IAMCEST</h2>
+<p class="sub">Elevación nueva del ST en el punto J, en al menos dos derivaciones contiguas, sin BRI ni hipertrofia que la expliquen.</p>
+<div class="thr">
+<div><b>≥ 1 mm</b><span>Todas salvo V2-V3</span><small>Miembros y V1, V4-V6</small></div>
+<div><b>≥ 2 mm</b><span>V2-V3 en varones ≥ 40 años</span><small>≥ 2,5 mm si &lt; 40 años · ≥ 1,5 mm en mujeres</small></div>
+<div><b>≥ 0,5 mm</b><span>V7-V9 (posterior)</span><small>≥ 1 mm en varones &lt; 40 años</small></div>
+<div><b>≥ 0,5 mm</b><span>V3R-V4R (VD)</span><small>≥ 1 mm en varones &lt; 30 años</small></div>
+</div>
+<p class="rep"><b>Equivalentes que también activan el código infarto:</b> descenso en V1-V3 con R alta (posterior, confirmar con V7-V9), patrón de De Winter, BRI o marcapasos con criterios de Sgarbossa, e isquemia difusa con ST↑ en aVR si hay inestabilidad. <b>Reperfusión:</b> ICP primaria si se puede en ≤ 120 min desde el diagnóstico; si no, fibrinólisis en ≤ 10 min.</p>
+</div>
+</section>
+
+<section class="band sec" id="fuentes">
+<div class="wrap">
+<h2>Fuentes</h2>
+<ol class="src">
+<li>Byrne RA, et al. 2023 ESC Guidelines for the management of acute coronary syndromes. Eur Heart J. 2023;44:3720-3826.</li>
+<li>Rao SV, et al. 2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the management of patients with acute coronary syndromes. Circulation. 2025;151:e771-e862.</li>
+<li>Thygesen K, et al. Fourth universal definition of myocardial infarction (2018). Eur Heart J. 2019;40:237-269.</li>
+<li>Zimetbaum PJ, Josephson ME. Use of the electrocardiogram in acute myocardial infarction. N Engl J Med. 2003;348:933-940.</li>
+<li>de Winter RJ, et al. A new ECG sign of proximal LAD occlusion. N Engl J Med. 2008;359:2071-2073.</li>
+<li>de Zwaan C, Bär FW, Wellens HJ. Characteristic electrocardiographic pattern indicating a critical stenosis high in left anterior descending coronary artery. Am Heart J. 1982;103:730-736.</li>
+<li>Cerqueira MD, et al. Standardized myocardial segmentation and nomenclature for tomographic imaging of the heart (AHA). Circulation. 2002;105:539-542.</li>
+<li>Jiménez Murillo L, Montero Pérez FJ. Medicina de urgencias y emergencias. 7.ª ed. Elsevier; 2023 (síndrome coronario agudo).</li>
+</ol>
+<p class="fin">ECG dibujado de forma esquemática: las amplitudes son orientativas. La localización orienta, pero la arteria real la da la coronariografía.</p>
+</div>
+</section>
+
+<script>
+{
+const R2D=Math.PI/180,f1=v=>(+v).toFixed(1);
+const pol=(cx,cy,r,a)=>[cx+r*Math.cos(a*R2D),cy+r*Math.sin(a*R2D)];
+const sect=(cx,cy,r0,r1,a0,a1)=>{const L=(a1-a0)>180?1:0,[x0,y0]=pol(cx,cy,r1,a0),[x1,y1]=pol(cx,cy,r1,a1);
+ if(r0<=0)return `M${f1(cx)},${f1(cy)} L${f1(x0)},${f1(y0)} A${r1},${r1} 0 ${L} 1 ${f1(x1)},${f1(y1)} Z`;
+ const [x2,y2]=pol(cx,cy,r0,a1),[x3,y3]=pol(cx,cy,r0,a0);
+ return `M${f1(x0)},${f1(y0)} A${r1},${r1} 0 ${L} 1 ${f1(x1)},${f1(y1)} L${f1(x2)},${f1(y2)} A${r0},${r0} 0 ${L} 0 ${f1(x3)},${f1(y3)} Z`;};
+const $=id=>document.getElementById(id);
+
+/* ---------- ECG ---------- */
+const BASE={I:[1,.5,6,1,2],II:[1.5,.5,9,1,3],III:[.8,.5,5,2,1.2],aVR:[-1,0,1,6,-2],aVL:[.5,.5,4,2,1],aVF:[1.2,.5,7,1,2],V1:[1,0,2,8,.8],V2:[1,0,4,10,3],V3:[1,0,7,7,3.5],V4:[1,.5,11,4,3],V5:[1,.8,11,2,2.5],V6:[1,.8,9,1,2],V3R:[.8,0,2,6,.6],V4R:[.8,0,2,5,.6],V7:[.6,.5,5,1,1],V8:[.6,.5,4,1,.8],V9:[.5,.3,3,1,.6]};
+const L12=['I','aVR','V1','V4','II','aVL','V2','V5','III','aVF','V3','V6'],LX=['V3R','V4R','V7','V8','V9'],ALL=[...L12,...LX];
+const beat=(ld,o={})=>{const [P,q,R0,S0,T0]=BASE[ld],R=o.R??R0,S=o.S??S0,st=o.st||0,T=o.T??T0,b=46,y=m=>f1(Math.max(2,Math.min(70,b-m*2.4)));
+ let d=`M2,${b} L12,${b} Q18,${y(P*2)} 24,${b} L32,${b} L34,${y(-q)} L39,${y(R)} L44,${y(-S)} L48,${y(st)}`;
+ const t=o.t||'n';
+ if(t==='w')d+=` C53,${y(st+1)} 60,${y(6)} 66,${y(6)} C72,${y(6)} 76,${b} 84,${b}`;
+ else if(t==='b')d+=` L54,${y(st)} C58,${y(st)} 60,${y(1.5)} 63,${y(1.5)} C66,${y(1.5)} 67,${y(-2.5)} 71,${y(-2.5)} C75,${y(-2.5)} 77,${b} 84,${b}`;
+ else if(t==='i')d+=` L56,${y(st)} C61,${y(st)} 63,${y(st-T)} 68,${y(st-T)} C73,${y(st-T)} 76,${b} 84,${b}`;
+ else if(t==='e')d+=` C53,${y(st+T*.6)} 58,${y(st+T)} 66,${y(st+T)} C72,${y(st+T)} 76,${b} 84,${b}`;
+ else if(t==='d')d+=` L58,${y(st)} C64,${y(st)} 67,${y(st+T)} 71,${y(st+T)} C75,${y(st+T)} 78,${b} 84,${b}`;
+ else d+=` L56,${y(st)} C61,${y(st)} 63,${y(st+T)} 68,${y(st+T)} C73,${y(st+T)} 76,${b} 84,${b}`;
+ return d+` L118,${b}`;};
+const ORD=['I','II','III','aVR','aVL','aVF','V1','V2','V3','V4','V5','V6','V3R','V4R','V7','V8','V9'];
+const thr=ld=>LX.includes(ld)?.5:1;
+const cls=(ld,o)=>{if(!o)return '';const st=o.st||0;if(st>=thr(ld)&&o.t!=='w')return 'up';if(['w','b','i'].includes(o.t))return 'tw';if(st<=-.5)return 'dn';if(o.t==='h')return 'tw';return '';};
+
+/* ---------- Corazón ---------- */
+const A={
+ lm:{p:[[186,142],[204,136],[222,138]]},
+ lad:{p:[[222,138],[225,148],[231,170],[234,190],[237,212],[240,232],[243,252],[246,270],[250,292],[254,316],[258,338]],f:['lm',2]},
+ ladw:{p:[[258,338],[259,352],[248,361]],f:['lad',10],k:1},
+ s1:{p:[[228,160],[222,172],[216,186]],f:['lad',1.5],w:1},
+ d1:{p:[[231,170],[246,178],[266,190],[286,204]],f:['lad',2]},
+ d2:{p:[[240,232],[258,242],[274,254],[290,268]],f:['lad',5]},
+ cx:{p:[[222,138],[250,130],[270,130],[288,136],[302,146],[312,160]],f:['lm',2]},
+ om1:{p:[[302,146],[310,176],[312,208],[306,244]],f:['cx',4]},
+ cxp:{p:[[312,160],[318,180],[322,204],[320,226]],f:['cx',5],k:1},
+ pl:{p:[[320,226],[312,262],[298,296],[282,322]],f:['cxp',3],k:1},
+ rca:{p:[[172,150],[158,156],[150,163],[144,176],[140,190],[136,206],[136,222],[134,244],[136,262],[140,274],[158,288],[176,300],[190,308]]},
+ rvb:{p:[[140,190],[160,198],[182,208],[204,222]],f:['rca',4]},
+ pda:{p:[[190,308],[212,320],[232,330],[250,336]],f:['rca',12],k:1}
+};
+const ORDER=['cxp','pl','pda','ladw','rca','rvb','lm','lad','s1','d1','d2','cx','om1'];
+const REG={
+ sep:'M214,142 L228,136 L240,190 L248,252 L262,338 L250,344 L234,256 L224,192 Z',
+ ant:'M230,140 C252,136 276,140 290,152 C296,190 292,240 278,290 L252,300 L244,250 L236,190 Z',
+ lat:'M282,142 C302,150 314,170 318,200 C322,240 308,284 280,318 L270,300 C290,262 296,214 290,160 Z',
+ latHigh:'M282,142 C302,150 314,170 318,200 L300,208 C298,186 294,164 284,150 Z',
+ apex:'M244,296 C258,294 276,298 288,302 C280,322 270,338 260,350 C252,334 246,316 244,296 Z',
+ inf:'M134,270 C176,300 222,326 262,348 L258,330 C220,312 176,290 140,256 Z',
+ post:'M318,214 C328,250 316,296 288,332 L276,320 C302,290 310,252 304,218 Z',
+ rv:'M150,152 C176,144 202,146 220,152 C228,206 236,262 246,312 C204,300 168,286 142,268 C154,232 154,190 150,152 Z',
+ diff:'M146,148 C176,138 204,140 228,148 C262,136 302,148 314,190 C324,240 304,302 260,346 C214,326 168,304 138,278 C152,240 152,190 146,148 Z'
+};
+const TAG={inf:[176,338,'cara inferior (diafragmática)'],post:[352,262,'posterior'],rv:[186,282,'ventrículo derecho']};
+const line=p=>'M'+p.map(q=>q.join(',')).join(' L');
+const artSVG=(occ,hl)=>{const down={};
+ if(occ){down[occ.a]=occ.i;let ch=true;while(ch){ch=false;for(const id in A){const a=A[id];if(a.f&&down[id]===undefined&&down[a.f[0]]!==undefined&&a.f[1]>=down[a.f[0]]){down[id]=0;ch=true;}}}}
+ const sub=occ&&occ.k==='sub';let s='';
+ for(const id of ORDER){const a=A[id],bk=a.k?' bk':'',w=a.w?' style="stroke-width:2.6"':'';
+  const pat=(p,slow)=>`<path class="ao${bk}" d="${line(p)}"${a.w?' style="stroke-width:4.5"':''}/><path class="ar${bk}" d="${line(p)}"${w}/><path class="fl${slow?' slow':''}" d="${line(p)}"/>`;
+  if(hl&&hl.includes(id))s+=`<path class="hi" d="${line(a.p)}"/>`;
+  const i=down[id];
+  if(i===undefined)s+=pat(a.p);
+  else{const up=a.p.slice(0,Math.floor(i)+1),dn=a.p.slice(Math.floor(i));
+   if(up.length>1)s+=pat(up);
+   s+=sub?pat(dn,1):`<path class="ad${bk}" d="${line(dn)}"/>`;}}
+ return s;};
+const clotSVG=occ=>{if(!occ)return '';const [x,y]=A[occ.a].p[occ.i];
+ return occ.k==='sub'?`<circle cx="${x}" cy="${y}" r="8" class="sten"/><circle cx="${x}" cy="${y}" r="8" class="cring"/>`:`<circle cx="${x}" cy="${y}" r="8" class="cring"/><circle cx="${x}" cy="${y}" r="6" fill="#151515" stroke="#ffd23d" stroke-width="2.5"/><path d="M${x-3},${y-3} L${x+3},${y+3} M${x+3},${y-3} L${x-3},${y+3}" stroke="#ffd23d" stroke-width="1.8" stroke-linecap="round"/>`;};
+
+/* ---------- Patrones ---------- */
+const SC=[
+{id:'antp',g:'DA',ch:'Anterior extenso',art:'Descendente anterior proximal',occ:{a:'lad',i:1},reg:['sep','ant','lat','apex'],seg:[1,2,7,8,12,13,14,16,17],fv:-30,hv:-50,
+ L:{V1:{st:2,t:'e',T:3},V2:{st:4,t:'e',T:4},V3:{st:4.5,t:'e',T:4},V4:{st:4,t:'e',T:3.5},V5:{st:2.5,t:'e',T:2.5},V6:{st:1.5,t:'e',T:2},I:{st:1.5,t:'e',T:2},aVL:{st:2,t:'e',T:2},aVR:{st:1,T:-1},II:{st:-1,t:'d',T:1},III:{st:-2,t:'d',T:.8},aVF:{st:-1.5,t:'d',T:.8}},
+ cl:['ST↑ en V1-V4 que se extiende a V5-V6, I y aVL: todo el territorio de la DA.','Proximal a la primera diagonal: ST↑ en aVL con descenso en II, III y aVF.','Proximal a la primera septal: ST↑ en aVR, ST↑ en V1 &gt; 2,5 mm o BRD nuevo.'],
+ ojo:'El mayor miocardio en riesgo: vigila shock cardiogénico, FV y bloqueos. Código infarto.'},
+{id:'antm',g:'DA',ch:'Anteroseptal',art:'Descendente anterior media',occ:{a:'lad',i:3},reg:['sep','ant'],seg:[2,7,8,13,14,17],fv:null,hv:-85,
+ L:{V1:{st:1.5,t:'e',T:2},V2:{st:3.5,t:'e',T:4},V3:{st:3.5,t:'e',T:4},V4:{st:2.5,t:'e',T:3},V5:{st:.5}},
+ cl:['ST↑ en V1-V4 sin descenso en la cara inferior: DA por debajo de la primera diagonal y la primera septal.','aVL normal y sin ST↑ en aVR.','Ondas Q en V1-V3 con pérdida de R: necrosis ya establecida.']},
+{id:'antd',g:'DA',ch:'Anterior + inferior',art:'Descendente anterior distal que rodea el ápex',occ:{a:'lad',i:7},reg:['apex','inf'],seg:[13,14,15,16,17],fv:60,hv:-30,
+ L:{V2:{st:1,t:'e',T:3},V3:{st:2,t:'e',T:3},V4:{st:3,t:'e',T:3},V5:{st:2.5,t:'e',T:2.5},V6:{st:2,t:'e',T:2},II:{st:1.5,t:'e',T:2.5},III:{st:1,t:'e',T:1.5},aVF:{st:1.5,t:'e',T:2},aVR:{st:-1,T:-2}},
+ cl:['ST↑ a la vez en V3-V6 y en II, III y aVF, sin imagen recíproca inferior: DA larga que rodea el ápex.','Si además hay ST↑ en V1 y III &gt; II, piensa en CD proximal con VD.','Diferencial: pericarditis (ST↑ difuso, PR descendido, espejo solo en aVR y V1).']},
+{id:'hlat',g:'DA',ch:'Lateral alto',art:'Primera diagonal (o marginal de la Cx)',occ:{a:'d1',i:1},reg:['latHigh'],seg:[6,12],fv:-20,hv:-20,
+ L:{I:{st:1.5,t:'e',T:2},aVL:{st:2,t:'e',T:2},V2:{st:1.5,t:'e',T:3},III:{st:-2,t:'d',T:.5},aVF:{st:-1,t:'d',T:1},II:{st:-.5,t:'d',T:2}},
+ cl:['ST↑ en I, aVL y V2 con descenso en III: la «bandera sudafricana» de la oclusión de la primera diagonal.','Si el ST↑ alto se acompaña de V5-V6, la culpable suele ser la Cx (marginal obtusa).','La elevación en aVL puede ser de 1 mm: el descenso en III es la pista que no hay que ignorar.']},
+{id:'lat',g:'Cx',ch:'Lateral',art:'Circunfleja (marginal obtusa)',occ:{a:'cx',i:2},reg:['lat','post'],seg:[5,6,11,12,16],fv:-10,hv:0,
+ L:{I:{st:1,t:'e',T:2},aVL:{st:1.5,t:'e',T:1.5},V5:{st:2,t:'e',T:2.5},V6:{st:2,t:'e',T:2},V1:{st:-1,t:'d',T:1.5},V2:{st:-1.5,t:'d',T:2.5},III:{st:-1,t:'d',T:.6}},
+ cl:['ST↑ en I, aVL, V5 y V6: Cx o una de sus marginales.','La Cx es eléctricamente silenciosa: un ECG casi normal no la descarta; haz V7-V9 si el dolor persiste.','Descenso en V1-V3: extensión a la cara posterior.']},
+{id:'infcx',g:'Cx',ch:'Inferolateral',art:'Circunfleja dominante',occ:{a:'cx',i:4},reg:['inf','lat','post'],seg:[4,5,10,11,15,16],fv:70,hv:30,
+ L:{II:{st:2,t:'e',T:3},III:{st:1.5,t:'e',T:2},aVF:{st:2,t:'e',T:2.5},I:{st:.5,t:'e',T:2},V5:{st:1.5,t:'e',T:2.5},V6:{st:2,t:'e',T:2.5},V1:{st:-1,t:'d',T:1.5,R:4},V2:{st:-2,t:'d',T:3,R:7,S:4},V3:{st:-1.5,t:'d',T:3},V7:{st:1,t:'e',T:1.5},V8:{st:1,t:'e',T:1.5},V9:{st:1,t:'e',T:1}},
+ cl:['ST↑ en II ≥ III, sin descenso en I y aVL (o con ST↑ en ellas), más ST↑ en V5-V6: Cx.','Descenso en V1-V3 con R alta: la cara posterior también; confírmalo con V7-V9.','Sin descenso en aVL, piensa en la Cx antes que en la CD.']},
+{id:'post',g:'Cx',ch:'Posterior',art:'Circunfleja distal o CD (cara posterior)',occ:{a:'cxp',i:1},reg:['post'],seg:[4,5,10,11],fv:null,hv:60,
+ L:{V1:{st:-1.5,t:'d',T:2,R:4,S:5},V2:{st:-2.5,t:'d',T:3.5,R:8,S:4},V3:{st:-2,t:'d',T:3.5,R:9,S:4},V7:{st:1,t:'e',T:1.5},V8:{st:1,t:'e',T:1.5},V9:{st:.5,t:'e',T:1}},
+ cl:['Descenso del ST máximo en V1-V3 con R alta y T positiva: es la imagen en espejo de una elevación posterior.','Confírmalo con V7-V9: ST↑ ≥ 0,5 mm (≥ 1 mm en varones &lt; 40 años).','Es un IAMCEST aunque las 12 derivaciones no eleven: código infarto.']},
+{id:'infcd',g:'CD',ch:'Inferior',art:'Coronaria derecha media',occ:{a:'rca',i:6},reg:['inf'],seg:[3,4,9,10,15],fv:110,hv:null,
+ L:{II:{st:2,t:'e',T:3},III:{st:3,t:'e',T:3},aVF:{st:2.5,t:'e',T:3},I:{st:-1,t:'d',T:1},aVL:{st:-1.5,t:'d',T:.5},V2:{st:-.5,t:'d',T:2.5}},
+ cl:['ST↑ en III mayor que en II y descenso en I y aVL: CD (sensibilidad en torno al 90%).','El descenso en aVL puede aparecer antes que la elevación inferior.','Haz siempre V3R-V4R en el infarto inferior para buscar el VD.'],
+ ojo:'Bradicardia o bloqueo AV por isquemia del nodo: atropina 0,5-1 mg IV (ampolla de 1 mg/1 mL); si no responde, marcapasos transcutáneo.'},
+{id:'infvd',g:'CD',ch:'Inferior + VD',art:'Coronaria derecha proximal',occ:{a:'rca',i:2},reg:['inf','rv'],seg:[3,4,9,10,15],rv:1,fv:115,hv:-140,
+ L:{II:{st:2,t:'e',T:3},III:{st:3.5,t:'e',T:3},aVF:{st:3,t:'e',T:3},I:{st:-1,t:'d',T:1},aVL:{st:-2,t:'d',T:.5},V1:{st:1.5,t:'e',T:2},V3R:{st:1,t:'e',T:1.5},V4R:{st:1.5,t:'e',T:1.5}},
+ cl:['Infarto inferior con ST↑ en V3R-V4R ≥ 0,5 mm (≥ 1 mm en varones &lt; 30 años): CD proximal, antes de la rama del VD.','ST↑ en V1 con III &gt; II también apunta al VD.','La elevación en V4R dura pocas horas: búscala pronto.'],
+ ojo:'Depende de la precarga: evita nitratos, morfina y diuréticos. Si hay hipotensión sin congestión, bolos de SSF de 250 mL.'},
+{id:'tronco',g:'Especiales',ch:'Isquemia difusa',art:'Tronco común, DA proximal o 3 vasos',occ:{a:'lm',i:1,k:'sub'},reg:['diff'],seg:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],fv:-150,hv:null,
+ L:{aVR:{st:2,T:-1},V1:{st:1,T:.5},I:{st:-1.5,t:'d',T:.8},II:{st:-2,t:'d',T:1},III:{st:-1,t:'d',T:.5},aVF:{st:-1.5,t:'d',T:.8},aVL:{st:-1,t:'d',T:.5},V3:{st:-1.5,t:'d',T:1.5},V4:{st:-2.5,t:'d',T:1.5},V5:{st:-3,t:'d',T:1},V6:{st:-2.5,t:'d',T:1}},
+ cl:['ST↑ en aVR (con o sin V1) y descenso ≥ 1 mm en 6 o más derivaciones: isquemia subendocárdica difusa.','Tronco, DA proximal o enfermedad de 3 vasos; también isquemia por demanda (shock, anemia, taquiarritmia).','No es un IAMCEST clásico: con dolor refractario o inestabilidad, coronariografía inmediata (&lt; 2 h).'],
+ ojo:'Corrige lo que dispara la demanda (taquicardia, hipotensión, anemia) y avisa a hemodinámica.'},
+{id:'dew',g:'Especiales',ch:'De Winter',art:'Descendente anterior proximal',occ:{a:'lad',i:1},reg:['sep','ant','lat','apex'],seg:[1,2,7,8,12,13,14,16,17],fv:null,hv:-50,
+ L:{V2:{st:-1.5,t:'w'},V3:{st:-2,t:'w'},V4:{st:-2.5,t:'w'},V5:{st:-1.5,t:'w'},V6:{st:-1,t:'w'},aVR:{st:1,T:-1}},
+ cl:['Descenso ascendente del ST de 1-3 mm en el punto J en V1-V6 con T altas, simétricas y picudas.','Suele acompañarse de ST↑ leve en aVR.','Equivale a una oclusión aguda de la DA proximal: código infarto aunque no haya elevación.']},
+{id:'wel',g:'Especiales',ch:'Wellens',art:'Estenosis crítica de la DA proximal',occ:{a:'lad',i:1,k:'sub'},reg:['sep','ant'],seg:[1,2,7,8,13,14,17],fv:null,hv:null,
+ L:{V1:{t:'i',T:1},V2:{t:'b'},V3:{t:'i',T:4},V4:{t:'i',T:2.5}},
+ cl:['Ondas T bifásicas (tipo A) o negativas profundas y simétricas (tipo B) en V2-V3, sin dolor en ese momento.','Enzimas normales o poco elevadas y sin ondas Q: la arteria está abierta, pero a punto de cerrarse.','No hagas prueba de esfuerzo: coronariografía precoz.'],
+ ojo:'Riesgo alto de infarto anterior extenso en los días siguientes.'}
+];
+const SCI={};SC.forEach(s=>SCI[s.id]=s);
+
+/* ---------- Derivaciones ---------- */
+const LW=[
+ {g:['II','III','aVF'],w:'cara inferior',a:'CD (80-90%) o Cx si es dominante',r:['inf'],s:[3,4,9,10,15],h:['inf'],hl:['rca','pda'],tip:'III &gt; II con descenso en aVL: CD. II ≥ III con ST↑ en V5-V6: Cx. Añade V3R-V4R.'},
+ {g:['I','aVL'],w:'cara lateral alta',a:'Primera diagonal (DA) o marginal de la Cx',r:['latHigh'],s:[6,12],h:['lat'],hl:['d1','om1'],tip:'Busca su espejo en III y aVF: a veces el descenso se ve antes que la elevación.'},
+ {g:['aVR'],w:'la cavidad y la base del septo',a:'Con descenso difuso: tronco, DA proximal o 3 vasos',r:['diff'],s:[],h:[],hl:['lm'],tip:'ST↑ en aVR con descenso en 6 o más derivaciones: isquemia global.'},
+ {g:['V1','V2'],w:'el septo',a:'DA (ramas septales)',r:['sep'],s:[2,8,14],h:['sep'],hl:['lad','s1'],tip:'V1-V3 también reflejan en espejo la cara posterior: descenso con R alta.'},
+ {g:['V3','V4'],w:'la cara anterior',a:'DA',r:['ant','apex'],s:[1,7,13,17],h:['ant'],hl:['lad'],tip:'En V2-V3 el umbral es mayor y depende del sexo y la edad.'},
+ {g:['V5','V6'],w:'la cara lateral baja',a:'Cx, diagonales o DA distal',r:['lat'],s:[11,12,16],h:['lat'],hl:['cx','om1','d2'],tip:'Con II, III y aVF: DA larga o Cx. Con I y aVL: Cx o diagonal.'},
+ {g:['V3R','V4R'],w:'el ventrículo derecho',a:'CD proximal',r:['rv'],s:[],h:['rv'],hl:['rca','rvb'],rv:1,tip:'Electrodos V3 y V4 en espejo, en el hemitórax derecho. Hazlas en todo infarto inferior.'},
+ {g:['V7','V8','V9'],w:'la cara posterior',a:'Cx o CD',r:['post'],s:[4,5,10,11],h:['post'],hl:['cxp','pl','pda'],tip:'5.º espacio: V7 axilar posterior, V8 punta de la escápula, V9 paravertebral izquierdo.'}
+];
+const LWI={};LW.forEach(x=>x.g.forEach(l=>LWI[l]=x));
+
+/* ---------- Planos ---------- */
+const FA={I:0,II:60,III:120,aVF:90,aVL:-30,aVR:-150};
+const HPA={V1:-97,V2:-83,V3:-68,V4:-52,V5:-28,V6:-8,V7:18,V8:45,V9:68,V3R:-112,V4R:-128};
+const ell=(a,dx=0,dy=0)=>[180+(150+dx)*Math.cos(a*R2D),165+(110+dy)*Math.sin(a*R2D)];
+const HC=[208,160];
+const HW={sep:[-205,-130],ant:[-130,-60],lat:[-60,20],post:[20,100],inf:[100,155]};
+const SEGS=[[1,82,110,-120,-60],[2,82,110,-180,-120],[3,82,110,120,180],[4,82,110,60,120],[5,82,110,0,60],[6,82,110,-60,0],[7,54,82,-120,-60],[8,54,82,-180,-120],[9,54,82,120,180],[10,54,82,60,120],[11,54,82,0,60],[12,54,82,-60,0],[13,26,54,-135,-45],[14,26,54,135,225],[15,26,54,45,135],[16,26,54,-45,45]];
+const SEGA={1:'DA',2:'DA',3:'CD',4:'CD',5:'Cx',6:'Cx',7:'DA',8:'DA',9:'CD',10:'CD',11:'Cx',12:'Cx',13:'DA',14:'DA',15:'CD',16:'Cx',17:'DA'};
+const AC={DA:'#7a4fc2',Cx:'#2e8fb0',CD:'#c98200'};
+
+const S={m:'sc',sc:'antp',ld:null};
+try{const h=location.hash.slice(1);if(SCI[h])S.sc=h;}catch(e){}
+
+const lp=(x,y,ld,c)=>`<g class="lp ${c}" data-lead="${ld}" role="button" tabindex="0" aria-label="Derivación ${ld}"><circle cx="${f1(x)}" cy="${f1(y)}" r="17"/><text x="${f1(x)}" y="${f1(y)}">${ld}</text></g>`;
+const arrow=(cx,cy,a,len)=>{const [x,y]=pol(cx,cy,len,a),[h1x,h1y]=pol(x,y,14,a+150),[h2x,h2y]=pol(x,y,14,a-150);return `<path class="vec" d="M${cx},${cy} L${f1(x)},${f1(y)}"/><path class="vh" d="M${f1(pol(cx,cy,len+6,a)[0])},${f1(pol(cx,cy,len+6,a)[1])} L${f1(h1x)},${f1(h1y)} L${f1(h2x)},${f1(h2y)} Z"/>`;};
+
+const drawFrontal=(lc,sel,vec)=>{const c=160,R=108;let s=`<circle class="ring" cx="${c}" cy="${c}" r="${R}"/>`;
+ for(const ld in FA){const [x,y]=pol(c,c,R,FA[ld]),[x2,y2]=pol(c,c,R,FA[ld]+180);s+=`<path class="ax" d="M${f1(x2)},${f1(y2)} L${f1(x)},${f1(y)}"/>`;}
+ if(sel&&FA[sel]!==undefined)s+=`<path class="wd" d="${sect(c,c,28,R,FA[sel]-26,FA[sel]+26)}"/>`;
+ s+=`<ellipse cx="146" cy="152" rx="40" ry="26" transform="rotate(50 146 152)" fill="#c4625a"/><ellipse cx="166" cy="168" rx="50" ry="30" transform="rotate(50 166 168)" fill="#a9453e"/><text class="pt" x="186" y="196" style="fill:#fff">VI</text><text class="pt" x="136" y="146" style="fill:#fff">VD</text>`;
+ if(vec!=null)s+=arrow(c,c,vec,78);
+ for(const ld in FA){const [x,y]=pol(c,c,R+24,FA[ld]);s+=lp(x,y,ld,sel===ld?'sel':(lc[ld]||''));}
+ s+=`<text class="pt" x="${c}" y="14">arriba</text><text class="pt" x="${c}" y="334">abajo (cara inferior)</text>`;
+ $('pf').innerHTML=s;};
+const drawHoriz=(lc,sel,vec,walls,rv)=>{let s=`<ellipse class="body" cx="180" cy="165" rx="150" ry="110"/><ellipse class="lung" cx="106" cy="168" rx="58" ry="74"/><ellipse class="lung" cx="268" cy="176" rx="46" ry="66"/><rect class="bone" x="168" y="56" width="24" height="12" rx="3"/><path class="bone" d="M160,262 Q180,248 200,262 L196,280 L164,280 Z"/>`;
+ s+=`<path d="${sect(HC[0],HC[1],38,56,-205,-95)}" fill="${rv?'#e3e9ff':'#c4625a'}"${rv?' class="isq"':''}/>`;
+ s+=`<circle cx="${HC[0]}" cy="${HC[1]}" r="38" fill="#a9453e"/><circle cx="${HC[0]}" cy="${HC[1]}" r="25" fill="#3a1714"/>`;
+ for(const w of walls){if(HW[w])s+=`<path d="${sect(HC[0],HC[1],24,40,HW[w][0],HW[w][1])}" class="${S.m==='sc'?'isq':'mira'}"/>`;}
+ if(sel&&HPA[sel]!==undefined){const a=Math.atan2(ell(HPA[sel])[1]-HC[1],ell(HPA[sel])[0]-HC[0])/R2D;s+=`<path class="wd" d="${sect(HC[0],HC[1],40,118,a-16,a+16)}"/>`;}
+ if(vec!=null)s+=arrow(HC[0],HC[1],vec,74);
+ for(const ld in HPA){const [x,y]=ell(HPA[ld]);s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="3.5" fill="var(--mut)"/>`;const [lx,ly]=ell(HPA[ld],20,18);s+=lp(lx,ly,ld,sel===ld?'sel':(lc[ld]||''));}
+ s+=`<text class="pt" x="180" y="${HC[1]+4}" style="fill:#fff;font-weight:700" transform="translate(28 0)">VI</text><text class="pt" x="164" y="142" style="fill:#fff;font-weight:700">VD</text><text class="pt" x="180" y="304">posterior · columna</text><text class="pt" x="24" y="40" style="text-anchor:start">derecha</text><text class="pt" x="336" y="40" style="text-anchor:end">izquierda</text>`;
+ $('ph').innerHTML=s;};
+const drawBull=(seg,rv,mode)=>{const c=[150,130];let s='';
+ for(const [n,r0,r1,a0,a1] of SEGS){const on=seg.includes(n);s+=`<path class="bseg" d="${sect(c[0],c[1],r0,r1,a0,a1)}" fill="${on?(mode==='sc'?'#e0453a':'#ffd23d'):AC[SEGA[n]]}" fill-opacity="${on?.95:.28}"/>`;
+  const [x,y]=pol(c[0],c[1],(r0+r1)/2,(a0+a1)/2);s+=`<text class="bnum" x="${f1(x)}" y="${f1(y)}"${on?' style="fill:#fff"':''}>${n}</text>`;}
+ const on=seg.includes(17);s+=`<circle class="bseg" cx="${c[0]}" cy="${c[1]}" r="26" fill="${on?(mode==='sc'?'#e0453a':'#ffd23d'):AC.DA}" fill-opacity="${on?.95:.28}"/><text class="bnum" x="${c[0]}" y="${c[1]}"${on?' style="fill:#fff"':''}>17</text>`;
+ s+=`<path d="${sect(c[0],c[1],114,128,150,210)}" fill="${rv?'#e0453a':'#c4625a'}" fill-opacity="${rv?.95:.35}"/><text class="pt" x="${c[0]-138}" y="${c[1]+4}">VD</text>`;
+ s+=`<text class="pt" x="${c[0]}" y="12">anterior</text><text class="pt" x="${c[0]}" y="256">inferior</text><text class="pt" x="${c[0]+128}" y="${c[1]-118}" style="text-anchor:end">lateral</text><text class="pt" x="${c[0]-118}" y="${c[1]-118}" style="text-anchor:start">septal</text>`;
+ $('pb').innerHTML=s;};
+
+/* ---------- Render ---------- */
+const chipsHTML=()=>{const G=['DA','Cx','CD','Especiales'],N={DA:'Descendente anterior',Cx:'Circunfleja',CD:'Coronaria derecha',Especiales:'Patrones especiales'};
+ return G.map(g=>`<div class="cg"><h2>${N[g]}</h2><div>${SC.filter(s=>s.g===g).map(s=>`<button class="ch" type="button" data-sc="${s.id}" aria-pressed="false">${s.ch}</button>`).join('')}</div></div>`).join('');};
+$('chips').innerHTML=chipsHTML();
+const cell=ld=>`<button class="ld" type="button" data-lead="${ld}" aria-label="Derivación ${ld}"><span>${ld}</span><svg viewBox="0 0 120 72" aria-hidden="true"><path class="tr" d=""/></svg></button>`;
+$('e12').innerHTML=L12.map(cell).join('');$('eX').innerHTML=LX.map(cell).join('');
+
+const pills=(arr,c)=>arr.map(l=>`<span class="pill ${c}">${l}</span>`).join('');
+const render=()=>{const sc=SCI[S.sc],lead=S.m==='ld'?LWI[S.ld]:null;
+ document.querySelectorAll('.ch').forEach(b=>b.setAttribute('aria-pressed',String(S.m==='sc'&&b.dataset.sc===S.sc)));
+ const lc={};for(const ld of ALL)lc[ld]=cls(ld,sc.L[ld]);
+ document.querySelectorAll('.ld').forEach(b=>{const ld=b.dataset.lead;b.className='ld '+lc[ld]+(lead&&lead.g.includes(ld)?' grp':'');b.querySelector('path').setAttribute('d',beat(ld,sc.L[ld]));});
+ $('ecgs').classList.toggle('lm',!!lead);
+ if(lead){
+  $('terr').innerHTML=lead.r.map(r=>`<path d="${REG[r]}" class="mira"/>`).join('');
+  $('arts').innerHTML=artSVG(null,lead.hl);$('clot').innerHTML='';
+  $('tags').innerHTML=lead.r.filter(r=>TAG[r]).map(r=>`<text class="hl y" x="${TAG[r][0]}" y="${TAG[r][1]}">${TAG[r][2]}</text>`).join('');
+  $('info').innerHTML=`<p class="k">Derivación ${S.ld}</p><h3>${lead.g.join(', ')} miran ${lead.w}</h3><div class="rowl"><em>Arteria habitual</em><span>${lead.a}</span></div><ul><li>${lead.tip}</li></ul><p class="back">Toca un patrón de arriba para volver a ver una oclusión.</p>`;
+  drawFrontal({},S.ld,null);drawHoriz({},S.ld,null,lead.h,lead.rv);drawBull(lead.s,lead.rv,'ld');
+ }else{
+  $('terr').innerHTML=sc.reg.map(r=>`<path d="${REG[r]}" class="isq"/>`).join('');
+  $('arts').innerHTML=artSVG(sc.occ,null);$('clot').innerHTML=clotSVG(sc.occ);
+  $('tags').innerHTML=sc.reg.filter(r=>TAG[r]).map(r=>`<text class="hl y" x="${TAG[r][0]}" y="${TAG[r][1]}">${TAG[r][2]}</text>`).join('');
+  const up=ORD.filter(l=>lc[l]==='up'),dn=ORD.filter(l=>lc[l]==='dn'),tw=ORD.filter(l=>lc[l]==='tw');
+  $('info').innerHTML=`<p class="k">${sc.occ.k==='sub'?'Lesión responsable':'Arteria ocluida'}</p><h3>${sc.art}</h3>${up.length?`<div class="rowl"><em>ST elevado</em>${pills(up,'up')}</div>`:''}${dn.length?`<div class="rowl"><em>ST descendido</em>${pills(dn,'dn')}</div>`:''}${tw.length?`<div class="rowl"><em>Onda T</em>${pills(tw,'tw')}</div>`:''}<ul>${sc.cl.map(c=>`<li>${c}</li>`).join('')}</ul>${sc.ojo?`<p class="ojo"><b>Ojo</b>${sc.ojo}</p>`:''}`;
+  const walls=[];sc.reg.forEach(r=>{if(r==='latHigh'||r==='lat')walls.push('lat');else if(r==='diff')walls.push('sep','ant','lat','post','inf');else if(HW[r])walls.push(r);});
+  drawFrontal(lc,null,sc.fv);drawHoriz(lc,null,sc.hv,walls,sc.rv);drawBull(sc.seg,sc.rv,'sc');
+ }};
+render();
+
+const pick=el=>{if(!el)return false;
+ if(el.dataset.sc){S.m='sc';S.sc=el.dataset.sc;S.ld=null;try{history.replaceState(null,'','#'+S.sc);}catch(e){}render();return true;}
+ if(el.dataset.lead){S.m='ld';S.ld=el.dataset.lead;render();return true;}return false;};
+document.addEventListener('click',ev=>{pick(ev.target.closest('[data-sc],[data-lead]'));});
+document.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.closest&&ev.target.closest('.lp')){ev.preventDefault();pick(ev.target.closest('.lp'));}});
+}
+</script>
+</body>
+</html>
