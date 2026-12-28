@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Guía de urgencias</title>
+<meta name="claude:search" content="App web en español con protocolos y chuletas de urgencias completos, esquemas ampliables y herramientas interactivas. Se busca por sigla, fármaco o cualquier palabra del texto y se abre cada protocolo dentro de la app. Accesos de riesgo vital en rojo arriba y el resto por áreas de color. También: manual de guardia, vademécum de bolsillo, PWA médica.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Urgencias"><meta name="theme-color" content="#b3132b">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" href="icono-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#161616,#f2f2f2);--line:light-dark(#d5d5d5,#3c3c3c);--mut:light-dark(#555,#b5b5b5);--soft:light-dark(#f3f3f3,#1f1f1f);--c:#b3132b;--l:max(16px,env(safe-area-inset-left));--r:max(16px,env(safe-area-inset-right))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}button,input,select{font:inherit;color:inherit}button{min-height:44px;padding:0 14px;font-weight:700;background:none;border:2px solid currentColor;border-radius:8px;cursor:pointer}:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+.w{max-width:1180px;margin:auto;padding-left:var(--l);padding-right:var(--r)}p{color:var(--mut);margin:0 0 8px}
+h1{font-size:32px;line-height:1.05;font-weight:800;margin:calc(18px + env(safe-area-inset-top)) 0 12px}h2{font-size:22px;font-weight:800;margin:26px 0 10px;line-height:1.2}
+.top{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding-block:calc(10px + env(safe-area-inset-top)) 10px}#home h1+*{margin-top:0}
+.s{display:flex;gap:8px}input{flex:1;height:54px;font-size:19px;padding:0 14px;background:var(--bg);border:2px solid var(--ink);border-radius:8px}input::-webkit-search-cancel-button{display:none}.s button{height:54px}
+.g{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,158px),1fr))}
+.g a{background:var(--c);color:#fff;text-decoration:none;border-radius:8px;padding:12px;min-height:76px;display:flex;flex-direction:column;justify-content:center;font-weight:700;line-height:1.2;overflow-wrap:break-word;hyphens:auto}.g small{font-weight:500;font-size:14px;margin-top:4px}.v a{min-height:96px;font-size:20px;font-weight:800}.g a:active{outline:3px solid #ffb400}
+.x a{grid-column:1/-1;min-height:0;font-weight:500;font-size:15px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}.x a b{font-size:18px}.x mark{background:#ffdf6b;color:#161616}
+footer{margin:32px 0;border-top:1px solid var(--line);padding:14px 0 calc(20px + env(safe-area-inset-bottom))}
+/* lector */
+#bar{position:sticky;top:0;z-index:3;background:var(--c);color:#fff;padding-block:calc(6px + env(safe-area-inset-top)) 6px}#bar .w{display:flex;gap:10px;align-items:center}#bar b{flex:1;font-size:18px;line-height:1.15;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}#bar button{border-color:#fff;flex:none}#jump{height:44px;max-width:38%;border-radius:8px;border:2px solid #fff;background:var(--c);color:#fff;font-weight:700;padding:0 6px}#jump option{color:#161616;background:#fff}
+#doc{max-width:820px;padding-bottom:calc(60px + env(safe-area-inset-bottom))}#doc>*{scroll-margin-top:90px}#doc p,#doc li p{color:var(--ink);margin:8px 0}#doc h2{border-top:4px solid var(--c);padding-top:10px;margin-top:32px;font-size:24px;scroll-margin-top:calc(64px + env(safe-area-inset-top))}#doc h3{font-size:19px;margin:20px 0 6px}#doc li{margin:4px 0}#doc ul,#doc ol{padding-left:22px}#doc{overflow-wrap:break-word}#doc table{overflow-wrap:normal}#doc a{overflow-wrap:anywhere;color:light-dark(#0b5c8a,#7cc4ee)}blockquote{margin:12px 0;padding:8px 14px;background:var(--soft);border-radius:8px}
+figure{margin:12px 0}figure img{width:100%;height:auto;display:block;background:#fff;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}figcaption{font-size:14px;color:var(--mut);margin-top:4px}.fx{display:block;padding:12px;background:var(--soft);border-radius:8px}
+.sc{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;min-width:100%;font-size:15px;line-height:1.35}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top;min-width:58px;background:var(--bg)}th{background:var(--soft)}td p,th p{margin:0!important}td:first-child{min-width:112px}td:first-child,th:first-child{position:sticky;left:0}@media(max-width:600px){table{font-size:14px}th,td{padding:7px 5px;min-width:40px}td:first-child{min-width:88px;max-width:46vw}}
+#fr{display:block;width:100%;border:0;height:calc(100dvh - 58px - env(safe-area-inset-top));background:var(--bg)}
+#z{position:fixed;inset:0;z-index:9;background:#111;display:flex;flex-direction:column}#z .zs{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}#z img{display:block;max-width:none;background:#fff;margin:auto}#z nav{display:flex;gap:8px;padding:8px var(--r) calc(8px + env(safe-area-inset-bottom)) var(--l);color:#fff}#z nav button:last-child{margin-left:auto;background:#fff;color:#111}#z .zs{margin-top:env(safe-area-inset-top)}
+#up{position:fixed;inset:auto 0 0;z-index:8;background:#0a6262;color:#fff;padding:12px var(--r) calc(12px + env(safe-area-inset-bottom)) var(--l);display:flex;gap:12px;align-items:center;justify-content:space-between;font-weight:700}
+progress{width:100%;height:12px;accent-color:#0a6262}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{#bar{display:none}}
+</style></head><body>
+<div id="home"><div class="w"><h1>Guía de urgencias</h1></div>
+<div class="top"><div class="w s"><input id="q" type="search" aria-label="Buscar por sigla, fármaco o texto" placeholder="Buscar: ISR, potasio, TEP" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button id="x" hidden>Borrar</button></div></div>
+<main class="w"><div id="o"></div><footer><div id="off" role="status"></div><p>Material de apoyo personal: comprueba dosis y presentaciones con el protocolo y la farmacia de tu centro. No introduzcas datos identificativos de pacientes.</p></footer></main></div>
+<div id="rd" hidden><div id="bar"><div class="w"><button id="bk">‹ Inicio</button><b id="ti"></b><select id="jump" aria-label="Ir a un apartado"></select></div></div><article id="doc" class="w"></article><iframe id="fr" title="Herramienta interactiva" hidden></iframe></div>
+<div id="z" role="dialog" aria-label="Esquema ampliado" hidden><div class="zs"></div><nav><button id="zm" aria-label="Reducir">−</button><button id="zp" aria-label="Ampliar">+</button><button id="zc">Cerrar</button></nav></div>
+<div id="up" hidden><span>Hay una versión nueva.</span><button id="ub">Actualizar</button></div>
+<script>{
+const D=[["Riesgo vital", "#b3132b", [["Intubación", "Secuencia rápida, ISR", "intubacion", 0, "Chuleta de guardia · Secuencia rápida de intubación isr sri iot intubar via aerea rocuronio ketamina etomidato propofol succinilcolina tubo"],
+["Parada", "SVA adulto, 4H y 4T", "parada", 1, "SVA adulto · Algoritmos pcr rcp sva acls fv tv asistolia aesp desfibrilar adrenalina amiodarona"],
+["Shock", "Tipos y manejo", "shock", 0, "Shock hipotension noradrenalina choque vasopresor"],
+["Anafilaxia", "Y angioedema", "anafilaxia", 0, "Anafilaxia y angioedema alergia adrenalina urticaria"],
+["Infarto", "Territorio y arteria", "infarto", 1, "Infarto: territorio y arteria sca iam scacest ecg st coronaria"],
+["Arritmias", "Algoritmo de actuación", "arritmias", 1, "Arritmias en Urgencias taquicardia bradicardia fa tv bloqueo av wpw cardioversion cve"],
+["Ictus", "Código ictus", "ictus", 0, "Chuleta de guardia · Ictus y código ictus acv fibrinolisis trombectomia nihss hemorragia cerebral"],
+["Estatus epiléptico", "Crisis", "estatus-epileptico", 0, "Chuleta de guardia · Crisis y estatus epiléptico convulsion epilepsia levetiracetam midazolam"],
+["Sepsis", "Antibiótico empírico", "sepsis", 0, "Sepsis y antibiótico empírico shock septico infeccion lactato"],
+["Politrauma", "Transfusión masiva", "politrauma", 0, "Politrauma y transfusión masiva trauma accidente hemorragia ptm tranexamico"],
+["CAD", "Seguimiento y dosis", "cad", 1, "Seguimiento de cetoacidosis diabética cetoacidosis diabetica insulina glucosa cetonemia"],
+["Intoxicaciones", "Y antídotos", "intoxicaciones", 0, "Intoxicaciones y antídotos toxico sobredosis naloxona flumazenilo opiaceos"]]],
+["Vía aérea y respiratorio", "#0b5c8a", [["Sedoanalgesia", "", "sedoanalgesia", 0, "Chuleta de guardia · Sedoanalgesia sedacion rass ramsay asa ketamina propofol midazolam fentanilo"],
+["Insuficiencia respiratoria", "VMNI y ONAF", "insuficiencia-respiratoria", 0, "Chuleta de guardia · Insuficiencia respiratoria, VMNI y ONAF bipap cpap alto flujo ventilacion disnea"],
+["Asma y EPOC", "", "asma-y-epoc", 0, "Chuleta de guardia · Asma y EPOC agudizadas broncoespasmo salbutamol"],
+["Neumonía", "Comunidad", "neumonia", 0, "Chuleta de guardia · Neumonía adquirida en la comunidad nac curb65"],
+["Neumotórax y hemoptisis", "", "neumotorax-y-hemoptisis", 0, "Chuleta de guardia · Neumotórax y hemoptisis drenaje toracico"],
+["TEP", "", "tep", 0, "Chuleta de guardia · Tromboembolia pulmonar embolia pulmonar trombolisis wells"],
+["Disnea, atlas ecográfico", "", "disnea-atlas-ecografico", 1, "Atlas ecográfico de la disnea ecografia pulmonar lineas b blue pocus"]]],
+["Corazón y vasos", "#8a1c4e", [["PCR, chuleta", "", "pcr-chuleta", 0, "Chuleta de guardia · PCR / SVA adulto parada rcp"],
+["Síndrome coronario agudo", "", "sindrome-coronario-agudo", 0, "Chuleta de guardia · Síndrome coronario agudo sca iam infarto dolor toracico troponina"],
+["Taquiarritmias", "", "taquiarritmias", 0, "Chuleta de guardia · Taquiarritmias taquicardia fa flutter tsv tv adenosina"],
+["Bradiarritmias", "", "bradiarritmias", 0, "Chuleta de guardia · Bradiarritmias bradicardia bloqueo marcapasos atropina"],
+["Insuficiencia cardíaca y EAP", "", "insuficiencia-cardiaca-y-eap", 0, "Chuleta de guardia · Insuficiencia cardíaca aguda y EAP icc edema agudo pulmon furosemida"],
+["Crisis hipertensiva", "", "crisis-hipertensiva", 0, "Chuleta de guardia · Crisis hipertensiva hta emergencia labetalol urapidilo"],
+["Síncope", "", "sincope", 0, "Chuleta de guardia · Síncope perdida conciencia"],
+["Aorta y pericardio", "", "aorta-y-pericardio", 0, "Aorta y pericardio diseccion taponamiento pericarditis"],
+["TVP y anticoagulación", "Transfusión", "tvp-y-anticoagulacion", 0, "TVP, transfusión y anticoagulación trombosis heparina reversion"],
+["Chuletas de cardiología", "Sgarbossa, Barcelona", "chuletas-de-cardiologia", 0, "Chuletas de cardiología en urgencias sgarbossa barcelona brihh miocarditis"],
+["Antiarrítmicos", "Mecanismo y diana", "antiarritmicos", 0, "Antiarrítmicos: mecanismo, diana y localización amiodarona farmacos"],
+["Temperatura tras RCE", "Resumen", "temperatura-tras-rce", 0, "Manejo dirigido de la temperatura tras RCE: resumen post parada hipotermia rosc"]]],
+["Neurología y conducta", "#5a3a8c", [["Coma y TCE", "", "coma-y-tce", 0, "Coma y TCE traumatismo craneal glasgow htic"],
+["Cefalea y HSA", "", "cefalea-y-hsa", 0, "Cefalea y HSA hemorragia subaracnoidea migraña"],
+["Meningitis y encefalitis", "", "meningitis-y-encefalitis", 0, "Meningitis y encefalitis aciclovir ceftriaxona puncion lumbar"],
+["Síndrome meníngeo", "Esquema", "sindrome-meningeo", 0, "Síndrome meníngeo en Urgencias — esquema práctico meningitis"],
+["Crisis epiléptica", "Segunda chuleta", "crisis-epileptica", 0, "Chuleta: crisis epiléptica / estado epiléptico en urgencias convulsion estatus"],
+["Debilidad aguda", "", "debilidad-aguda", 0, "Debilidad aguda guillain barre miastenia paresia"],
+["Vértigo agudo", "", "vertigo-agudo", 0, "Vértigo agudo hints mareo epley"],
+["Agitación y delirium", "", "agitacion-y-delirium", 0, "Agitación y delirium contencion haloperidol"],
+["Psiquiatría urgente", "", "psiquiatria-urgente", 0, "Psiquiatría urgente psicosis ansiedad"],
+["Alcohol", "Abstinencia y Wernicke", "alcohol", 0, "Alcohol: intoxicación, abstinencia y Wernicke delirium tremens tiamina etilismo"]]],
+["Metabólico, renal y tóxicos", "#0a6262", [["Cetoacidosis e hiperglucemia", "", "cetoacidosis-e-hiperglucemia", 0, "Cetoacidosis e hiperglucemia cad ehh hiperosmolar"],
+["Hipoglucemia y calcio", "Endocrinas", "hipoglucemia-y-calcio", 0, "Hipoglucemia, calcio y urgencias endocrinas tiroides addison suprarrenal hipocalcemia"],
+["Potasio y sodio", "", "potasio-y-sodio", 0, "Potasio y sodio hiperpotasemia hipopotasemia hiponatremia electrolitos"],
+["Gasometría", "Ácido-base", "gasometria", 0, "Gasometría y ácido-base acidosis alcalosis anion gap ph"],
+["Paracetamol", "Protocolo de intoxicación", "paracetamol", 1, "Protocolo intoxicación por paracetamol acetilcisteina rumack toxico"],
+["Renal y urológico", "", "renal-y-urologico", 0, "Renal y urológico fracaso renal colico nefritico retencion"],
+["ITU y pielonefritis", "", "itu-y-pielonefritis", 0, "ITU y pielonefritis orina infeccion"]]],
+["Abdomen y digestivo", "#8a4b00", [["Dolor abdominal y pancreatitis", "", "dolor-abdominal-y-pancreatitis", 0, "Dolor abdominal y pancreatitis abdomen agudo"],
+["Hemorragia digestiva", "", "hemorragia-digestiva", 0, "Hemorragia digestiva hda hdb varices melenas"],
+["Biliar, oclusión e isquemia", "", "biliar-oclusion-e-isquemia", 0, "Vía biliar, oclusión e isquemia intestinal colecistitis colangitis obstruccion mesenterica"],
+["Cirrosis descompensada", "", "cirrosis-descompensada", 0, "Cirrosis descompensada ascitis encefalopatia pbe"],
+["Enfermedad inflamatoria", "Intestinal", "enfermedad-inflamatoria", 0, "Enfermedad inflamatoria intestinal crohn colitis ulcerosa eii"]]],
+["Trauma, piel y técnicas", "#3d4a1f", [["RME y TC corporal total", "Trauma", "rme-y-tc-corporal-total", 1, "RME y TC corporal total en trauma columna cervical body tc inmovilizacion"],
+["Traumatología y Ottawa", "", "traumatologia-y-ottawa", 0, "Traumatología y reglas de Ottawa fractura luxacion tobillo rodilla"],
+["Heridas y tétanos", "Mordeduras", "heridas-y-tetanos", 0, "Heridas, mordeduras y tétanos sutura rabia vacuna"],
+["Quemaduras", "", "quemaduras", 0, "Quemaduras parkland"],
+["Piel y endocarditis", "Partes blandas", "piel-y-endocarditis", 0, "Piel, partes blandas y endocarditis celulitis fascitis necrosante"],
+["Ambientales", "", "ambientales", 0, "Urgencias ambientales golpe calor hipotermia ahogamiento electrocucion"],
+["Técnicas en urgencias", "", "tecnicas-en-urgencias", 0, "Técnicas en urgencias via central drenaje puncion procedimientos"],
+["Analgesia", "", "analgesia", 0, "Analgesia en urgencias dolor morfina fentanilo aines"]]],
+["Ecografía", "#1f4fa3", [["Atlas RUSH", "Shock", "atlas-rush", 1, "Atlas RUSH ecografia shock pocus"],
+["Ecografía clínica", "", "ecografia-clinica", 0, "Ecografía clínica en urgencias pocus efast"],
+["Ecocardiografía básica", "", "ecocardiografia-basica", 0, "Apuntes de Ecocardiografía Clínica Básica eco cardiaca"]]],
+["Otras áreas", "#4a4a4a", [["Pediatría", "", "pediatria", 0, "Pediatría urgente niño fiebre dosis"],
+["Gineco-obstetricia", "", "gineco-obstetricia", 0, "Gineco-obstetricia urgente embarazo eclampsia ectopico parto"],
+["Oncología y hematología", "", "oncologia-y-hematologia", 0, "Oncología y hematología urgente neutropenia febril lisis tumoral"],
+["Paliativos y sedación", "", "paliativos-y-sedacion", 0, "Paliativos y sedación en urgencias agonia final vida"],
+["ORL", "", "orl", 0, "ORL urgente epistaxis otitis"],
+["Oftalmología", "", "oftalmologia", 0, "Oftalmología urgente ojo rojo glaucoma"]]],
+["Estudio FCCS", "#5b4636", [["1. Manejo de la vía aérea", "", "1-manejo-de-la-via-aerea", 0, "FCCS · Módulo 1 · Manejo de la vía aérea — Esquema de estudio fccs curso criticos modulo 1"],
+["2. Reanimación cardiopulmonar y cerebral", "", "2-reanimacion-cardiopulmonar-y-cerebral", 0, "FCCS · Módulo 2 · Reanimación cardiopulmonar y cerebral — Esquema de estudio fccs curso criticos modulo 2"],
+["3. Insuficiencia respiratoria aguda", "", "3-insuficiencia-respiratoria-aguda", 0, "FCCS · Módulo 3 · Insuficiencia respiratoria aguda — Esquema de estudio fccs curso criticos modulo 3"],
+["4. Choque", "", "4-choque", 0, "FCCS · Módulo 4 · Choque — Esquema de estudio fccs curso criticos modulo 4"],
+["5. Trauma y quemaduras", "", "5-trauma-y-quemaduras", 0, "FCCS · Módulo 5 · Trauma y quemaduras — Esquema de estudio fccs curso criticos modulo 5"],
+["6. Síndrome coronario agudo", "", "6-sindrome-coronario-agudo", 0, "FCCS · Módulo 6 · Síndrome coronario agudo — Esquema de estudio fccs curso criticos modulo 6"],
+["7. Sepsis e infecciones", "", "7-sepsis-e-infecciones", 0, "FCCS · Módulo 7 · Sepsis e infecciones — Esquema de estudio fccs curso criticos modulo 7"],
+["8. Trastornos electrolíticos y metabólicos", "", "8-trastornos-electroliticos-y-metabolicos", 0, "FCCS · Módulo 8 · Trastornos electrolíticos y metabólicos — Esquema de estudio fccs curso criticos modulo 8"],
+["9. Cuidados intensivos en el embarazo", "", "9-cuidados-intensivos-en-el-embarazo", 0, "FCCS · Módulo 9 · Cuidados intensivos en el embarazo — Esquema de estudio fccs curso criticos modulo 9"],
+["10. Ética", "", "10-etica", 0, "FCCS · Módulo 10 · Ética — Esquema de estudio fccs curso criticos modulo 10"],
+["11. Valoración del enfermo crítico", "", "11-valoracion-del-enfermo-critico", 0, "FCCS · Módulo 11 · Valoración del enfermo crítico — Esquema de estudio fccs curso criticos modulo 11"],
+["12. Ventilación mecánica", "", "12-ventilacion-mecanica", 0, "FCCS · Módulo 12 · Ventilación mecánica — Esquema de estudio fccs curso criticos modulo 12"],
+["13. Balance de O2 y ácido-base", "", "13-balance-de-o2-y-acido-base", 0, "FCCS · Módulo 13 · Balance de O2 y ácido-base — Esquema de estudio fccs curso criticos modulo 13"],
+["14. Soporte neurológico", "", "14-soporte-neurologico", 0, "FCCS · Módulo 14 · Soporte neurológico — Esquema de estudio fccs curso criticos modulo 14"],
+["15. Consideraciones especiales", "", "15-consideraciones-especiales", 0, "FCCS · Módulo 15 · Consideraciones especiales — Esquema de estudio fccs curso criticos modulo 15"],
+["16. Cirugía en cuidados intensivos", "", "16-cirugia-en-cuidados-intensivos", 0, "FCCS · Módulo 16 · Cirugía en cuidados intensivos — Esquema de estudio fccs curso criticos modulo 16"]]]];const V="d9c75a70b0",FILES=["d/intubacion.html", "t/parada.html", "d/shock.html", "d/anafilaxia.html", "t/infarto.html", "t/arritmias.html", "d/ictus.html", "d/estatus-epileptico.html", "d/sepsis.html", "d/politrauma.html", "t/cad.html", "d/intoxicaciones.html", "d/sedoanalgesia.html", "d/insuficiencia-respiratoria.html", "d/asma-y-epoc.html", "d/neumonia.html", "d/neumotorax-y-hemoptisis.html", "d/tep.html", "t/disnea-atlas-ecografico.html", "d/pcr-chuleta.html", "d/sindrome-coronario-agudo.html", "d/taquiarritmias.html", "d/bradiarritmias.html", "d/insuficiencia-cardiaca-y-eap.html", "d/crisis-hipertensiva.html", "d/sincope.html", "d/aorta-y-pericardio.html", "d/tvp-y-anticoagulacion.html", "d/chuletas-de-cardiologia.html", "d/antiarritmicos.html", "d/temperatura-tras-rce.html", "d/coma-y-tce.html", "d/cefalea-y-hsa.html", "d/meningitis-y-encefalitis.html", "d/sindrome-meningeo.html", "d/crisis-epileptica.html", "d/debilidad-aguda.html", "d/vertigo-agudo.html", "d/agitacion-y-delirium.html", "d/psiquiatria-urgente.html", "d/alcohol.html", "d/cetoacidosis-e-hiperglucemia.html", "d/hipoglucemia-y-calcio.html", "d/potasio-y-sodio.html", "d/gasometria.html", "t/paracetamol.html", "d/renal-y-urologico.html", "d/itu-y-pielonefritis.html", "d/dolor-abdominal-y-pancreatitis.html", "d/hemorragia-digestiva.html", "d/biliar-oclusion-e-isquemia.html", "d/cirrosis-descompensada.html", "d/enfermedad-inflamatoria.html", "t/rme-y-tc-corporal-total.html", "d/traumatologia-y-ottawa.html", "d/heridas-y-tetanos.html", "d/quemaduras.html", "d/piel-y-endocarditis.html", "d/ambientales.html", "d/tecnicas-en-urgencias.html", "d/analgesia.html", "t/atlas-rush.html", "d/ecografia-clinica.html", "d/ecocardiografia-basica.html", "d/pediatria.html", "d/gineco-obstetricia.html", "d/oncologia-y-hematologia.html", "d/paliativos-y-sedacion.html", "d/orl.html", "d/oftalmologia.html", "d/1-manejo-de-la-via-aerea.html", "d/2-reanimacion-cardiopulmonar-y-cerebral.html", "d/3-insuficiencia-respiratoria-aguda.html", "d/4-choque.html", "d/5-trauma-y-quemaduras.html", "d/6-sindrome-coronario-agudo.html", "d/7-sepsis-e-infecciones.html", "d/8-trastornos-electroliticos-y-metabolicos.html", "d/9-cuidados-intensivos-en-el-embarazo.html", "d/10-etica.html", "d/11-valoracion-del-enfermo-critico.html", "d/12-ventilacion-mecanica.html", "d/13-balance-de-o2-y-acido-base.html", "d/14-soporte-neurologico.html", "d/15-consideraciones-especiales.html", "d/16-cirugia-en-cuidados-intensivos.html", "buscar.json", "manifest.webmanifest", "icono-180.png", "icono-192.png", "icono-512.png"];
+const $=i=>document.getElementById(i),n=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),M={};D.forEach(([h,c,l])=>l.forEach(x=>M[x[2]]=[x,c]));
+const b=(x,c)=>`<a href="#${x[2]}" style="--c:${c}">${x[0]}${x[1]||x[3]?`<small>${[x[1],x[3]?'Interactiva':''].filter(Boolean).join(' · ')}</small>`:''}</a>`;
+let S=null,ys=0,Z=1;fetch('buscar.json').then(r=>r.json()).then(j=>{S=j;if($('q').value)draw()}).catch(()=>{});
+function draw(){const t=n($('q').value).split(/\s+/).filter(Boolean);$('x').hidden=!$('q').value;
+ if(!t.length){$('o').innerHTML=D.map(([h,c,l],i)=>`<h2>${h}</h2><div class="g ${i?'':'v'}">${l.map(x=>b(x,c)).join('')}</div>`).join('');return}
+ const r=[],f=[];for(const k in M){const[x,c]=M[k],a=n(x[0]+' '+x[1]),w=(a+' '+n(x[4])).split(/[^a-z0-9]+/);
+  if(t.every(q=>w.some(z=>z.startsWith(q))))r.push([t.every(q=>a.includes(q))?0:1,x,c]);
+  else if(S&&t.join('').length>2&&t.every(q=>S[k][0].includes(q)||S[k][1].includes(q))){const T=S[k][0],i=T.indexOf(t[0]);f.push([x,T.split(t[0]).length*2+S[k][1].split(t[0]).length,i<0?'':T.slice(Math.max(0,i-50),i),i<0?'':T.substr(i,t[0].length),i<0?'':T.substr(i+t[0].length,70)])}}
+ r.sort((p,q)=>p[0]-q[0]);f.sort((p,q)=>q[1]-p[1]);const e=s=>s.replace(/[&<>]/g,'');
+ $('o').innerHTML=(r.length?`<h2>Protocolos</h2><div class="g v">${r.map(y=>b(y[1],y[2])).join('')}</div>`:'')+(f.length?`<h2>Dentro del texto</h2><div class="g x">${f.slice(0,25).map(y=>`<a href="#${y[0][2]}"><b>${y[0][0]}</b><small>${y[3]?`…${e(y[2])}<mark>${e(y[3])}</mark>${e(y[4])}…`:'Aparece en un esquema'}</small></a>`).join('')}</div>`:'')||'<h2>Sin resultados</h2><p>Prueba con otra sigla o con menos letras.</p>'}
+async function go(){const k=location.hash.slice(1),m=M[k];zoom();if(!m){$('rd').hidden=true;$('home').hidden=false;$('fr').hidden=true;document.title='Guía de urgencias';scrollTo(0,ys);return}
+ if(!$('home').hidden)ys=scrollY;const[x,c]=m;$('home').hidden=true;$('rd').hidden=false;$('rd').style.setProperty('--c',c);$('ti').textContent=x[0];document.title=x[0];$('jump').hidden=true;scrollTo(0,0);
+ $('fr').hidden=!x[3];$('doc').hidden=!!x[3];if(x[3]){const u=`t/${k}.html`;if($('fr').dataset.k!==k){$('fr').dataset.k=k;$('fr').src=u}return}
+ $('doc').innerHTML='<p style="margin-top:20px">Abriendo…</p>';try{const r=await fetch(`d/${k}.html`);if(!r.ok)throw 0;const h=await r.text();if(location.hash.slice(1)!==k)return;$('doc').innerHTML=h;
+  const H=[...$('doc').querySelectorAll('h2')];H.forEach((e,i)=>e.id='s-'+i);if(H.length>1){$('jump').innerHTML='<option value="">Ir a…</option>'+H.map((e,i)=>`<option value="${i}"></option>`).join('');H.forEach((e,i)=>$('jump').options[i+1].textContent=e.textContent);$('jump').hidden=false}}
+ catch{if(location.hash.slice(1)===k)$('doc').innerHTML='<h2>No se ha podido abrir</h2><p>Este protocolo aún no está guardado en el teléfono y no hay conexión.</p>'}}
+function zoom(im){const z=$('z');z.hidden=!im;document.body.style.overflow=im?'hidden':'';const s=z.querySelector('.zs');s.innerHTML='';if(im){const i=new Image;i.src=im.src;i.alt=im.alt;s.append(i);Z=Math.max(innerWidth,Math.min(im.naturalWidth/1.6,1200));i.style.width=Z+'px';$('zc').focus()}}
+const zz=f=>{const s=document.querySelector('.zs'),i=s.firstChild,x=(s.scrollLeft+s.clientWidth/2)/i.offsetWidth,y=(s.scrollTop+s.clientHeight/2)/i.offsetHeight;Z=Math.min(4000,Math.max(innerWidth,Z*f));i.style.width=Z+'px';s.scrollLeft=x*i.offsetWidth-s.clientWidth/2;s.scrollTop=y*i.offsetHeight-s.clientHeight/2};
+$('zp').onclick=()=>zz(1.4);$('zm').onclick=()=>zz(1/1.4);$('zc').onclick=()=>zoom();addEventListener('keydown',e=>{if(e.key==='Escape')zoom()});
+$('doc').addEventListener('click',e=>{if(e.target.matches('figure img'))zoom(e.target)});
+$('jump').addEventListener('change',e=>{if(e.target.value!=='')$('s-'+e.target.value).scrollIntoView();e.target.value=''});
+$('bk').onclick=()=>{location.hash='inicio'};addEventListener('hashchange',go);
+$('q').addEventListener('input',()=>{draw();scrollTo(0,0)});$('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('q').blur()});$('x').onclick=()=>{$('q').value='';draw()};
+// copia para usar sin conexión
+const say=h=>$('off').innerHTML=h,all=['index.html',...FILES],CN='guia-'+V;
+async function save(){if(!('serviceWorker'in navigator)||!('caches'in self)||/claude|anthropic/.test(location.host)||!isSecureContext){say('<p>Versión en línea: necesita conexión.</p>');return}
+ try{await navigator.serviceWorker.register('sw.js');navigator.storage?.persist?.();const c=await caches.open(CN);let ok=0,bad=0;const T=all.slice();
+  const w=async()=>{for(let f;f=T.shift();){const u=new URL(f,location.href.split('#')[0].replace(/[^/]*$/,'')).href;try{if(!await c.match(u)){const r=await fetch(u+'?v='+V,{cache:'reload'});if(!r.ok)throw 0;await c.put(u,r)}ok++}catch{bad++}say(`<p>Guardando para usar sin conexión: ${ok} de ${all.length}</p><progress max="${all.length}" value="${ok}"></progress>`)}};
+  await Promise.all([w(),w(),w(),w()]);
+  if(bad){say(`<p><b>Copia incompleta: faltan ${bad} archivos.</b> Ábrela de nuevo con conexión.</p>`);return}
+  say(`<p><b>Lista para usar sin conexión.</b> ${all.length} archivos guardados en este dispositivo.</p>`);for(const k of await caches.keys())if(k.startsWith('guia-')&&k!==CN)await caches.delete(k)}
+ catch{say('<p>Este navegador no permite guardar la copia sin conexión.</p>')}
+ try{const r=await fetch('version.json',{cache:'no-store'});if((await r.json()).v!==V)$('up').hidden=false}catch{}}
+$('ub').onclick=async()=>{$('ub').disabled=true;try{const u=new URL('index.html',location.href).href.split('#')[0],r=await fetch(u+'?v='+Date.now(),{cache:'reload'});if(!r.ok)throw 0;for(const k of await caches.keys())if(k.startsWith('guia-'))await(await caches.open(k)).put(u,r.clone());location.reload()}catch{$('ub').disabled=false}};
+const start=d=>{if(d?.q)$('q').value=d.q;draw();go();save()},hot=window.claude?.hot;hot?.snapshot?.(()=>({q:$('q').value}));hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
